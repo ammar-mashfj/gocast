@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnsureEmailIsVerified;
 use App\Http\Middleware\FlagCallbackDomains;
+use App\Http\Middleware\PublicListenerCors;
 use App\Http\Middleware\UseAuthTokenCookie;
 use App\Http\Middleware\VerifyIcecastCallback;
 use App\Http\Middleware\VerifyInternalKey;
@@ -10,6 +11,7 @@ use App\Services\StationLifecycleException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Middleware\HandleCors;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Sentry\Laravel\Integration;
@@ -80,6 +82,14 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->api(prepend: [
             UseAuthTokenCookie::class,
         ]);
+
+        // The listener session endpoints answer CORS for any origin, so a
+        // station's own website player can report its listeners. Global and
+        // first, because a preflight never reaches route middleware; the
+        // stock handler skips those paths so the two never both answer.
+        // See PublicListenerCors.
+        $middleware->prepend(PublicListenerCors::class);
+        HandleCors::skipWhen(fn (Request $request) => PublicListenerCors::matches($request));
 
         // Telegram alert when input carries an out-of-band callback host
         // (dnslog.cn and friends) — the SSRF bait of the 2026-10-27 probe.

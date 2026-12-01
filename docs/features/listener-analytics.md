@@ -22,6 +22,7 @@ sources:
   - api/config/analytics.php
   - api/app/Providers/AppServiceProvider.php
   - api/bootstrap/app.php
+  - api/app/Http/Middleware/PublicListenerCors.php
   - api/app/Http/Resources/StationResource.php
   - api/app/Http/Resources/UserResource.php
   - api/app/Models/Station.php
@@ -58,14 +59,14 @@ sources:
   - client/components/dashboard/shell/StationBand.tsx
   - client/components/dashboard/shows/ShowsList.tsx
   - api/database/migrations/2026_10_01_120000_add_peak_at_to_stream_sessions_table.php
-fingerprint: 19a9fbd73a785f5d
+fingerprint: 56e37cf177401cde
 ---
 
 # Listener analytics
 
 Two different things share this name. The **live count** ("listening now") is a real-time number: the Icecast listeners polled once a minute, plus the HLS listeners whose browsers checked in during the last 45 seconds. The **Audience page** is a history built from three tables: an hourly rollup (listening time and peak), raw per-listen session rows (arrivals, devices, referrers), and a daily-per-country rollup.
 
-The one thing people get wrong: **only our own web players are counted as HLS listeners.** HLS has no connection to count, so a browser has to announce itself. The player page, the embed and the homepage hero player each ask for a token when audio starts playing and check in every 15 seconds. A third-party app playing the HLS URL is invisible. A third-party app or a VLC on the Icecast mount is counted, but only as a number in the live count and in listening time and peak; it never creates a session row, so it has no device, country or referrer. Nothing in the mobile app plays the station or reports as a listener.
+The one thing people get wrong: **only players that report themselves are counted as HLS listeners.** HLS has no connection to count, so a browser has to announce itself. The player page, the embed and the homepage hero player each ask for a token when audio starts playing and check in every 15 seconds. A station's own website player can do the same: the three listen routes answer CORS for any origin (see Routes below), so a page on another domain can call them. A third-party app playing the HLS URL without making those calls is invisible. A third-party app or a VLC on the Icecast mount is counted, but only as a number in the live count and in listening time and peak; it never creates a session row, so it has no device, country or referrer. Nothing in the mobile app plays the station or reports as a listener.
 
 ## How a listener is counted, exactly
 
@@ -187,14 +188,16 @@ Other rules that apply to all of them:
 
 | Route | Auth | Throttle | Controller |
 |---|---|---|---|
-| `POST /api/public/stations/{slug}/listen` | none | `listener-start`: 30/min per IP | `ListenerSessionController::store` |
+| `POST /api/public/stations/{slug}/listen` | none | `listener-start`: 120/min per IP | `ListenerSessionController::store` |
 | `POST /api/public/listen/{token}/beat` | none | `listener-beat`: 20/min per **token** | `::beat` |
 | `POST /api/public/listen/{token}/end` | none | `listener-beat` | `::end` |
 | `GET /api/public/stations/{slug}/listeners` | none | `public`: 60/min per IP, unlimited for the Next.js server when it sends the matching `X-Render-Key` | `ListenerCountController::show` |
 | `GET /api/stations/{station:slug}/audience?days=` | Sanctum, `view` policy on the station | `station-audience`: 60/min | `AudienceController` (invokable) |
 | `GET /api/internal/metrics` | internal key | (no throttle) | `MetricsController` |
 
-The beat and end limiters key on the token so a household or office behind one IP isn't throttled; the ceiling on how many tokens can exist is the per-IP start limit. The three listen routes deliberately live outside the `public` throttle group.
+The beat and end limiters key on the token so a household or office behind one IP isn't throttled; the ceiling on how many tokens can exist is the per-IP start limit. The three listen routes deliberately live outside the `public` throttle group. The start limit was raised from 30 to 120 for in-person events where a room of phones shares one Wi-Fi address.
+
+**CORS on the listen routes.** `PublicListenerCors` (global middleware, prepended) answers these three paths for any origin, without credentials: a preflight gets 204 with `Access-Control-Allow-Origin: *`, methods `POST, OPTIONS`, the requested headers echoed back, and `Max-Age 86400`; every real response, errors and 429s included, gets `Allow-Origin: *` and `Access-Control-Expose-Headers: Retry-After`. Laravel's own `HandleCors` is told to skip these paths (`HandleCors::skipWhen` in `bootstrap/app.php`), so the rest of the API keeps the credentialed `CORS_ALLOWED_ORIGINS` rule. `*` is safe here because the routes are anonymous and browsers never send cookies to a wildcard origin; our own player sends none either (`useListenerSession` sets no `credentials`).
 
 ### `GET /public/stations/{slug}/listeners` (polled by every player, embed and dashboard)
 
@@ -293,7 +296,7 @@ Also read: `services.icecast.url/admin_user/admin_password` (`ICECAST_ADMIN_PASS
 13. **`max_listeners` (100/1000) is not enforced anywhere.** No Icecast, Liquidsoap or API code reads it; it is display copy (`UserResource`, account screen).
 14. **Client session edge cases.** If the effect is cleaned up before `/listen` returns (fast pause, navigation), the client discards the token: no beats and no `/end`, so the session sits in the live count for up to 45 s and the sweep closes it about a minute later with `seconds` near 0. After a `pagehide` (back/forward cache) the token is dropped but the effect stays mounted, so a restored page keeps playing with no session and never re-opens one.
 15. **No listener or job metrics in Prometheus** (see above), and the sweep is the only writer of most of these numbers.
-16. **Listen endpoints accept anything.** `store` doesn't check the station is on air or public, and an unknown `transport` is a 422 the client swallows (that listener gets no session). Abuse is bounded only by the 30/min per IP start limit.
+16. **Listen endpoints accept anything.** `store` doesn't check the station is on air or public, and an unknown `transport` is a 422 the client swallows (that listener gets no session). Abuse is bounded only by the 120/min per IP start limit; any website can call them from a browser (anyone could already call them with curl).
 17. **`useListenerCount` and the studio poll both hit the public endpoint**, which runs a container status fetch (`StationStatusService`, short TTL cache) per call; the per-IP `public` throttle is 60/min, which is why the client shares one feed per slug per tab.
 18. **Dead-ish:** the `player` device class and the comment that a Laravel-served manifest will create sessions for non-browser clients describe a path that doesn't exist.
 
