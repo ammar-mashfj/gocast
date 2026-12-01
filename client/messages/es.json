@@ -1,0 +1,1832 @@
+{
+  "Pricing": {
+    "eyebrow": "Precios",
+    "title": "Free es el producto completo.",
+    "lead": "Free no pide tarjeta y nunca caduca. <sm>Todo lo que ves abajo ya funciona hoy. </sm>Pro está ahí cuando se te quede pequeño.",
+    "lastUpdated": "Precios actualizados el {date}",
+    "lastUpdatedDate": "23 de noviembre de 2026",
+    "termLine": {
+      "monthly": "Un mes cada vez. Nada se renueva solo.",
+      "perMonth": "{price} al mes",
+      "save": "ahorra un {saving}%"
+    },
+    "free": {
+      "eyebrow": "Aquí empieza todo el mundo",
+      "lamp": "Ya disponible",
+      "per": "/ para siempre",
+      "lead": "Tú eres la emisora. Sal en vivo desde cualquier navegador, comparte un enlace y listo.",
+      "cta": "Empieza a emitir gratis",
+      "features": {
+        "listeners": "100 oyentes simultáneos",
+        "browser": "Emisión desde el navegador + pulsar para hablar",
+        "queue": "Cola de archivos con arrastrar y soltar",
+        "playerPage": "Página del reproductor para compartir, con metadatos en vivo",
+        "listenerCount": "Oyentes en tiempo real y récord histórico",
+        "hours": "Horas de emisión ilimitadas",
+        "bandwidth": "Sin factura de ancho de banda, nunca",
+        "noApp": "Tus oyentes no necesitan app ni cuenta"
+      },
+      "limits": "Emite micro, archivos o ambos. Suena mientras tu navegador está abierto y se calla cuando lo cierras."
+    },
+    "pro": {
+      "eyebrow": "Cuando se te quede pequeño",
+      "termLabel": "Duración de Pro",
+      "termShort": "{count, plural, =1 {Mensual} other {# meses}}",
+      "termLong": "{count, plural, =1 {mes} other {# meses}}",
+      "cta": "Empieza gratis y pásate a Pro",
+      "ctaAuthed": "Pásate a Pro desde tu panel",
+      "includes": "Todo lo de Free, y además",
+      "features": {
+        "autodj": "AutoDJ 24/7 desde tu biblioteca (3 GB)",
+        "schedule": "Listas y programación semanal",
+        "encoders": "Emite desde BUTT, Mixxx o cualquier codificador Icecast",
+        "streamUrl": "URL pública del stream para TuneIn y Sonos",
+        "embed": "Inserta tu reproductor en tu propio dominio",
+        "listeners": "1000 oyentes simultáneos",
+        "analytics": "90 días de estadísticas de oyentes, por país",
+        "support": "Soporte prioritario"
+      },
+      "footnote": "Mejora tu plan desde el panel cuando quieras."
+    },
+    "custom": {
+      "eyebrow": "A mano · Por encargo",
+      "name": "A medida",
+      "price": "Hablemos",
+      "lead": "Cuéntanos qué gestionas —una red, una emisora universitaria, un festival— y lo definimos contigo.",
+      "dialog": {
+        "title": "Cuéntanos qué necesitas",
+        "description": "Los planes a medida se preparan uno a uno. Háblanos de tu emisora y de lo que te falta.",
+        "confirmation": "Gracias, hemos recibido tu mensaje. Lo leeremos con calma y te responderemos.",
+        "submit": "Enviar solicitud"
+      },
+      "cta": "Habla con nosotros →",
+      "includes": "Todo lo de Pro, adaptado a ti",
+      "features": {
+        "listeners": "Oyentes ilimitados",
+        "whiteLabel": "Un reproductor de marca blanca",
+        "website": "Una web completa alrededor de tu reproductor: páginas, widgets y plantillas",
+        "unbuilt": "Algo que aún no hemos creado"
+      },
+      "addon": {
+        "eyebrow": "Extra · Diseño a medida",
+        "body": "Diseñamos tu web y tu reproductor según tu marca: tus colores, tu tipografía, tu maquetación. Presupuesto aparte."
+      }
+    }
+  },
+  "Cta": {
+    "title": "¿Todo listo para salir al aire?",
+    "titleAuthed": "¿Todo listo para tu próxima emisión?",
+    "lead": "Crea tu emisora en menos de un minuto. Gratis para siempre.",
+    "leadAuthed": "Vuelve a tu panel y sal en vivo con un clic.",
+    "cta": "Empieza a emitir gratis",
+    "ctaAuthed": "Abrir panel"
+  },
+  "TrustCues": {
+    "browser": {
+      "label": "Desde el navegador",
+      "hint": "Sin instalar nada, sin plugins"
+    },
+    "noApp": {
+      "label": "Tus oyentes no necesitan app",
+      "hint": "Tu enlace abre el reproductor en cualquier navegador"
+    },
+    "free": {
+      "label": "Gratis para siempre",
+      "hint": "Sin tarjeta para empezar"
+    }
+  },
+  "Nav": {
+    "home": "Inicio de GoCast",
+    "howItWorks": "Cómo funciona",
+    "pricing": "Precios",
+    "blog": "Blog",
+    "help": "Ayuda",
+    "signIn": "Iniciar sesión",
+    "signUp": "Registrarse",
+    "menu": "Menú",
+    "close": "Cerrar",
+    "site": "Sitio",
+    "openDashboard": "Abrir panel",
+    "dashboard": "Panel",
+    "signingOut": "Cerrando sesión…",
+    "signOut": "Cerrar sesión"
+  },
+  "Footer": {
+    "tagline": "Radio en vivo para todo el mundo, desde una pestaña del navegador.",
+    "groups": {
+      "explore": "Explorar",
+      "legal": "Legal"
+    },
+    "links": {
+      "help": "Ayuda",
+      "blog": "Blog",
+      "terms": "Términos",
+      "privacy": "Privacidad"
+    },
+    "contact": "Contacto",
+    "contacts": {
+      "hello": "Preguntas y soporte",
+      "business": "Colaboraciones y prensa"
+    },
+    "language": "Idioma"
+  },
+  "Metadata": {
+    "title": "GoCast — Crea una radio por internet desde tu navegador",
+    "description": "Sal al aire en 60 segundos y deja que AutoDJ mantenga tu emisora sonando 24/7. Transmite desde el navegador, programa tus listas y comparte un solo enlace: sin servidores ni descargas."
+  },
+  "Hero": {
+    "title": "Tu voz. Al aire en 60 segundos.",
+    "lead": "Sal en vivo desde tu navegador y tu voz toma el control. Termina el programa y AutoDJ mantiene la emisora al aire hasta que vuelvas.",
+    "leadAuthed": "Hola de nuevo. Abre tu panel para gestionar tus emisoras o entra al estudio y sal en vivo.",
+    "cta": "Crea tu emisora gratis",
+    "ctaAuthed": "Abrir el panel",
+    "stage": {
+      "stepsLabel": "Sal en vivo, estás al aire, AutoDJ",
+      "steps": {
+        "count": "Sal en vivo",
+        "live": "Al aire",
+        "autodj": "AutoDJ"
+      },
+      "autodjIsPro": "AutoDJ es una función Pro",
+      "next": {
+        "count": {
+          "next": "En vivo en"
+        },
+        "autodj": {
+          "now": "AutoDJ está al mando",
+          "next": "vuelves en vivo en"
+        },
+        "talking": {
+          "now": "Estás hablando",
+          "next": "el programa termina en"
+        },
+        "music": {
+          "now": "Suena tu música",
+          "next": "el micro se abre en"
+        }
+      },
+      "goingLive": "Saliendo en vivo",
+      "micLive": "Micro abierto",
+      "live": "En vivo",
+      "onAirAutodj": "Al aire · AutoDJ",
+      "morningCoffee": "Café de la mañana",
+      "ducked": "atenuada",
+      "fromLaptop": "desde tu portátil",
+      "listeningNow": "Escuchando ahora",
+      "listeners": {
+        "live": "Tu enlace, en su navegador.",
+        "autodj": "Siguen aquí, con AutoDJ.",
+        "waiting": "Te están esperando."
+      },
+      "studio": {
+        "yourFiles": "En vivo · Tus archivos",
+        "youreOn": "Estás al aire",
+        "holdToTalk": "Mantén para hablar",
+        "letGo": "Suelta para cerrar el micro",
+        "musicDips": "La música baja mientras hablas.",
+        "liveWhileHeld": "En vivo al pulsar"
+      },
+      "queue": {
+        "hasStation": "AutoDJ lleva la emisora",
+        "upNext": "A continuación",
+        "items": {
+          "stationId": "Identificador",
+          "drivetime": "Bloque de la tarde",
+          "brunch": "Brunch del finde"
+        },
+        "stepsAside": "Sal en vivo cuando quieras: AutoDJ se hace a un lado."
+      }
+    }
+  },
+  "Programme": {
+    "eyebrow": "Programación de AutoDJ",
+    "title": "Tu semana, al aire.",
+    "lead": "Configúrala una vez y la emisora la sigue, estés al micrófono, durmiendo o de vacaciones. Sal en vivo cuando quieras y tu voz toma el control; termina el programa y la programación sigue justo donde estaba.",
+    "points": {
+      "playlists": {
+        "title": "Listas, no una carpeta gigante",
+        "body": "Organiza tu biblioteca como piensa una emisora: por programa, por ambiente, por hora del día."
+      },
+      "order": {
+        "title": "En orden o aleatorio",
+        "body": "Reproduce una lista en el orden en que la armaste, o en modo aleatorio sin repetir ninguna canción hasta que hayan sonado todas."
+      },
+      "unattended": {
+        "title": "Sin estar pendiente",
+        "body": "Las franjas empiezan en el siguiente cambio de canción, o a la hora exacta si lo activas, en la zona horaria de tu emisora. Los huecos vuelven a tu rotación por defecto."
+      }
+    },
+    "proExtrasTitle": "También incluido en Pro",
+    "proExtras": {
+      "stream": {
+        "title": "Tu propia URL de stream",
+        "body": "Una URL pública de Icecast que funciona en TuneIn, Sonos, VLC y en cualquier directorio que la acepte."
+      },
+      "embed": {
+        "title": "Un reproductor en tu propia web",
+        "body": "Inserta el reproductor en vivo en cualquier página tuya. Un solo iframe, copiado desde tu panel."
+      },
+      "encoder": {
+        "title": "Transmite desde tu propio equipo",
+        "body": "BUTT, Mixxx o cualquier cliente de fuente Icecast se conecta directamente a tu emisora."
+      },
+      "audience": {
+        "title": "Descubre quién te escucha",
+        "body": "Noventa días de historial de oyentes, por día y por país. El contador en vivo y el récord histórico siguen gratis en todos los planes."
+      }
+    },
+    "onAir": "Al aire",
+    "connected": "Conectado",
+    "thisWeek": "Esta semana",
+    "filterLabel": "Mostrar una lista",
+    "all": "Todas",
+    "allTracks": "Todas las canciones",
+    "legendGaps": "Todas las canciones llena los huecos",
+    "legendNow": "Ahora, según el reloj de tu emisora",
+    "dayTabs": "Día",
+    "now": "Ahora",
+    "fromDay": "desde {day}",
+    "intoDay": "hasta {day}",
+    "playlists": {
+      "coffee": "Café de la mañana",
+      "drive": "Hora punta",
+      "brunch": "Brunch de finde",
+      "late": "Nocturno",
+      "sunday": "Domingo tranquilo"
+    },
+    "days": {
+      "short": {
+        "0": "Dom",
+        "1": "Lun",
+        "2": "Mar",
+        "3": "Mié",
+        "4": "Jue",
+        "5": "Vie",
+        "6": "Sáb"
+      },
+      "long": {
+        "0": "Domingo",
+        "1": "Lunes",
+        "2": "Martes",
+        "3": "Miércoles",
+        "4": "Jueves",
+        "5": "Viernes",
+        "6": "Sábado"
+      }
+    }
+  },
+  "UseCases": {
+    "eyebrow": "Para quién es",
+    "title": "Una plataforma, emisoras muy distintas.",
+    "lead": "DJs y músicos, redacciones de noticias, emisoras estudiantiles y comunitarias, iglesias y mezquitas. Mira cómo funciona cada una en GoCast.",
+    "seeHow": "Ver cómo",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "items": {
+      "djs": {
+        "title": "DJs",
+        "line": "Pincha mezclas en vivo desde tu navegador, sin instalar nada."
+      },
+      "news": {
+        "title": "Noticias",
+        "line": "Boletines cada hora, AutoDJ entre medias."
+      },
+      "musicians": {
+        "title": "Músicos y sellos",
+        "line": "Una emisora que solo pone tu catálogo."
+      },
+      "community-radio": {
+        "title": "Radio comunitaria",
+        "line": "Varios presentadores turnándose en una emisora."
+      },
+      "fm-simulcast": {
+        "title": "Emisoras FM",
+        "line": "Lleva tu emisora FM a internet con tu propio codificador."
+      },
+      "student-radio": {
+        "title": "Radio escolar y universitaria",
+        "line": "Una emisora llevada por estudiantes, noticias incluidas."
+      },
+      "ai-radio": {
+        "title": "Emisoras generadas con IA",
+        "line": "Música o programas hechos con IA, sonando día y noche."
+      },
+      "diaspora-radio": {
+        "title": "Radio de la diáspora y en tu idioma",
+        "line": "Radio en tu idioma para una comunidad en el extranjero."
+      },
+      "churches": {
+        "title": "Iglesias",
+        "line": "El culto del domingo en vivo, música de alabanza entre medias."
+      },
+      "mosques": {
+        "title": "Mezquitas",
+        "line": "La jutba del viernes en vivo, recitación del Corán el resto de la semana."
+      }
+    },
+    "pictures": {
+      "days": {
+        "mon": "Lun",
+        "tue": "Mar",
+        "wed": "Mié",
+        "fri": "Vie",
+        "sun": "Dom"
+      },
+      "campusNews": "Noticias del campus",
+      "lunchMix": "Mezcla del mediodía",
+      "sundayService": "Culto del domingo",
+      "worshipMusic": "Música de alabanza",
+      "khutbah": "Jutba",
+      "quranRecitation": "Recitación del Corán",
+      "liveMix": "Mezcla en vivo",
+      "onAir": "Al aire",
+      "yourCatalogue": "Tu catálogo",
+      "newsAt": "Noticias de las 14:00",
+      "online": "Online",
+      "encoderConnected": "Codificador conectado"
+    }
+  },
+  "ListenerLibrary": {
+    "liveRadio": "Radio en vivo",
+    "saved": "Tus emisoras guardadas",
+    "recent": "Sigue donde lo dejaste"
+  },
+  "Listen": {
+    "eyebrow": "Escucha",
+    "title": "Una emisora real, al aire ahora mismo.",
+    "leadShort": "El mismo estudio que tendrás tú. Dale a play: esto es lo que oyen tus oyentes.",
+    "lead": "La GoCast Official Station funciona con el mismo estudio que tendrás tú. Dale a play: esto es lo que oyen tus oyentes."
+  },
+  "OfficialPlayer": {
+    "connecting": "Conectando…",
+    "backShortly": "Vuelve al aire en breve.",
+    "tagline": "La emisora que nunca se despide.",
+    "offAir": "Fuera del aire",
+    "onAir": "Al aire",
+    "onAirListening": "Al aire · Estás escuchando",
+    "play": "Reproducir {name}",
+    "pause": "Pausar {name}",
+    "noAppNoAccount": "Sin app · Sin cuenta",
+    "openPlayerPage": "Abrir la página del reproductor",
+    "newTab": "(se abre en una pestaña nueva)"
+  },
+  "HowItWorks": {
+    "eyebrow": "Cómo funciona",
+    "title": "Tres pasos. Cero complicaciones.",
+    "lead": "Todo ocurre en tu navegador. Nada que instalar, ningún servidor que gestionar.",
+    "steps": {
+      "create": {
+        "time": "15 segundos",
+        "title": "Crea tu emisora",
+        "body": "Elige un nombre y un género, y reserva tu URL. Tu página del reproductor se publica al instante."
+      },
+      "live": {
+        "time": "1 clic",
+        "title": "Sal al aire",
+        "body": "Pulsa transmitir y tu navegador te emite en tiempo real, o sube una biblioteca y deja que AutoDJ <pro></pro> lleve la emisora por ti."
+      },
+      "share": {
+        "time": "Al instante",
+        "title": "Comparte tu enlace",
+        "body": "Envía tu página del reproductor a quien quieras. Hacen clic y escuchan. Sin descargar ninguna app."
+      }
+    },
+    "stepLabel": "Paso 0{n}",
+    "stepN": "Paso {n}",
+    "prevStep": "Paso anterior",
+    "nextStep": "Paso siguiente",
+    "screens": {
+      "yourUrl": "Tu URL",
+      "pageLive": "Tu página del reproductor está publicada",
+      "checking": "Comprobando…",
+      "micLive": "Micro abierto",
+      "offAir": "Fuera del aire",
+      "listeningNow": "Escuchando ahora"
+    }
+  },
+  "Studio": {
+    "section": {
+      "eyebrow": "Dentro del estudio",
+      "title": "Todo el estudio, en una pestaña.",
+      "lead": "Pon la música en cola, abre el micro y mira cómo llega la audiencia.",
+      "leadTry": "Pruébalo: mantén el pad o Espacio y arrastra la escaleta."
+    },
+    "demo": {
+      "feats": {
+        "order": {
+          "tab": "Escaleta",
+          "title": "Una escaleta, no un selector de archivos",
+          "body": "Arrastra canciones, reordénalas mientras suenan, repite una o todas. El deck descuenta lo que le queda a la canción al aire, para que sepas cuándo hablar."
+        },
+        "mic": {
+          "tab": "Micro",
+          "title": "Un micro que se comporta como una mesa de mezclas",
+          "body": "Mantén Espacio y la música de fondo baja bajo tu voz, y vuelve a subir al soltar. Monitoriza con auriculares mientras tanto: el micro nunca está abierto si tú no lo abres."
+        },
+        "room": {
+          "tab": "Audiencia",
+          "title": "Tu audiencia, mientras estás al aire",
+          "body": "Tu número de oyentes se mueve en tiempo real junto al deck, con tu enlace a un clic para copiarlo. Compártelo sin salir del aire."
+        }
+      },
+      "windowTab": "Estudio · Night Bus",
+      "hintDesktop": "Mantén pulsado, o mantén Espacio. La música baja mientras hablas.",
+      "hintPhone": "Mantén pulsado. La música baja mientras hablas.",
+      "tabsLabel": "Dentro del estudio",
+      "micLive": "Micro abierto",
+      "live": "En vivo",
+      "bedDucked": "Fondo −12 dB · Atenuado",
+      "bedFull": "Fondo 0 dB",
+      "runningOrder": "Escaleta",
+      "dragToReorder": "Arrastra para reordenar",
+      "queue": {
+        "id": {
+          "badge": "ID",
+          "title": "Identificador",
+          "sub": "Night Bus, cada hora"
+        },
+        "ad": {
+          "badge": "PUB",
+          "title": "Mención del patrocinador",
+          "sub": "Corner Records"
+        }
+      },
+      "pad": {
+        "youreOn": "Estás al aire",
+        "holdToTalk": "Mantén para hablar",
+        "letGo": "Suelta para cerrar el micro",
+        "liveWhileHeld": "En vivo al pulsar"
+      },
+      "stats": {
+        "onAir": "Al aire",
+        "heardLater": "se oye 15–20 s después",
+        "audioLost": "Audio perdido"
+      },
+      "room": {
+        "listeningNow": "Escuchando ahora",
+        "peak": "Pico {peak}",
+        "copied": "Copiado",
+        "copyLink": "Copiar enlace"
+      }
+    },
+    "deck": {
+      "label": "Una demo funcional del estudio",
+      "qrMessage": "¡Bienvenido a GoCast! Acabas de escanear una emisora que (todavía) no existe. Late Shift es solo una demo: ponle nombre a la tuya y estará al aire en un minuto: https://gocast.fm",
+      "onMic": "Al micro",
+      "live": "En vivo",
+      "silence": "Silencio",
+      "onAirNow": "Al aire ahora",
+      "paused": "En pausa",
+      "left": "Quedan {time}",
+      "talkUp": "Habla ya: ",
+      "upNext": "A continuación · ",
+      "play": "Reproducir",
+      "pause": "Pausar",
+      "nextTrack": "Siguiente canción",
+      "youreOn": "Estás al aire",
+      "holdAnywhere": "Mantén pulsado aquí para hablar",
+      "micLiveWhileHeld": "Micro abierto al pulsar",
+      "ducked": "Música atenuada bajo tu voz · suelta para parar",
+      "hintPhone": "Mantén el dedo pulsado mientras hablas",
+      "hintDesktop": "O mantén Espacio mientras el deck está en pantalla",
+      "bedTalking": "Fondo al 20 % mientras hablas",
+      "bedFull": "Fondo a volumen completo",
+      "nothingPlaying": "No suena nada ahora mismo.",
+      "repeat": {
+        "all": "Repetir todas",
+        "one": "Repetir una"
+      },
+      "listening": "Escuchando",
+      "rightNow": "ahora mismo",
+      "peak": "Pico",
+      "allTime": "histórico",
+      "runningOrder": "Escaleta",
+      "qrBigger": "Ver el código QR más grande",
+      "scanMe": "Escanéame",
+      "pointCamera": "Apunta la cámara de tu móvil.",
+      "qrTitle": "Código QR de demostración",
+      "demoLinkToast": "Esa es una demo. Tu emisora tiene su propio enlace en cuanto le pones nombre.",
+      "copyLink": "Copiar enlace",
+      "spaceToast": "Mantén el pad, o mantén Espacio, para hablar.",
+      "keys": {
+        "Space": {
+          "cap": "Espacio",
+          "label": "hablar"
+        },
+        "K": {
+          "cap": "K",
+          "label": "play / pausa"
+        },
+        "N": {
+          "cap": "N",
+          "label": "siguiente"
+        },
+        "P": {
+          "cap": "P",
+          "label": "anterior"
+        },
+        "R": {
+          "cap": "R",
+          "label": "repetir"
+        }
+      },
+      "shortcutsNote": "Los atajos funcionan mientras el deck está en pantalla."
+    }
+  },
+  "For": {
+    "churches": {
+      "meta": {
+        "title": "Radio para iglesias: transmite tus cultos en vivo",
+        "description": "Transmite el culto en vivo desde la mesa de sonido. Los miembros abren un enlace, sin instalar nada. Gratis para cultos en vivo; Pro pone música de adoración toda la semana."
+      },
+      "breadcrumbLabel": "Ruta de navegación",
+      "breadcrumb": "Para iglesias",
+      "hero": {
+        "title": "El culto de tu iglesia, en vivo en tu propia emisora.",
+        "lead": "Transmite el culto desde el portátil de la mesa de sonido. Quienes no pueden salir de casa, los enfermos y los miembros que viven lejos abren un enlace y lo escuchan en directo, sin instalar ninguna app. Gratis para cultos en vivo.",
+        "secondary": "Mira un domingo en GoCast →"
+      },
+      "cta": "Crea la emisora de tu iglesia",
+      "sunday": {
+        "eyebrow": "Un domingo en GoCast",
+        "title": "En vivo durante el culto. Música de adoración el resto de la semana.",
+        "lead": "Grace Chapel sale en vivo dos veces cada domingo: desde la mesa de sonido por la mañana y desde el portátil del pastor por la tarde. Entre cultos, y toda la semana, la emisora pone su propia música de adoración."
+      },
+      "setup": {
+        "eyebrow": "Cómo se monta",
+        "title": "Usa el sonido que ya tienes.",
+        "lead": "Si tu iglesia ya tiene mesa de sonido, tienes todo lo necesario. La mesa va al portátil, el portátil sale en vivo desde el navegador y cualquiera con el enlace puede escuchar."
+      },
+      "features": {
+        "eyebrow": "Lo que usan las iglesias",
+        "title": "Pensado para quienes no pueden estar en la sala.",
+        "lead": "Cuatro cosas en las que se apoyan las iglesias en GoCast. Dos son gratis en todas las emisoras; dos vienen con Pro.",
+        "items": {
+          "desk": {
+            "title": "En vivo desde la mesa de sonido",
+            "body": "Elige la interfaz USB de la mesa como micrófono y la congregación oye la misma mezcla que la sala. Sin codificador ni software de streaming."
+          },
+          "everyone": {
+            "title": "Para todos los que no pueden ir",
+            "body": "Quienes no pueden salir de casa, los enfermos, los que trabajan el domingo o viven fuera. Abren un enlace en cualquier móvil, sin app y sin cuenta."
+          },
+          "music": {
+            "title": "Música de adoración entre cultos",
+            "body": "Sube tus canciones y sermones, define una programación semanal y la emisora sigue al aire toda la semana. Sal en vivo y tomas el control; termina y la música vuelve."
+          },
+          "website": {
+            "title": "En la web de tu iglesia",
+            "body": "Pon el reproductor en vivo en tu propia web con un solo fragmento copiado, para que el botón Escuchar de la web reproduzca el culto."
+          }
+        }
+      },
+      "faq": {
+        "eyebrow": "Lo que preguntan las iglesias",
+        "title": "Antes de tu primer domingo.",
+        "lead": "Las preguntas que más nos hacen las iglesias al crear su emisora.",
+        "free": {
+          "q": "¿De verdad es gratis transmitir nuestros cultos?",
+          "a": "Sí. Con Free puedes transmitir en vivo desde un navegador todas las horas que quieras, para hasta 100 oyentes a la vez, sin tarjeta. La emisora está al aire mientras estás en vivo y en silencio cuando terminas. Pro añade música de adoración entre cultos, una programación semanal, el reproductor en tu web y hasta 1000 oyentes.",
+          "link": "Free y Pro, lado a lado"
+        },
+        "app": {
+          "q": "¿Los miembros necesitan una app o una cuenta para escuchar?",
+          "a": "No. Compartes un enlace, en el boletín, en el grupo de WhatsApp de la iglesia o en tu web, y abre el reproductor en cualquier navegador, en un móvil, una tableta o un ordenador. Los oyentes también pueden dejar su email en el reproductor para enterarse de cuándo vuelves a salir en vivo."
+        },
+        "desk": {
+          "q": "¿Podemos usar nuestra mesa de sonido y nuestros micrófonos?",
+          "a": "Sí. Conecta la salida de la mesa al portátil, normalmente con una interfaz de audio USB, y elígela como micrófono en el estudio de GoCast. Lo que envía la mesa, el micro del púlpito, el coro y la banda, es lo que sale al aire.",
+          "link": "Cómo salir en vivo desde el navegador"
+        },
+        "longService": {
+          "q": "¿Se cortará la transmisión en mitad de un culto largo?",
+          "a": "No mientras el estudio esté abierto. Deja la pestaña de GoCast abierta en el portátil durante todo el culto, y el portátil enchufado y sin suspenderse. Si el navegador se cierra, la transmisión termina con él. Con Pro, si el portátil se desconecta, AutoDJ sigue con tu música hasta que vuelvas.",
+          "link": "Por qué una emisora sale del aire"
+        },
+        "later": {
+          "q": "¿Se puede escuchar más tarde el sermón del domingo pasado?",
+          "a": "GoCast es radio en vivo, no un pódcast, así que los cultos no se graban por ti. Con Pro puedes subir una grabación del sermón y programarla para que vuelva a sonar, por ejemplo el miércoles por la tarde.",
+          "link": "Programar listas por horario"
+        },
+        "songs": {
+          "q": "¿Podemos poner canciones de adoración en nuestra emisora?",
+          "a": "Sí, pero la licencia corre de tu cuenta. La mayoría de las canciones de adoración tienen derechos de autor, y emitirlas requiere una licencia que cubra el lugar donde están tus oyentes. Muchas iglesias usan una licencia de streaming como la de CCLI, donde está disponible. GoCast aloja tu emisora; no licencia la música que pones."
+        },
+        "website": {
+          "q": "¿Podemos poner el reproductor en la web de la iglesia?",
+          "a": "Sí, con Pro. Copia el fragmento para insertar desde tu panel en cualquier página de tu web y el reproductor en vivo aparece ahí.",
+          "link": "Cómo insertar el reproductor"
+        }
+      },
+      "closing": {
+        "title": "Este domingo, al aire.",
+        "lead": "Crea la emisora de tu iglesia en menos de un minuto y sal en vivo desde la mesa de sonido. Gratis para cultos en vivo."
+      },
+      "pictures": {
+        "sundayTitle": "Domingo en Grace Chapel",
+        "liveFree": "En vivo · Free",
+        "onAirNow": "Al aire ahora",
+        "live": "En vivo",
+        "sundayNote": "Con Free la emisora está al aire solo en las filas en vivo, y en silencio entre medias. Pro llena los huecos con tu propia música.",
+        "sunday": {
+          "morning": {
+            "title": "Adoración matinal",
+            "note": "Tu lista, desde la biblioteca"
+          },
+          "service": {
+            "title": "Culto del domingo",
+            "note": "En vivo desde la mesa de sonido"
+          },
+          "worship": {
+            "title": "Música de adoración",
+            "note": "Arranca sola cuando termina el culto"
+          },
+          "evening": {
+            "title": "Oración de la tarde",
+            "note": "En vivo desde el portátil del pastor"
+          },
+          "night": {
+            "title": "Himnos toda la noche",
+            "note": "Hasta el próximo culto en vivo"
+          }
+        },
+        "setup": {
+          "desk": {
+            "k": "Mesa de sonido",
+            "v": "la mezcla que ya haces"
+          },
+          "laptop": {
+            "k": "Portátil",
+            "v": "GoCast abierto en el navegador"
+          },
+          "listeners": {
+            "k": "Oyentes",
+            "v": "un enlace, cualquier móvil"
+          }
+        }
+      },
+      "demo": {
+        "preview": "Vista previa · lo que ven los miembros el domingo",
+        "live": "En vivo",
+        "now": "Ahora",
+        "onAir": "Al aire {clock}",
+        "listening": "<count></count> escuchando",
+        "order": {
+          "welcome": {
+            "now": "Bienvenida y avisos",
+            "by": "Pastora Ruth"
+          },
+          "hymn1": {
+            "now": "Himno: Sublime gracia",
+            "by": "Coro y congregación"
+          },
+          "reading": {
+            "now": "Lectura: Lucas 10:25–37",
+            "by": "Lee Daniel"
+          },
+          "sermon": {
+            "now": "Sermón: Ama a tu prójimo",
+            "by": "Pastora Ruth"
+          },
+          "prayers": {
+            "now": "Oración de los fieles",
+            "by": "Dirige Grace"
+          },
+          "hymn2": {
+            "now": "Himno: Sé tú mi visión",
+            "by": "Coro y congregación"
+          }
+        }
+      }
+    },
+    "student-radio": {
+      "meta": {
+        "title": "Radio escolar y universitaria, gratis para empezar",
+        "description": "Crea una emisora escolar o universitaria que funciona en el navegador: programas a la hora del almuerzo, noticias del campus y entrevistas, con un solo enlace para todo el centro. Gratis para empezar."
+      },
+      "breadcrumbLabel": "Ruta de navegación",
+      "breadcrumb": "Para radio escolar y universitaria",
+      "breadcrumbLd": "Para radio escolar y universitaria",
+      "hero": {
+        "title": "Una emisora estudiantil, al aire a la hora del almuerzo.",
+        "lead": "Los estudiantes presentan, informan y producen desde un portátil del aula. Todo el centro escucha con un solo enlace, en cualquier móvil, sin instalar nada. Gratis para empezar, y sin proyecto de informática.",
+        "secondary": "Para docentes →"
+      },
+      "cta": "Crea la emisora de tu centro",
+      "skills": {
+        "eyebrow": "Lo que aprenden los estudiantes",
+        "title": "Una redacción en el aula.",
+        "lead": "La radio es una fecha de entrega cada día. Una emisora escolar les da a los estudiantes la experiencia real: una audiencia en vivo, un reloj que no espera y un programa que es suyo.",
+        "items": {
+          "presenting": {
+            "title": "Presentar",
+            "body": "Hablar con claridad a una audiencia que no ven, con el reloj en marcha."
+          },
+          "reporting": {
+            "title": "Informar",
+            "body": "Encontrar una noticia en el campus, comprobarla y leerla como boletín."
+          },
+          "producing": {
+            "title": "Producir",
+            "body": "Escribir una escaleta, controlar el tiempo y dar paso entre presentadores."
+          },
+          "audience": {
+            "title": "Conocer a la audiencia",
+            "body": "Seguir el recuento de oyentes en vivo y, con Pro, de dónde son."
+          }
+        }
+      },
+      "before": {
+        "eyebrow": "Para docentes",
+        "title": "Antes de que los estudiantes salgan al aire.",
+        "lead": "Una emisora escolar es publicar. Cuatro cosas que preparar primero.",
+        "step": "Paso {n}",
+        "items": {
+          "teacher": "Un docente o miembro del personal es el titular de la cuenta. Todos en GoCast deben tener 13 años o más.",
+          "public": "La emisora es pública: cualquiera con el enlace puede escuchar, y puede aparecer en los listados de emisoras de GoCast.",
+          "names": "Usa solo nombres de pila al aire, y deja fuera horarios, localidades y cualquier cosa que permita ubicar a un estudiante.",
+          "login": "Comparte el acceso solo con los estudiantes que supervisas, y cambia la contraseña al final del curso."
+        }
+      },
+      "plans": {
+        "eyebrow": "Free y Pro, para un centro educativo",
+        "title": "Los programas del almuerzo son gratis.",
+        "lead": "La mayoría de las emisoras escolares empiezan con Free. Pro es para cuando quieres la emisora al aire todo el día, entre los programas en vivo.",
+        "feature": "Función",
+        "included": "Incluido",
+        "notIncluded": "No incluido",
+        "freeListeners": "100",
+        "proListeners": "1000",
+        "rows": {
+          "live": "Programas en vivo desde cualquier navegador",
+          "studio": "Micro, archivos y hablar sobre la música en el estudio",
+          "link": "Un enlace que se abre en cualquier móvil",
+          "listeners": "Oyentes a la vez",
+          "autodj": "Música y programas grabados cuando nadie está en vivo",
+          "schedule": "Una programación semanal de programas estudiantiles",
+          "embed": "El reproductor en la web del centro",
+          "countries": "Historial de oyentes por país"
+        }
+      },
+      "faq": {
+        "eyebrow": "Lo que preguntan los centros",
+        "title": "Antes de tu primer programa.",
+        "lead": "Lo que nos preguntan docentes y emisoras estudiantiles antes de salir al aire.",
+        "students": {
+          "q": "¿Pueden los estudiantes llevar la emisora ellos solos?",
+          "a": "Los estudiantes de 13 años o más pueden presentar, producir y manejar el estudio. Recomendamos que un docente o miembro del personal sea el titular de la cuenta, inicie la sesión para los estudiantes y esté presente mientras están en vivo, sobre todo en un centro con alumnos más pequeños. Una emisora tiene un solo acceso, así que quien lo tiene es responsable de lo que sale al aire."
+        },
+        "private": {
+          "q": "¿Podemos hacer que la emisora sea privada para el centro?",
+          "a": "No. Todas las emisoras de GoCast son públicas: cualquiera con el enlace puede escuchar, y las emisoras pueden aparecer en nuestros listados públicos. Planifica tus programas como cualquier cosa que el centro publica en internet, y deja los datos personales de los estudiantes fuera del aire."
+        },
+        "equipment": {
+          "q": "¿Qué equipo necesitamos?",
+          "a": "Un portátil con navegador y un micrófono. Un micrófono USB suena mucho mejor que el del portátil, y una pequeña mesa de mezclas permite que dos presentadores y un invitado compartan el programa. Elige el micro o la mesa como entrada en el estudio de GoCast.",
+          "link": "Cómo salir en vivo desde el navegador"
+        },
+        "network": {
+          "q": "¿Funcionará en la red del centro?",
+          "a": "Normalmente sí. El estudio comprueba tu conexión antes de salir en vivo y elige una tasa de bits que la red pueda sostener. Si la comprobación falla en la red del centro pero funciona en casa, pide a tu equipo de informática que permita GoCast."
+        },
+        "music": {
+          "q": "¿Pueden los estudiantes poner música en la emisora?",
+          "a": "Solo música que tengas licencia para emitir por internet. La licencia musical de un centro suele cubrir poner música en el centro, no emitirla por internet, y GoCast no la proporciona. Charlas, noticias, entrevistas y música hecha por los propios estudiantes no tienen ningún problema."
+        },
+        "free": {
+          "q": "¿Es gratis?",
+          "a": "Los programas en vivo son gratis: desde cualquier navegador, todo el tiempo que quieras, para hasta 100 oyentes a la vez, sin tarjeta. La emisora está al aire mientras alguien está en vivo. Pro añade música y programas grabados entre los programas en vivo, una programación semanal, el reproductor en tu web y hasta 1000 oyentes.",
+          "link": "Free y Pro, lado a lado"
+        }
+      },
+      "closing": {
+        "title": "Al aire a la hora del almuerzo.",
+        "lead": "Crea la emisora de tu centro en menos de un minuto y sal en vivo desde un portátil del aula. Gratis para empezar, sin tarjeta."
+      },
+      "demo": {
+        "preview": "Vista previa · el programa del almuerzo de hoy",
+        "live": "En vivo desde el aula 14",
+        "onAir": "Al aire",
+        "rundown": {
+          "intro": {
+            "item": "Presentación y el tiempo de hoy",
+            "who": "Maya"
+          },
+          "news": {
+            "item": "Noticias del campus: el nuevo horario de la biblioteca",
+            "who": "Ethan"
+          },
+          "interview": {
+            "item": "Entrevista: el jefe de ciencias",
+            "who": "Maya y Priya"
+          },
+          "sports": {
+            "item": "Resultados deportivos",
+            "who": "Jordan"
+          },
+          "requests": {
+            "item": "Peticiones de 9.º curso",
+            "who": "Priya"
+          },
+          "signoff": {
+            "item": "Despedida",
+            "who": "Todos"
+          }
+        }
+      }
+    },
+    "ai-radio": {
+      "meta": {
+        "title": "Crea una emisora de radio con IA: música con IA al aire 24/7",
+        "description": "Convierte tu música o tus programas generados con IA en una emisora que suena día y noche. Cada canción nivelada al mismo volumen, sin repeticiones hasta que hayan sonado todas."
+      },
+      "breadcrumbLabel": "Ruta de navegación",
+      "breadcrumb": "Para emisoras hechas con IA",
+      "hero": {
+        "badge": "24/7 necesita AutoDJ",
+        "title": "Tu música con IA, al aire día y noche.",
+        "lead": "Genera las canciones, súbelas de una vez y tu emisora las pone día y noche. Todas al mismo volumen, y sin repeticiones hasta que haya sonado toda la biblioteca.",
+        "secondary": "Cómo funciona el modo aleatorio →"
+      },
+      "cta": "Crea tu emisora con IA",
+      "deck": {
+        "eyebrow": "El modo aleatorio",
+        "title": "Cientos de canciones, y ninguna dos veces hasta que hayan sonado todas.",
+        "lead": "La IA hace bibliotecas grandes, y una biblioteca grande con un mal modo aleatorio sigue repitiendo. AutoDJ reparte la lista como una baraja: cada canción una vez por vuelta, y luego se vuelve a barajar."
+      },
+      "steps": {
+        "eyebrow": "Del generador al oyente",
+        "title": "Tres pasos, y a dejarla sonar.",
+        "lead": "Sin servidor, sin software de streaming, sin scripts de listas.",
+        "items": {
+          "make": {
+            "title": "Haz la música",
+            "body": "Genera canciones, mezclas o programas hablados en la herramienta de IA que ya usas, y expórtalos como archivos de audio."
+          },
+          "drop": {
+            "title": "Súbelas",
+            "body": "Selecciona o arrastra decenas de archivos a la vez: MP3, WAV, FLAC y más, hasta 300 MB por archivo. Los títulos salen de las etiquetas de cada archivo."
+          },
+          "leave": {
+            "title": "Déjala sonar",
+            "body": "AutoDJ pone la biblioteca día y noche, en orden aleatorio o seguido, con una programación semanal si quieres. Un solo enlace para los oyentes."
+          }
+        }
+      },
+      "rights": {
+        "eyebrow": "Los derechos",
+        "tag": "Lee esto",
+        "title": "Hecho con IA sigue significando las condiciones de alguien.",
+        "body1": "Si puedes emitir una canción generada lo decide la herramienta que la hizo, y muchas solo lo permiten en un plan de pago. Compruébalo antes de subirla. GoCast aloja tu emisora; no licencia lo que suena en ella.",
+        "body2": "Y nada de voces clonadas de personas reales: nuestras condiciones no permiten suplantar a nadie."
+      },
+      "faq": {
+        "eyebrow": "Preguntas sobre emisoras con IA",
+        "title": "Antes de ponerla 24/7.",
+        "lead": "Lo primero que nos preguntan quienes llevan emisoras con IA.",
+        "allowed": {
+          "q": "¿Puedo emitir música generada con IA?",
+          "a": "Depende de la herramienta que la hizo. Muchos generadores de música con IA solo conceden derechos comerciales o de streaming en sus planes de pago, y sus condiciones cambian, así que comprueba qué permite el tuyo para las canciones que subes. GoCast aloja tu emisora; no licencia la música que suena en ella."
+        },
+        "volumes": {
+          "q": "Mis canciones con IA tienen volúmenes distintos. ¿Importa?",
+          "a": "No. GoCast mide el volumen de cada canción al subirla y la pone al nivel de la emisora, para que los oyentes no tengan que tocar el volumen entre canciones. Es un ajuste fijo por canción, no compresión, así que nada bombea ni respira."
+        },
+        "repeats": {
+          "q": "¿Oirán los oyentes la misma canción dos veces seguidas?",
+          "a": "No. Una lista en modo aleatorio pone cada canción una vez antes de repetir ninguna, y cuando vuelve a empezar, la primera canción nunca es la que acaba de sonar.",
+          "link": "Las listas y la rotación"
+        },
+        "voice": {
+          "q": "¿Puedo usar una voz de IA para presentar o dar noticias?",
+          "a": "Sí, siempre que no sea una copia de la voz de una persona real. Nuestras condiciones no permiten suplantar a otra persona, así que usa voces sintéticas originales o con licencia. Avisar a los oyentes de que la emisora está hecha con IA, en su descripción, es una buena práctica."
+        },
+        "howMany": {
+          "q": "¿Cuántas canciones puedo subir?",
+          "a": "Con Pro, una biblioteca de 3 GB: unos 750 MP3 de cuatro minutos. Hasta 300 MB por archivo, así que también caben mezclas generadas de una hora.",
+          "link": "Cómo subir tu música"
+        },
+        "free": {
+          "q": "¿Puedo tener una emisora con IA en el plan gratuito?",
+          "a": "Solo mientras estás ahí: con Free, la emisora reproduce lo que pones en cola en el estudio del navegador y se queda en silencio cuando cierras la pestaña. Una emisora que suena sola, día y noche, es para lo que sirve el AutoDJ de Pro.",
+          "link": "Free y Pro, lado a lado"
+        }
+      },
+      "closing": {
+        "title": "Siempre encendida. Nunca igual dos veces.",
+        "lead": "Crea tu emisora en menos de un minuto, sube tus canciones con Pro y déjala sonar."
+      },
+      "demo": {
+        "preview": "Vista previa · una emisora con IA, día 41",
+        "onAir": "Al aire · 24/7",
+        "now": "Ahora",
+        "genre": "Synthwave hecho con IA",
+        "asUploaded": "Al subirla",
+        "onAirMeter": "Al aire",
+        "played": "{played} de {deck} sonadas, sin repeticiones aún"
+      },
+      "deckKey": {
+        "played": {
+          "title": "{count} sonadas",
+          "body": "Gastadas en esta vuelta. Ninguna vuelve hasta que hayan sonado las demás."
+        },
+        "onAir": {
+          "title": "{count} al aire",
+          "body": "Sacada al azar de las que quedan, nunca la que acaba de sonar."
+        },
+        "toGo": {
+          "title": "{count} por sonar",
+          "body": "Después se vuelve a barajar y empieza una vuelta nueva."
+        }
+      }
+    },
+    "diaspora-radio": {
+      "meta": {
+        "title": "Radio de la diáspora: tu idioma, en todo el mundo",
+        "description": "Crea una emisora online para tu comunidad en el extranjero, en tu propio idioma. La familia, en casa y fuera, abre un enlace, sin app. Gratis para salir en vivo."
+      },
+      "breadcrumbLabel": "Ruta de navegación",
+      "breadcrumb": "Para radio de la diáspora y en tu idioma",
+      "breadcrumbLd": "Para radio de la diáspora y en tu idioma",
+      "hero": {
+        "title": "La radio de casa, en tu propio idioma, estés donde estés.",
+        "lead": "Crea una emisora para tu comunidad en el extranjero: noticias, música, fe y charla en el idioma con el que creciste. La familia en cinco países abre el mismo enlace, sin instalar ninguna app. Gratis para salir en vivo.",
+        "secondary": "Un programa, seis países →"
+      },
+      "cta": "Crea la emisora de tu comunidad",
+      "board": {
+        "eyebrow": "Allí donde fue tu gente",
+        "title": "Un programa, escuchado en seis países a la vez.",
+        "lead": "Una emisora de la diáspora es tu tierra, enviada a todos los lugares donde vive tu comunidad. Sal en vivo el domingo por la tarde en Lagos y en Houston es domingo a mediodía, y todos los oyentes oyen el mismo programa en el mismo momento."
+      },
+      "language": {
+        "eyebrow": "Tu idioma, de principio a fin",
+        "title": "Todo lo que los oyentes ven y oyen es tuyo.",
+        "lead": "Cualquier idioma, cualquier escritura, de izquierda a derecha o de derecha a izquierda. Lo único en inglés es el panel desde el que llevas la emisora.",
+        "anyLanguage": "Cualquier idioma",
+        "dashboard": "El panel",
+        "englishForNow": "En inglés, por ahora",
+        "items": {
+          "name": "El nombre de tu emisora",
+          "description": "Su descripción y su imagen",
+          "shows": "Cada programa, cada palabra al aire",
+          "titles": "Los títulos de canciones y programas en el reproductor"
+        }
+      },
+      "pro": {
+        "eyebrow": "Entre programas en vivo",
+        "title": "Al aire en todas las zonas horarias.",
+        "body1": "Cuando nadie está en vivo, AutoDJ pone tu biblioteca con una programación semanal ajustada a la zona horaria de tu emisora: música de mañana cuando es de mañana en casa, el sermón del viernes otra vez el sábado, canciones de tu tierra toda la noche.",
+        "body2": "Y la página de audiencia muestra en qué países están tus oyentes, para que sepas adónde ha ido tu gente."
+      },
+      "faq": {
+        "eyebrow": "Lo que preguntan las comunidades",
+        "title": "Antes de tu primera emisión.",
+        "lead": "Lo que nos preguntan las emisoras de la diáspora y en otros idiomas antes de salir al aire.",
+        "language": {
+          "q": "¿GoCast está en mi idioma?",
+          "a": "Tu emisora sí: su nombre, descripción, programas y títulos de canciones pueden estar en cualquier idioma y cualquier escritura, incluidas las de derecha a izquierda como el árabe, y eso es lo que ven los oyentes. El panel desde el que la llevas está en inglés por ahora."
+        },
+        "app": {
+          "q": "¿Mis familiares mayores necesitan una app?",
+          "a": "No. Envíales el enlace por WhatsApp o por SMS, y abre el reproductor en el navegador de su móvil. Pulsan play. No hay cuenta que crear ni nada que instalar."
+        },
+        "home": {
+          "q": "¿Pueden escuchar en mi país de origen?",
+          "a": "Sí, en cualquier lugar donde GoCast no esté bloqueado: tu emisora está en la web abierta, y con Pro la página de audiencia muestra en qué países están tus oyentes. GoCast no evita bloqueos ni oculta quién lleva una emisora."
+        },
+        "timezone": {
+          "q": "¿Qué zona horaria usa la programación?",
+          "a": "La de tu emisora, que eliges tú: la hora de casa, o la de la ciudad donde vive la mayoría de tus oyentes. Las franjas de AutoDJ empiezan a esa hora en esa zona horaria, con el horario de verano incluido (Pro).",
+          "link": "Programar por horario"
+        },
+        "music": {
+          "q": "¿Podemos poner música de nuestra tierra?",
+          "a": "Sí, con una licencia que lo cubra. Emitir por internet música de otros suele requerir una licencia para los países donde están tus oyentes, y GoCast no la proporciona. Charlas, noticias, programas religiosos, entrevistas y música que los artistas han autorizado no necesitan nada más."
+        },
+        "free": {
+          "q": "¿Es gratis?",
+          "a": "Salir en vivo es gratis: desde cualquier navegador, todo el tiempo que quieras, para hasta 100 oyentes a la vez, sin tarjeta. La emisora está al aire mientras estás en vivo. Pro añade AutoDJ y programación, oyentes por país, el reproductor en tu web y hasta 1000 oyentes.",
+          "link": "Free y Pro, lado a lado"
+        }
+      },
+      "closing": {
+        "title": "Tu tierra, en un enlace.",
+        "lead": "Crea la emisora de tu comunidad en menos de un minuto y sal en vivo desde el navegador. Gratis para empezar, sin tarjeta."
+      },
+      "boardDemo": {
+        "show": "Domingo en vivo desde Lagos",
+        "stationTime": "Hora de la emisora {time} WAT",
+        "listeningIn": "Escuchan en",
+        "localTime": "Hora local",
+        "share": "Audiencia",
+        "day": "Dom",
+        "caption": "Un programa, seis países. Cuotas como estas salen de la página de audiencia, que Pro guarda durante 90 días.",
+        "rows": {
+          "ng": {
+            "country": "Nigeria",
+            "note": "Origen"
+          },
+          "uk": {
+            "country": "Reino Unido"
+          },
+          "us": {
+            "country": "Estados Unidos",
+            "note": "Houston"
+          },
+          "ca": {
+            "country": "Canadá",
+            "note": "Toronto"
+          },
+          "ie": {
+            "country": "Irlanda"
+          },
+          "ae": {
+            "country": "EAU",
+            "note": "Dubái"
+          }
+        }
+      },
+      "demo": {
+        "preview": "Vista previa · cinco emisoras, cinco idiomas",
+        "live": "En vivo",
+        "broadcastingFrom": "Emitiendo desde {city}",
+        "from": {
+          "london": "Londres",
+          "berlin": "Berlín",
+          "toronto": "Toronto",
+          "minneapolis": "Minneapolis",
+          "dubai": "Dubái"
+        }
+      }
+    },
+    "mosques": {
+      "meta": {
+        "title": "Radio para mezquitas: transmite la jutba y el Corán en vivo",
+        "description": "Transmite gratis la jutba del viernes, las lecciones y el tarawih en vivo desde tu mezquita. Con Pro, la recitación del Corán suena entre medias. Los oyentes abren un enlace, sin app."
+      },
+      "breadcrumbLabel": "Ruta de navegación",
+      "breadcrumb": "Para mezquitas",
+      "hero": {
+        "title": "La jutba, escuchada en cada hogar.",
+        "lead": "Transmite en vivo la jutba del viernes, las lecciones y el tarawih desde el equipo de sonido de tu mezquita. Entre medias, tu emisora puede poner recitación del Corán. Los oyentes abren un enlace en cualquier móvil. Gratis para salir en vivo.",
+        "secondary": "Mira un viernes →"
+      },
+      "cta": "Crea la emisora de tu mezquita",
+      "friday": {
+        "eyebrow": "Un viernes en Al-Noor",
+        "title": "En vivo cuando habla el imán. Recitación entre medias.",
+        "lead": "La mezquita sale en vivo después del Fayr, para el Yumu’a y para la lección después del Isha. El resto del día, la emisora pone recitación de su propia biblioteca, así que siempre hay algo a lo que volver.",
+        "freeKey": "los momentos en vivo",
+        "proKey": "la recitación entre ellos"
+      },
+      "who": {
+        "eyebrow": "Para quienes no pueden venir",
+        "title": "La mezquita, allí donde esté tu comunidad.",
+        "items": {
+          "elderly": {
+            "who": "Los mayores y los enfermos",
+            "how": "que no pueden ir a la mezquita, pero pueden oír la jutba en casa mientras se pronuncia."
+          },
+          "sisters": {
+            "who": "Las hermanas en casa con los niños",
+            "how": "que quieren la lección semanal sin perdérsela."
+          },
+          "workers": {
+            "who": "Quienes trabajan o viajan",
+            "how": "y escuchan desde un turno, un coche u otra ciudad."
+          },
+          "families": {
+            "who": "Las familias que se mudaron",
+            "how": "y siguen oyendo su mezquita de siempre, desde otra ciudad u otro país."
+          }
+        }
+      },
+      "ramadan": {
+        "eyebrow": "Ramadán",
+        "title": "Tarawih, cada noche del mes.",
+        "body1": "Sal en vivo cada noche desde la mezquita y sigue en vivo todo lo que dure la oración. Una transmisión en vivo no tiene límite de tiempo, también con Free. Deja el portátil enchufado y la pestaña abierta.",
+        "body2": "Comparte el enlace antes de que empiece el mes, para que las familias sepan dónde escuchar desde la primera noche."
+      },
+      "faq": {
+        "eyebrow": "Lo que preguntan las mezquitas",
+        "title": "Antes del primer Yumu’a.",
+        "lead": "Lo que nos preguntan las mezquitas antes de salir al aire.",
+        "adhan": {
+          "q": "¿Puede la emisora poner el adhan en cada hora de oración?",
+          "a": "No por sí sola. Los horarios de oración cambian cada día, y la programación de GoCast se repite cada semana, así que no puede seguirlos. La mayoría de las mezquitas salen en vivo para el adhan desde su propio equipo de sonido, igual que para la jutba."
+        },
+        "recitation": {
+          "q": "¿Podemos poner recitación del Corán todo el día?",
+          "a": "Sí, con Pro. Sube recitaciones a tu biblioteca y AutoDJ las pone siempre que nadie está en vivo, en orden o en modo aleatorio, con una programación semanal si quieres. Las grabaciones pertenecen a quien las hizo, así que usa las recitaciones de tu propio imán o las que tengas permiso para emitir.",
+          "link": "Cómo subir audio"
+        },
+        "soundSystem": {
+          "q": "¿Podemos transmitir desde el equipo de sonido de la mezquita?",
+          "a": "Sí. Conecta la salida del equipo de sonido a un portátil, normalmente con una pequeña interfaz de audio USB, y elígela como entrada en el estudio de GoCast. Los oyentes oyen el micrófono del mimbar exactamente como en la mezquita.",
+          "link": "Cómo salir en vivo desde el navegador"
+        },
+        "taraweeh": {
+          "q": "¿Se cortará un tarawih largo?",
+          "a": "No. Una transmisión en vivo dura mientras la pestaña de GoCast siga abierta en el portátil, sin límite de tiempo, también con Free. Deja el portátil enchufado y evita que se suspenda."
+        },
+        "arabic": {
+          "q": "¿Pueden estar en árabe el nombre de la emisora y los títulos?",
+          "a": "Sí. El nombre de la emisora, su descripción y los títulos del reproductor pueden estar en árabe, o en cualquier idioma, y eso es lo que ven los oyentes. El panel desde el que llevas la emisora está en inglés por ahora."
+        },
+        "free": {
+          "q": "¿Es gratis?",
+          "a": "El vivo es gratis: la jutba, las lecciones y el tarawih desde cualquier navegador, para hasta 100 oyentes a la vez, sin tarjeta. La emisora está al aire mientras estás en vivo. Pro añade recitación entre los momentos en vivo, una programación semanal, el reproductor en la web de tu mezquita y hasta 1000 oyentes.",
+          "link": "Free y Pro, lado a lado"
+        }
+      },
+      "closing": {
+        "title": "Este viernes, en cada hogar.",
+        "lead": "Crea la emisora de tu mezquita en menos de un minuto y sal en vivo desde el equipo de sonido. Gratis para empezar, sin tarjeta."
+      },
+      "ribbon": {
+        "band": "Recitación · AutoDJ",
+        "sub": "{sub} · Free",
+        "live": {
+          "fajr": {
+            "label": "Después del Fayr",
+            "sub": "Recordatorio matinal"
+          },
+          "jumuah": {
+            "label": "Yumu’a",
+            "sub": "Jutba, en vivo"
+          },
+          "isha": {
+            "label": "Después del Isha",
+            "sub": "Lección semanal"
+          }
+        }
+      },
+      "demo": {
+        "preview": "Vista previa · viernes en Al-Noor",
+        "live": "En vivo",
+        "recitation": "Recitación · AutoDJ",
+        "friday": {
+          "kahf": {
+            "title": "Sura Al-Kahf",
+            "by": "Recitada por el imán Yusuf"
+          },
+          "khutbah": {
+            "title": "Jutba del viernes",
+            "by": "El imán Yusuf, en vivo desde el mimbar"
+          },
+          "yasin": {
+            "title": "Sura Yasin",
+            "by": "Recitada por el imán Yusuf"
+          }
+        }
+      }
+    },
+    "djs": {
+      "meta": {
+        "title": "Radio online para DJs: transmite tus sesiones en vivo",
+        "description": "Transmite sesiones de DJ en vivo para cualquiera con un enlace, desde tu navegador o desde Mixxx. Salir en vivo es gratis; Pro repite tus mezclas cuando no estás a los platos."
+      },
+      "breadcrumbLabel": "Ruta de navegación",
+      "breadcrumb": "Para DJs",
+      "hero": {
+        "title": "Tu sesión de DJ, en vivo en tu propia emisora.",
+        "lead": "Conecta tu mezclador al portátil y sal en vivo desde el navegador, o conecta Mixxx. Tus oyentes abren un enlace y escuchan la sesión mientras la pinchas, con el nombre de cada canción en el reproductor."
+      },
+      "cta": "Crea gratis tu emisora de DJ",
+      "ways": {
+        "eyebrow": "Dos formas de salir al aire",
+        "title": "Desde el navegador o desde tu software de DJ.",
+        "lead": "Empieza con el equipo que tienes en la mesa y una pestaña del navegador. Cuando quieras que mande tu propio software, conéctalo directamente a tu emisora.",
+        "browser": {
+          "label": "Opción 01",
+          "title": "Tu mezclador, al navegador",
+          "body": "Lleva la salida de grabación del mezclador a tu ordenador y elígela como entrada en el estudio de GoCast. Sin codificador que configurar. Habla sobre la mezcla por la misma entrada, o pon en cola unos cuantos archivos para los huecos."
+        },
+        "encoder": {
+          "label": "Opción 02",
+          "title": "Mixxx, BUTT o cualquier codificador Icecast",
+          "body": "Pega tres valores de tu página Go live y tu software transmite directamente a tu emisora, con los títulos de las canciones actualizándose en el reproductor mientras mezclas."
+        }
+      },
+      "mixes": {
+        "eyebrow": "Entre sesiones",
+        "title": "Tus mezclas siguen sonando cuando paras.",
+        "lead": "Sube tus sesiones grabadas y AutoDJ las reproduce siempre que no estés en vivo. Dale a cada una una franja semanal, para que la sesión del viernes se repita el domingo. Sal en vivo y tomas el control; para y tu colección vuelve a sonar.",
+        "link": "Cómo funciona la programación →"
+      },
+      "licensing": {
+        "eyebrow": "La parte honesta",
+        "title": "Sobre la música que pinchas.",
+        "p1": "GoCast aloja tu emisora. No licencia la música que suena en ella. Poner discos de otros para una audiencia online normalmente requiere una licencia que cubra los países donde están tus oyentes, y gestionarla te corresponde a ti.",
+        "p2": "¿Pinchas tus propias producciones, o temas que el artista ha autorizado para streaming? Entonces no hay nada que gestionar."
+      },
+      "faq": {
+        "eyebrow": "Preguntas de DJs",
+        "title": "Antes de tu primera sesión.",
+        "lead": "Lo que nos preguntan los DJs antes de salir en vivo por primera vez.",
+        "noSoftware": {
+          "q": "¿Puedo transmitir una sesión de DJ sin ningún software de emisión?",
+          "a": "Sí, con Free. Conecta la salida de grabación o de cabina de tu mezclador al ordenador, con una interfaz de audio o por la entrada de línea, abre el estudio de GoCast en tu navegador y elige esa entrada. El estudio la recibe en estéreo con los filtros de llamada de voz desactivados, así la música no se aplasta.",
+          "link": "Cómo salir en vivo desde el navegador"
+        },
+        "serato": {
+          "q": "¿Funciona con Serato o rekordbox?",
+          "a": "Ninguno de los dos emite por sí solo, pero aun así puedes transmitir lo que suena en ellos. Envía su salida a un cable de audio virtual, como BlackHole en Mac o VB-Cable en Windows, y elige ese cable como entrada en el estudio de GoCast. O lleva la salida de tu mezclador al ordenador, como arriba."
+        },
+        "mixxx": {
+          "q": "¿Puedo emitir directamente desde Mixxx o BUTT?",
+          "a": "Sí, con Pro. Tu emisora acepta cualquier software que pueda emitir a un servidor Icecast: Mixxx, BUTT, RadioDJ y la mayoría de los demás. Pega el servidor, el puerto, el punto de montaje y la contraseña de tu página Go live y estás al aire, con Mixxx enviando el título de cada canción a tu reproductor.",
+          "link": "Cómo conectar BUTT o Mixxx"
+        },
+        "quality": {
+          "q": "¿Con qué calidad de sonido escuchan los oyentes?",
+          "a": "Tus oyentes escuchan la sesión en estéreo a 128 kbps. Desde el estudio del navegador, GoCast comprueba tu velocidad de subida antes de salir en vivo y baja la tasa de bits si tu conexión no aguanta 128 kbps, para que la sesión no se entrecorte."
+        },
+        "oldMixes": {
+          "q": "¿Puede mi emisora poner mis mezclas antiguas cuando no estoy en vivo?",
+          "a": "Sí, con Pro. Sube tus sesiones grabadas, de hasta 300 MB cada una, y AutoDJ las reproduce cuando no estás a los platos. Ponlas en una programación semanal, para que la sesión del viernes pasado se repita el domingo por la tarde, y sal en vivo cuando quieras para tomar el control.",
+          "link": "Cómo subir tu música"
+        },
+        "licence": {
+          "q": "¿Necesito una licencia para transmitir mis sesiones de DJ?",
+          "a": "Normalmente sí, y gestionarla te corresponde a ti. Poner discos de otros para una audiencia online requiere licencias que cubran los países donde están tus oyentes. GoCast aloja tu emisora; no licencia la música que pones. Si solo pinchas tus propias producciones, o música que tienes permiso para transmitir, no necesitas ninguna."
+        },
+        "listeners": {
+          "q": "¿Cuántas personas pueden escuchar a la vez?",
+          "a": "Hasta 100 a la vez con Free, y hasta 1000 con Pro. Los oyentes no necesitan una app ni una cuenta: tu enlace abre el reproductor en cualquier navegador.",
+          "link": "Free y Pro, lado a lado"
+        }
+      },
+      "closing": {
+        "title": "Pincha el primer tema esta noche.",
+        "lead": "Crea tu emisora en menos de un minuto y sal en vivo desde el navegador. Gratis para empezar, sin tarjeta."
+      },
+      "demo": {
+        "preview": "Vista previa · lo que ven tus oyentes",
+        "show": "Nadia K — Viernes noche en vivo",
+        "now": "Ahora: {track}",
+        "liveMix": "Sesión en vivo",
+        "onAir": "{clock} al aire"
+      },
+      "pictures": {
+        "input": "Entrada",
+        "stereo": "Estéreo, sin filtros de voz",
+        "connected": "Mixxx conectado",
+        "playing": "▶ Sonando",
+        "slots": {
+          "fri": "Vie 22:00",
+          "sun": "Dom 18:00",
+          "wed": "Mié 20:00",
+          "rotation": "Rotación"
+        }
+      }
+    },
+    "news": {
+      "meta": {
+        "title": "Emisora de noticias: boletines a la hora en punto",
+        "description": "Monta una emisora de noticias online: boletines a la hora en punto, música y tertulia entre medias, y noticias de última hora en vivo desde cualquier navegador. Los oyentes no necesitan app."
+      },
+      "breadcrumbLabel": "Ruta de navegación",
+      "breadcrumb": "Para noticias",
+      "hero": {
+        "title": "Las noticias a la hora en punto. La última hora en segundos.",
+        "lead": "Una emisora para tu redacción: boletines que empiezan en punto, música y tertulia entre ellos, y una pestaña del navegador que te pone al aire en cuanto salta una noticia. Los oyentes abren un enlace, estén donde estén.",
+        "secondary": "Mira la hora →"
+      },
+      "cta": "Crea tu emisora de noticias",
+      "hour": {
+        "eyebrow": "La hora informativa",
+        "title": "Dibuja tu hora una vez. La emisora la mantiene.",
+        "lead": "Las redacciones de radio planifican la hora como un reloj. En GoCast los boletines son franjas que empiezan a su hora, todo lo demás suena a su alrededor, y una voz en vivo puede tomar el control en cualquier minuto."
+      },
+      "breaking": {
+        "eyebrow": "Última hora",
+        "title": "Al aire desde donde esté la noticia.",
+        "p1": "Abre tu emisora en un navegador, en el portátil de la redacción o en tu móvil sobre el terreno, y pulsa Go live. GoCast comprueba primero tu conexión y transmite a una tasa de bits que pueda aguantar, para que una señal débil no te corte a mitad de frase.",
+        "p2": "Tus oyentes no tienen que cambiar nada. El mismo enlace que ya tienen te reproduce en vivo y, con Pro, la emisora vuelve a su programación cuando terminas."
+      },
+      "features": {
+        "eyebrow": "Para redacciones",
+        "title": "Hecho para que te encuentren y te escuchen.",
+        "lead": "Lo que más usan las redacciones independientes y locales. Dos son gratis en todas las emisoras; dos vienen con Pro.",
+        "items": {
+          "heard": {
+            "title": "Te escuchan dondequiera que estén tus lectores",
+            "body": "Un enlace abre el reproductor en cualquier navegador, en cualquier móvil. Sin app, sin cuenta, nada que instalar para los oyentes."
+          },
+          "told": {
+            "title": "Avisamos a tus oyentes cuando sales en vivo",
+            "body": "Fuera del aire, tu página del reproductor deja que los oyentes dejen su email, y les avisamos cuando vuelves a salir en vivo."
+          },
+          "embed": {
+            "title": "El reproductor en tu web de noticias",
+            "body": "Inserta el reproductor en vivo en tu portada o encima de un artículo con un fragmento de código que copias y pegas."
+          },
+          "where": {
+            "title": "Sabe dónde está tu audiencia",
+            "body": "Noventa días de historial de oyentes por día y por país. El recuento en vivo y el récord histórico son gratis en todos los planes."
+          }
+        }
+      },
+      "faq": {
+        "eyebrow": "Preguntas de redacciones",
+        "title": "Antes de tu primer boletín.",
+        "lead": "Lo que nos preguntan las redacciones antes de salir al aire.",
+        "onTheHour": {
+          "q": "¿De verdad empezarán las noticias a la hora en punto?",
+          "a": "Sí, cuando AutoDJ está al aire y la franja está configurada para empezar exactamente a su hora (Pro). Antes de la hora, AutoDJ solo elige canciones que terminan a tiempo; si no cabe ninguna, funde la última. Nunca empieza tarde, y como mucho 20 segundos antes en vez de poner unos segundos de una canción. Si estás en vivo en ese momento, tu programa en vivo continúa; el boletín nunca te interrumpe.",
+          "link": "Programar por horario"
+        },
+        "everyHour": {
+          "q": "¿Cómo pongo un boletín grabado cada hora?",
+          "a": "Pon tu boletín en una lista propia y añade una franja para él en cada hora que quieras, configurada para empezar exactamente a su hora. Haz que cada franja dure lo mismo que el boletín: una franja más larga que la única grabación que contiene la vuelve a reproducir. Cuando grabes un boletín nuevo, súbelo y quita el antiguo.",
+          "link": "Las listas y la rotación"
+        },
+        "phone": {
+          "q": "¿Puedo salir en vivo con una noticia de última hora desde el móvil?",
+          "a": "Sí. Abre tu emisora en el navegador del móvil y sal en vivo, sin instalar nada. Mantén el estudio en pantalla con la pantalla encendida: los móviles pausan la pestaña del navegador cuando cambias a otra cosa, y una pestaña en pausa no puede enviar audio.",
+          "link": "Transmitir desde el móvil"
+        },
+        "free": {
+          "q": "¿Es gratis?",
+          "a": "Salir en vivo es gratis: desde un navegador, todo el tiempo que quieras, para hasta 100 oyentes a la vez, sin tarjeta. La emisora está al aire mientras estás en vivo. Pro añade AutoDJ, boletines a su hora, el reproductor en tu web, el historial de oyentes por país y hasta 1000 oyentes.",
+          "link": "Free y Pro, lado a lado"
+        },
+        "abroad": {
+          "q": "¿Se puede escuchar desde otro país?",
+          "a": "Sí. Tu emisora está en la web abierta, así que cualquiera con el enlace puede escucharla desde cualquier lugar donde no esté bloqueada, y con Pro tu página de audiencia muestra en qué países están. GoCast no oculta quién gestiona una emisora ni sortea bloqueos; si eso importa para tu trabajo periodístico, planifícalo por separado."
+        },
+        "music": {
+          "q": "¿Podemos poner música entre boletines?",
+          "a": "Sí, con la licencia correspondiente. Poner música de otros online normalmente requiere una licencia para los países donde están tus oyentes, y GoCast no la proporciona. La tertulia, las entrevistas, tus propios reportajes y la música que tienes autorizada para transmitir no necesitan nada más."
+        }
+      },
+      "closing": {
+        "title": "Tu primer boletín, hoy.",
+        "lead": "Crea tu emisora de noticias en menos de un minuto y sal en vivo desde el navegador. Gratis para empezar, sin tarjeta."
+      },
+      "clock": {
+        "svgTitle": "Una hora en una emisora de noticias: noticias a la hora en punto y titulares a y media, ambos a su hora, música y tertulia entre medias, y noticias de última hora en vivo en cualquier minuto.",
+        "oneHour": "Una hora",
+        "bulletins": {
+          "title": "Noticias a :00 y titulares a :30",
+          "tag": "A su hora · Pro",
+          "body": "Boletines grabados en franjas configuradas para empezar exactamente a su hora. AutoDJ elige canciones que terminan antes de la hora, o funde la última, para que las noticias empiecen en punto."
+        },
+        "between": {
+          "title": "Todo lo demás",
+          "body": "Música, reportajes y reposiciones de tu biblioteca, en una programación semanal."
+        },
+        "breaking": {
+          "title": "Última hora, en cualquier minuto",
+          "tag": "En vivo · Free",
+          "body": "Sal en vivo desde un navegador, en un portátil o un móvil, y tomas el control de la emisora en segundos. Con Pro, la hora sigue su curso cuando terminas."
+        }
+      },
+      "demo": {
+        "preview": "Vista previa · la hora en punto",
+        "stationTime": "Hora de la emisora",
+        "onTime": "A su hora",
+        "newsIn": "Noticias en {seconds} s",
+        "newsAt": "Noticias de las 14:00",
+        "music": "Música de la tarde",
+        "bulletinBy": "Boletín grabado, lo lee Sam",
+        "endsInTime": "Termina a tiempo para el boletín",
+        "slotNote": "Una franja configurada para empezar exactamente a su hora"
+      }
+    },
+    "musicians": {
+      "meta": {
+        "title": "Emisora de radio para músicos y sellos",
+        "description": "Convierte tu catálogo en una emisora propia. Estrena un lanzamiento en vivo gratis y luego mantén tu música al aire las 24 horas con Pro."
+      },
+      "breadcrumbLabel": "Ruta de navegación",
+      "breadcrumb": "Para músicos y sellos",
+      "breadcrumbLd": "Para músicos y sellos",
+      "hero": {
+        "title": "Una emisora que solo pone tu música.",
+        "lead": "Estrena un lanzamiento en vivo desde tu navegador y luego deja que tus álbumes, sencillos y maquetas suenen las 24 horas. Un enlace para tus fans, sin app que instalar, y tu nombre en cada canción.",
+        "secondary": "Mira cómo lo usan los artistas →"
+      },
+      "cta": "Crea gratis tu emisora",
+      "rows": {
+        "premiere": {
+          "eyebrow": "Noche de lanzamiento",
+          "title": "Estrénalo en vivo y habla entre canciones.",
+          "body": "Sal en vivo desde tu navegador, pon en cola el nuevo disco y mantén para hablar entre canciones: la historia detrás de cada una, un agradecimiento, un saludo a quien esté escuchando. Comparte el enlace la semana antes y tus oyentes podrán pedir que les avisemos cuando empieces."
+        },
+        "catalogue": {
+          "eyebrow": "El resto de las noches",
+          "title": "Todo tu catálogo, al aire todo el tiempo.",
+          "body": "Sube álbumes, sencillos, maquetas y grabaciones en directo, y AutoDJ los reproduce cuando no estás. Pon una lista en aleatorio y cada canción suena una vez antes de que se repita ninguna; pon un álbum en orden los domingos por la noche. Sal en vivo cuando quieras y tomas el control."
+        },
+        "listeners": {
+          "eyebrow": "Quién escucha",
+          "title": "Mira dónde están tus oyentes.",
+          "body": "Noventa días de escuchas por día y por país, para que sepas hasta dónde llega tu música antes de planear una gira o un lanzamiento. El recuento en vivo y el récord histórico son gratis en todos los planes."
+        }
+      },
+      "rights": {
+        "eyebrow": "Tus derechos",
+        "title": "Tu música, tu decisión.",
+        "p1": "Si la compusiste, la grabaste y sigue siendo tuya, puedes transmitirla: no hay nada que licenciar. Por eso una emisora con tu propio catálogo es tan sencilla.",
+        "p2": "¿Tienes contrato con un sello o eres socio de una entidad de gestión? Consulta primero lo que permiten, porque algunas licencian el streaming incluso cuando lo hace el propio autor. GoCast aloja tu emisora; los derechos siguen siendo de quien los tenga."
+      },
+      "faq": {
+        "eyebrow": "Preguntas de artistas",
+        "title": "Antes de subir nada.",
+        "lead": "Lo que nos preguntan músicos y sellos antes de crear una emisora.",
+        "licence": {
+          "q": "¿Necesito una licencia para transmitir mi propia música?",
+          "a": "No si la compusiste y la grabaste tú y sigues teniendo los derechos. Si has cedido tus grabaciones a un sello, o los derechos de comunicación pública de tus canciones a una entidad de gestión (PRS, ASCAP, BMI, GEMA y otras), consulta lo que permiten: algunas piden una licencia incluso cuando el autor transmite sus propias canciones. Las versiones y las canciones de otros necesitan una licencia para los países donde están tus oyentes, y GoCast no la proporciona."
+        },
+        "premiere": {
+          "q": "¿Puedo estrenar un lanzamiento nuevo gratis?",
+          "a": "Sí. Con Free sales en vivo desde tu navegador, pones las canciones en la cola del estudio y mantienes para hablar entre ellas, para hasta 100 oyentes a la vez. Los oyentes pueden dejar antes su email en tu página del reproductor y recibir un aviso cuando salgas en vivo.",
+          "link": "Cómo usar el estudio"
+        },
+        "titles": {
+          "q": "¿Aparecerán en el reproductor los títulos de mis canciones y mi nombre de artista?",
+          "a": "Sí. Al subirlas, GoCast lee el título y el artista de las etiquetas de cada archivo, y puedes editarlos en tu biblioteca. El reproductor muestra la canción que está sonando junto a la imagen de tu emisora.",
+          "link": "Cómo subir tu música"
+        },
+        "howMuch": {
+          "q": "¿Cuánta música puedo subir?",
+          "a": "Con Pro, una biblioteca de 3 GB: unas 750 canciones de cuatro minutos en MP3. Funcionan MP3, M4A, AAC, FLAC, OGG y WAV, de hasta 300 MB por archivo, así que también caben grabaciones de conciertos completos. Los archivos sin pérdida ocupan más, así que llenan la biblioteca antes."
+        },
+        "label": {
+          "q": "¿Puede un sello tener una sola emisora para todos sus artistas?",
+          "a": "Sí. Dale a cada artista o lanzamiento una lista, pon algunas en aleatorio y otras en orden, y colócalas en una programación semanal: un artista distinto cada noche, un lanzamiento nuevo en bucle el fin de semana.",
+          "link": "Programar listas por horario"
+        },
+        "download": {
+          "q": "¿Pueden los oyentes descargar mis canciones?",
+          "a": "No. Tu reproductor transmite la emisora en vivo, como la radio: no hay botón de descarga ni lista de canciones para elegir. Los oyentes escuchan lo que está al aire, en el orden en que lo pone tu emisora."
+        }
+      },
+      "closing": {
+        "title": "Tu música, al aire esta noche.",
+        "lead": "Crea tu emisora en menos de un minuto y estrena algo en vivo desde tu navegador. Gratis para empezar, sin tarjeta."
+      },
+      "playlists": {
+        "album": "Low Tide",
+        "albumFull": "Low Tide (álbum)",
+        "singles": "Sencillos",
+        "demos": "Maquetas y caras B",
+        "crypt": "Live at The Crypt"
+      },
+      "demo": {
+        "preview": "Vista previa · tu emisora, entre lanzamientos",
+        "onAir": "Al aire",
+        "from": "Hollow Pines · de <release></release>",
+        "played": "{played} de {deck} sonadas, sin repetir aún"
+      },
+      "pictures": {
+        "premiere": "En vivo · estreno del álbum",
+        "premiereTime": "Vie 20:00",
+        "playing": "Sonando",
+        "next": "Siguiente",
+        "holdToTalk": "Mantén para hablar",
+        "tracks": "{count} canciones",
+        "inOrder": "En orden",
+        "shuffle": "Aleatorio",
+        "sundays": "Domingos 20:00",
+        "startToFinish": "El álbum, de principio a fin",
+        "byCountry": "Oyentes por país",
+        "last90": "Últimos 90 días",
+        "countries": {
+          "gb": "Reino Unido",
+          "us": "Estados Unidos",
+          "de": "Alemania",
+          "br": "Brasil",
+          "jp": "Japón"
+        }
+      }
+    },
+    "community-radio": {
+      "meta": {
+        "title": "Emisora comunitaria: muchos locutores, un enlace",
+        "description": "Crea una emisora comunitaria online. Los locutores salen en vivo desde sus propios portátiles, uno detrás de otro; con Pro, los programas grabados suenan a su hora. Gratis para empezar."
+      },
+      "breadcrumbLabel": "Ruta de navegación",
+      "breadcrumb": "Para radio comunitaria",
+      "hero": {
+        "title": "La emisora de tu barrio, hecha por tus vecinos.",
+        "lead": "Cada locutor sale en vivo desde su propio portátil, un programa detrás de otro, en una sola emisora con un solo enlace. Sin estudio, sin transmisor, sin software que instalar. Gratis para empezar.",
+        "secondary": "Mira una tarde →"
+      },
+      "cta": "Crea tu emisora comunitaria",
+      "evening": {
+        "eyebrow": "Una tarde en Eastside",
+        "title": "Cinco voces, una emisora, ningún estudio.",
+        "lead": "La radio comunitaria es un relevo. Cada locutor toma la emisora, hace su programa desde donde esté y pasa el testigo. Los programas grabados y la música local la mantienen en marcha cuando no hay nadie en vivo."
+      },
+      "handover": {
+        "eyebrow": "El relevo",
+        "title": "La página del siguiente locutor sabe cuándo le toca.",
+        "lead": "Tu emisora admite una sola voz en vivo a la vez. Si el siguiente locutor abre Go live antes de tiempo, le avisa de que hay alguien al aire y se habilita sola en cuanto termina ese programa. No se corta a nadie, y nadie tiene que escribirle a quien va antes."
+      },
+      "points": {
+        "eyebrow": "Lo que usan las emisoras comunitarias",
+        "title": "Hecho para voluntarios.",
+        "lead": "Las tres cosas en las que se apoyan las emisoras comunitarias de GoCast.",
+        "items": {
+          "studio": {
+            "title": "Sin estudio que reservar",
+            "body": "Cada locutor transmite desde donde esté: una cocina, el salón de actos del colegio, el centro cívico. Un portátil y un micro ya son un estudio."
+          },
+          "recorded": {
+            "title": "Programas grabados, a su hora",
+            "body": "Los voluntarios que no pueden estar en vivo suben su programa y suena en su propia franja, empezando en punto. La música de grupos locales llena los huecos."
+          },
+          "website": {
+            "title": "En la web de tu colectivo",
+            "body": "Pon el reproductor en vivo en tu web para que los vecinos le den al play donde ya leen tus noticias."
+          }
+        }
+      },
+      "faq": {
+        "eyebrow": "Preguntas de colectivos",
+        "title": "Antes de tu primer programa.",
+        "lead": "Lo que nos preguntan los colectivos antes de salir al aire.",
+        "logins": {
+          "q": "¿Puede cada locutor tener su propio acceso?",
+          "a": "Todavía no. Hoy una emisora tiene una sola cuenta, y los locutores inician sesión en ella desde su propio ordenador. Quien es titular de la cuenta responde de todo lo que se emite en ella, así que comparte el acceso solo con gente de confianza y cambia la contraseña cuando un locutor se vaya."
+        },
+        "twoAtOnce": {
+          "q": "¿Qué pasa si dos locutores intentan salir en vivo a la vez?",
+          "a": "La emisora admite una sola voz en vivo a la vez. La página Go live del segundo locutor indica que la emisora ya está en vivo, y vuelve sola a la pantalla Go live normal en cuanto termina el primer programa. A nadie se le corta a mitad de frase."
+        },
+        "recorded": {
+          "q": "¿Pueden los voluntarios grabar su programa y que suene más tarde?",
+          "a": "Sí, con Pro. Sube la grabación, ponla en una lista propia y dale una franja semanal configurada para empezar exactamente a su hora. Salir en vivo siempre tiene prioridad sobre un programa grabado, así que un locutor puede entrar igualmente.",
+          "link": "Programar por horario"
+        },
+        "schedule": {
+          "q": "¿Pueden los oyentes ver nuestra parrilla de programación?",
+          "a": "No en el reproductor de GoCast: muestra lo que está al aire ahora. Publica tu parrilla semanal en tu web o tus redes, junto al enlace de la emisora. Los oyentes también pueden dejar su email en el reproductor para enterarse de cuándo vuelves a estar en vivo."
+        },
+        "free": {
+          "q": "¿Es gratis?",
+          "a": "Salir en vivo es gratis, desde cualquier navegador, todo el tiempo que quieras, para hasta 100 oyentes a la vez, sin tarjeta. La emisora está al aire mientras alguien está en vivo. Pro añade programas grabados con programación, música entre programas, el reproductor en tu web y hasta 1000 oyentes.",
+          "link": "Free y Pro, lado a lado"
+        },
+        "music": {
+          "q": "¿Podemos poner música en nuestra emisora?",
+          "a": "Sí, con la licencia adecuada. Poner música de otros online normalmente requiere una licencia para los países donde están tus oyentes, y GoCast no la proporciona. La tertulia, las noticias locales, las entrevistas y la música de grupos locales que te han dado permiso no necesitan nada más."
+        }
+      },
+      "closing": {
+        "title": "Tu primer programa, esta semana.",
+        "lead": "Crea tu emisora comunitaria en menos de un minuto y sal en vivo desde un navegador. Gratis para empezar, sin tarjeta."
+      },
+      "people": {
+        "amira": {
+          "who": "Amira",
+          "show": "Charla en la cocina"
+        },
+        "youth": {
+          "who": "La hora joven",
+          "show": "Cuatro estudiantes, un micro"
+        },
+        "tom": {
+          "who": "Tom",
+          "show": "El programa de folk"
+        },
+        "joy": {
+          "who": "Joy",
+          "show": "Eastside esta noche"
+        },
+        "overnight": {
+          "who": "De madrugada",
+          "show": "Grupos locales"
+        }
+      },
+      "demo": {
+        "preview": "Vista previa · una tarde en Eastside",
+        "liveNow": "En vivo ahora",
+        "recorded": "Al aire · grabado",
+        "next": "A continuación",
+        "where": {
+          "amira": "En vivo desde su cocina",
+          "youth": "En vivo desde el salón de actos del colegio",
+          "tom": "Grabado el martes",
+          "joy": "En vivo desde el centro cívico"
+        }
+      },
+      "pictures": {
+        "live": "En vivo",
+        "recorded": "Grabado",
+        "relay": {
+          "amira": "Desde casa",
+          "youth": "Desde el salón de actos del colegio",
+          "tom": "Grabado el martes, suena a su hora",
+          "joy": "Desde el centro cívico",
+          "overnight": "Desde la biblioteca de la emisora"
+        },
+        "handover": {
+          "laptop": "Portátil de La hora joven · {time}",
+          "stillOnAir": "Amira sigue al aire desde casa. La emisora admite una sola fuente a la vez.",
+          "waiting": "Esperando a que termine el programa",
+          "signedOff": "Amira se ha despedido",
+          "changed": "La página cambió sola: sin recargar, sin llamadas."
+        }
+      }
+    },
+    "fm-simulcast": {
+      "meta": {
+        "title": "Transmite tu emisora FM por internet, con respaldo",
+        "description": "Pon tu emisora de FM o AM en internet: conecta tu codificador y obtén una página del reproductor, una URL de stream para TuneIn y Sonos, y AutoDJ como respaldo si se cae la señal. Pro."
+      },
+      "breadcrumbLabel": "Ruta de navegación",
+      "breadcrumb": "Para emisoras FM",
+      "hero": {
+        "title": "Tu emisora FM, en internet y con respaldo.",
+        "lead": "Conecta el codificador que ya tienes y tu programación llega a oyentes más allá del transmisor: una página del reproductor, tu web, TuneIn y Sonos. Si se cae la señal, AutoDJ mantiene el stream hasta que vuelva.",
+        "proNote": "Conectar un codificador es una función <pro>Pro</pro>, igual que todo lo de esta página salvo la página del reproductor.",
+        "secondary": "Ver precios →"
+      },
+      "cta": "Pásate a Pro",
+      "chain": {
+        "eyebrow": "La cadena de señal",
+        "title": "Una salida más de la mesa que ya usas.",
+        "lead": "Tu estudio sigue alimentando el transmisor. Una segunda señal va de tu codificador a GoCast, que la convierte en un stream al que puede llegar cualquier oyente.",
+        "studio": {
+          "k": "Tu estudio",
+          "v": "Mesa, automatización, procesado"
+        },
+        "encoder": {
+          "k": "Tu codificador",
+          "v": "BUTT, RadioDJ, SAM, ffmpeg…"
+        },
+        "gocast": {
+          "k": "GoCast",
+          "v": "Recibe la señal y la emite en estéreo a 128 kbps"
+        },
+        "playerPage": {
+          "k": "Tu página del reproductor",
+          "v": "Un enlace, cualquier navegador"
+        },
+        "website": {
+          "k": "Tu web",
+          "v": "El reproductor insertado"
+        },
+        "apps": {
+          "k": "Apps de radio",
+          "v": "TuneIn, Sonos, VLC con tu URL de stream"
+        }
+      },
+      "backup": {
+        "eyebrow": "Cuando se cae la señal",
+        "title": "Tu stream no se queda en silencio.",
+        "p1": "Los codificadores fallan y la conexión del estudio se cae. Cuando tu señal se detiene, la emisora pasa a AutoDJ y suena desde tu biblioteca: identificadores, una promo, música para la que tienes licencia. Los oyentes online escuchan la emisora, no un silencio.",
+        "p2": "Cuando el codificador se vuelve a conectar, la señal de FM retoma el control sola. Nadie tiene que pulsar nada."
+      },
+      "features": {
+        "eyebrow": "Lo que incluye",
+        "title": "Todo lo que una emisora espera en internet.",
+        "lead": "Todo ello forma parte de Pro.",
+        "items": {
+          "url": {
+            "title": "Una URL de stream propia",
+            "body": "Una URL pública de Icecast para TuneIn, Sonos, VLC y los directorios de radio que la aceptan."
+          },
+          "embed": {
+            "title": "El reproductor en tu web",
+            "body": "Inserta el reproductor en vivo en la web de tu emisora con un fragmento de código que copias y pegas."
+          },
+          "listeners": {
+            "title": "1000 oyentes a la vez",
+            "body": "Espacio para un matinal con mucha audiencia. ¿Necesitas más? Nuestro plan A medida no tiene límite de oyentes."
+          },
+          "countries": {
+            "title": "Oyentes por país",
+            "body": "Noventa días de escuchas online por día y por país, junto al recuento en vivo y el récord histórico."
+          },
+          "nowPlaying": {
+            "title": "Lo que suena, desde tu automatización",
+            "body": "Si tu codificador envía los títulos de las canciones, aparecen en tu reproductor según empieza cada una."
+          }
+        }
+      },
+      "faq": {
+        "eyebrow": "Preguntas de emisoras",
+        "title": "Antes de conectar.",
+        "lead": "Lo que nos preguntan las emisoras de FM y AM antes de emitir también por internet.",
+        "encoders": {
+          "q": "¿Qué codificadores funcionan?",
+          "a": "Cualquiera que pueda transmitir a un servidor Icecast 2: BUTT, RadioDJ, SAM Broadcaster, Mixxx, Audio Hijack, ffmpeg y la mayoría de los demás. Pega el servidor, el puerto, el punto de montaje y la contraseña de tu página Go live.",
+          "link": "Cómo conectar tu codificador"
+        },
+        "drops": {
+          "q": "¿Qué pasa si se cae nuestro codificador o internet?",
+          "a": "Tu emisora pasa a AutoDJ y suena desde tu biblioteca, así que los oyentes online escuchan música en lugar de silencio. Cuando el codificador se vuelve a conectar, la señal de FM retoma el control sola. Sube una lista con identificadores de la emisora y música que tengas licencia para transmitir, para que el respaldo suene a ti."
+        },
+        "allDay": {
+          "q": "¿Podemos transmitir las 24 horas del día?",
+          "a": "Sí. Deja el codificador conectado y la emisora lleva tu programación las 24 horas. No hay límite de horas ni factura de ancho de banda."
+        },
+        "licence": {
+          "q": "¿Nuestra licencia de FM cubre la transmisión por internet?",
+          "a": "A menudo no. En muchos países las licencias musicales para radiodifusión y para streaming son distintas, y los oyentes online pueden estar en cualquier parte. Consulta con tus entidades de gestión antes de emitir por internet. GoCast aloja tu stream; no licencia la música que suena en él."
+        },
+        "same": {
+          "q": "¿Escucharán los oyentes online exactamente lo que suena en FM?",
+          "a": "Sí, la misma programación, unos 15 a 20 segundos por detrás de la radio, como en la mayoría de streams online. Los oyentes la reciben en estéreo a 128 kbps en cualquier navegador, sin app que instalar."
+        },
+        "try": {
+          "q": "¿Podemos probarlo antes de pagar?",
+          "a": "Conectar un codificador forma parte de Pro. Con Free puedes poner igualmente la emisora en internet desde un navegador: lleva la salida de la mesa a un ordenador, elígela como entrada en el estudio de GoCast y deja la pestaña abierta. Es una buena prueba de cómo te encuentra tu audiencia antes de pasar a un codificador.",
+          "link": "Free y Pro, lado a lado"
+        }
+      },
+      "closing": {
+        "title": "Más allá del transmisor.",
+        "lead": "Crea tu emisora, pásate a Pro y conecta tu codificador. Tus oyentes tienen un enlace que funciona en cualquier parte."
+      },
+      "demo": {
+        "preview": "Vista previa · tu emisión por internet, con respaldo",
+        "online": "<count></count> online",
+        "transmitter": "Transmisor FM",
+        "show": "El matinal con Dee",
+        "onAir": "Al aire",
+        "encoder": "Codificador → GoCast",
+        "disconnected": "Desconectado",
+        "connected": "Conectado",
+        "reconnecting": "Reconectando…",
+        "up": "Activo {time}",
+        "hear": "Los oyentes online escuchan",
+        "backup": "Respaldo: Coastline Classics",
+        "fromFm": "Desde FM"
+      }
+    }
+  },
+  "Blog": {
+    "index": {
+      "metaTitle": "Blog",
+      "metaDescription": "Guías, comparativas y notas sobre la radio por internet.",
+      "title": "Blog",
+      "lead": "Notas sobre radio por internet: guías, comparativas y lo que aprendimos creando una emisora que nunca se despide.",
+      "read": "Leer el artículo"
+    },
+    "article": {
+      "all": "Todos los artículos",
+      "updated": "Actualizado",
+      "more": "Más del blog",
+      "railTitle": "¿Todo listo para crear tu emisora?",
+      "railLead": "Gratis para siempre. Al aire en 60 segundos.",
+      "railCta": "Crea tu emisora gratis"
+    }
+  },
+  "Help": {
+    "index": {
+      "metaTitle": "Ayuda — GoCast",
+      "metaDescription": "Cómo configurar tu emisora, salir en vivo desde el navegador o desde BUTT y Mixxx, poner AutoDJ con horario y arreglar lo que falla más a menudo.",
+      "ogTitle": "Ayuda de GoCast",
+      "ogDescription": "Guías para configurar tu emisora, transmitir, programar AutoDJ y resolver problemas.",
+      "title": "Ayuda",
+      "lead": "Respuestas cortas a lo que la gente pregunta de verdad. Si nada de esto lo cubre, <email>escríbenos</email>: lo lee una persona de verdad.",
+      "blogTitle": "¿Buscas lecturas más largas?",
+      "blogLead": "El <blog>blog</blog> explica cuánto cuesta la radio por internet, cómo funcionan las licencias y cómo encaja todo: el contexto que estas páginas dan por sabido."
+    },
+    "article": {
+      "metaTitle": "{title} — Ayuda de GoCast",
+      "crumbHome": "Inicio",
+      "all": "Todos los artículos de ayuda",
+      "needsPro": "Esto necesita Pro. <link>Qué incluye</link>.",
+      "relatedLabel": "Artículos relacionados",
+      "readNext": "Sigue leyendo",
+      "stuckTitle": "¿Sigues con el problema?",
+      "stuckLead": "Cuéntanos qué pasó y revisaremos tu emisora.",
+      "stuckCta": "Escribe a hello@gocast.fm"
+    },
+    "categories": {
+      "getting-started": {
+        "title": "Primeros pasos",
+        "blurb": "De una cuenta nueva a una emisora con un enlace para compartir."
+      },
+      "going-live": {
+        "title": "Salir en vivo",
+        "blurb": "Transmitir desde el navegador o desde el software que ya usas."
+      },
+      "autodj": {
+        "title": "AutoDJ y programación",
+        "blurb": "Música que sigue sonando cuando no estás, en los horarios que elijas."
+      },
+      "listeners": {
+        "title": "Tus oyentes",
+        "blurb": "Llevar gente a tu emisora y ver quién se ha conectado."
+      },
+      "troubleshooting": {
+        "title": "Cuando algo falla",
+        "blurb": "Los tres fallos que explican casi todos los problemas, y qué significa cada uno."
+      }
+    }
+  },
+  "NotFound": {
+    "title": "Página no encontrada",
+    "body": "La página que buscas no existe o se ha movido.",
+    "back": "Volver a GoCast"
+  }
+}

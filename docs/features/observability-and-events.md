@@ -52,9 +52,9 @@ sources:
   - client/sentry.server.config.ts
   - client/sentry.edge.config.ts
   - client/next.config.ts
-  - client/app/layout.tsx
+  - client/components/common/RootDocument.tsx
   - client/app/global-error.tsx
-  - client/app/error.tsx
+  - client/components/common/ErrorView.tsx
   - client/app/dashboard/error.tsx
   - client/app/robots.ts
   - api/app/Http/Requests/Admin/LoginRequest.php
@@ -244,11 +244,11 @@ The Expo app has no Sentry: no dependency in `mobile/package.json` or `app.json`
 
 ## Third-party page analytics (root layout)
 
-`client/app/layout.tsx` injects, only when `NODE_ENV === "production"`, into `<head>` on every route (marketing, dashboard, player, auth, studio):
+`client/components/common/RootDocument.tsx` injects, only when `NODE_ENV === "production"`, into `<head>` on every route (marketing, dashboard, player, auth, studio):
 
 - Umami (`cloud.umami.is/script.js`), Google Analytics (gtag id in the file), and Microsoft Clarity (`ms-clarity` inline script, project id `yohlpgd7l4`), all `afterInteractive`.
 - Clarity has no route exclusions, no consent banner, and no masking options in code; any masking (the privacy page says sensitive content is masked) is configured in Clarity's dashboard, which cannot be verified from the repo. The comments in `PasswordInput.tsx` and `PlayerView.tsx` refer to changes made after watching Clarity recordings.
-- The privacy page (`client/app/(marketing)/privacy/page.tsx`) lists Sentry, GA, Umami and Clarity. Not among this doc's `sources` (it is copy); update it if any of these change.
+- The privacy page (`client/app/[locale]/(marketing)/privacy/page.tsx`) lists Sentry, GA, Umami and Clarity. Not among this doc's `sources` (it is copy); update it if any of these change.
 
 ## Metrics (Prometheus text)
 

@@ -121,7 +121,7 @@ Four hostnames, all rendered from `domains.env` (`APP_HOST`, `API_HOST`, `ICECAS
 | `ICECAST_HOST` | `gocast-icecast.conf` | Proxies to `127.0.0.1:ICECAST_PORT` with buffering off and 24h timeouts. Answers `OPTIONS` itself (204, `Access-Control-Allow-Origin *`, allowed headers `Range, Icy-MetaData`). **`/admin/` is `deny all`.** |
 | `STREAM_HOST` | `gocast-stream.conf` | (1) `^/broadcast/{slug}$` (slug regex `[a-z0-9][a-z0-9-]{0,62}`) proxied to the router on `ROUTER_PORT` with WebSocket upgrade and 24h timeouts. (2) `*.m3u8` from `/var/gocast/hls`, `Cache-Control: no-cache`, CORS `*`. (3) `*.ts|aac|mp4|m4s` from the same directory, `public, max-age=31536000, immutable`, CORS `*`. (4) everything else 404. |
 
-TLS: the templates are port 80 only. `certbot --nginx -d <four hosts>` rewrites them in place. Certbot state lives in `/etc/letsencrypt` (which `backup.sh` archives). Prod sits behind Cloudflare in Full mode (per `infra/native/README.md` and the privacy page, `client/app/(marketing)/privacy/page.tsx`).
+TLS: the templates are port 80 only. `certbot --nginx -d <four hosts>` rewrites them in place. Certbot state lives in `/etc/letsencrypt` (which `backup.sh` archives). Prod sits behind Cloudflare in Full mode (per `infra/native/README.md` and the privacy page, `client/app/[locale]/(marketing)/privacy/page.tsx`).
 
 **What in code assumes Cloudflare:**
 

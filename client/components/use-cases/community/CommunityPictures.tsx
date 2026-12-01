@@ -1,4 +1,5 @@
 import { IconArrowRight, IconCheck } from "@tabler/icons-react"
+import { useTranslations } from "next-intl"
 import { StatusLamp } from "@/components/ds/StatusLamp"
 import { ProTag } from "@/components/ds/Tag"
 import { cn } from "@/lib/utils"
@@ -9,17 +10,19 @@ import { cn } from "@/lib/utils"
  * none of the other audience pages use. Eastside is made up.
  */
 
-type Leg = { time: string; who: string; show: string; where: string; kind: "live" | "recorded" | "autodj" }
+/** Who and the show: `For.community-radio.people.<id>`; where from: `…pictures.relay.<id>`. */
+type Leg = { id: string; time: string; kind: "live" | "recorded" | "autodj" }
 
 const RELAY: Leg[] = [
-  { time: "17:00", who: "Amira", show: "Kitchen Table Talk", where: "From home", kind: "live" },
-  { time: "18:00", who: "Youth Hour", show: "Four students, one mic", where: "From the school hall", kind: "live" },
-  { time: "19:00", who: "Tom", show: "The Folk Show", where: "Recorded Tuesday, plays on time", kind: "recorded" },
-  { time: "20:00", who: "Joy", show: "Eastside Tonight", where: "From the community centre", kind: "live" },
-  { time: "22:00", who: "Overnight", show: "Local bands", where: "From the station’s library", kind: "autodj" },
+  { id: "amira", time: "17:00", kind: "live" },
+  { id: "youth", time: "18:00", kind: "live" },
+  { id: "tom", time: "19:00", kind: "recorded" },
+  { id: "joy", time: "20:00", kind: "live" },
+  { id: "overnight", time: "22:00", kind: "autodj" },
 ]
 
 export function PresenterRelay() {
+  const t = useTranslations("For.community-radio")
   return (
     <ol
       role="list"
@@ -27,6 +30,7 @@ export function PresenterRelay() {
     >
       {RELAY.map((l, i) => {
         const live = l.kind === "live"
+        const who = t(`people.${l.id}.who`)
         return (
           <li key={l.time} className="relative flex min-w-0 lg:pr-4">
             <div
@@ -39,12 +43,12 @@ export function PresenterRelay() {
                 <span className="font-mono text-body-sm tabular-nums text-muted-foreground">{l.time}</span>
                 {live ? (
                   <StatusLamp tone="live" size="sm">
-                    Live
+                    {t("pictures.live")}
                   </StatusLamp>
                 ) : (
                   <span className="inline-flex items-center gap-1.5">
                     <StatusLamp tone="onair" size="sm">
-                      {l.kind === "recorded" ? "Recorded" : "AutoDJ"}
+                      {l.kind === "recorded" ? t("pictures.recorded") : "AutoDJ"}
                     </StatusLamp>
                     <ProTag />
                   </span>
@@ -56,12 +60,12 @@ export function PresenterRelay() {
                   live ? "bg-live text-live-ink" : "bg-on-air text-live-ink",
                 )}
               >
-                {l.who[0]}
+                {who[0]}
               </span>
               <div className="flex flex-col gap-1">
-                <span className="font-display text-heading">{l.who}</span>
-                <span className="text-body-sm text-foreground">{l.show}</span>
-                <span className="text-body-sm text-muted-foreground">{l.where}</span>
+                <span className="font-display text-heading">{who}</span>
+                <span className="text-body-sm text-foreground">{t(`people.${l.id}.show`)}</span>
+                <span className="text-body-sm text-muted-foreground">{t(`pictures.relay.${l.id}`)}</span>
               </div>
             </div>
             {/* The baton: an arrow into the next leg, desktop only. */}
@@ -87,28 +91,30 @@ export function PresenterRelay() {
  * show never does — going live just takes over from it.
  */
 export function HandoverPicture() {
+  // "You’re already live", "Another browser" and "Go live" are the dashboard's own labels, English in every language.
+  const t = useTranslations("For.community-radio.pictures.handover")
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       <div className="flex flex-col gap-3 rounded-card bg-card p-5">
-        <span className="eyebrow-sm text-text-faint">Youth Hour’s laptop · 17:58</span>
+        <span className="eyebrow-sm text-text-faint">{t("laptop", { time: "17:58" })}</span>
         <span className="font-display text-heading">You’re already live</span>
         <StatusLamp tone="live" size="sm" pulse>
           Another browser
         </StatusLamp>
         <span className="text-body-sm text-muted-foreground">
-          Amira is still on air from home. The station takes one source at a time.
+          {t("stillOnAir")}
         </span>
         <div className="mt-auto flex h-11 items-center justify-center rounded-item bg-surface-raised text-body-sm font-bold text-text-faint">
-          Waiting for the show to end
+          {t("waiting")}
         </div>
       </div>
       <div className="flex flex-col gap-3 rounded-card bg-card p-5 shadow-[0_0_0_1.5px_var(--color-ok)]">
-        <span className="eyebrow-sm text-text-faint">Youth Hour’s laptop · 18:00</span>
+        <span className="eyebrow-sm text-text-faint">{t("laptop", { time: "18:00" })}</span>
         <span className="font-display text-heading">Go live</span>
         <span className="eyebrow-sm inline-flex items-center gap-2 text-ok">
-          <IconCheck size={14} stroke={3} /> Amira has signed off
+          <IconCheck size={14} stroke={3} /> {t("signedOff")}
         </span>
-        <span className="text-body-sm text-muted-foreground">The page changed by itself: no refresh, no phone call.</span>
+        <span className="text-body-sm text-muted-foreground">{t("changed")}</span>
         <div className="mt-auto flex h-11 items-center justify-center rounded-item bg-foreground text-body-sm font-bold text-background">
           Go live
         </div>

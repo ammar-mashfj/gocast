@@ -57,6 +57,7 @@ Every doc below was written from the code on disk on 2026-09-29, then independen
 - [Station management dashboard](station-management-dashboard.md): dashboard shell, station CRUD and settings.
 - [Web shared frontend](web-shared-frontend.md): Next.js config, providers, hooks, UI primitives.
 - [Marketing, help and blog](marketing-site-help-blog.md): public site, every article, and the claims the code contradicts.
+- [Public site translations](marketing-i18n.md): `/es`, the routing, the root-layout split, how to translate the next page.
 - [Mobile app shell and auth](mobile-app-shell-and-auth.md): Expo skeleton, navigation, sign-in.
 - [Mobile station screens](mobile-station-screens.md): overview, library, schedule, audience, show times.
 

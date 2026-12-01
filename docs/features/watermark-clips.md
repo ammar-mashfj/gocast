@@ -22,7 +22,7 @@ sources:
   - infra/native/setup-native.sh
   - client/interfaces/Station.ts
   - client/interfaces/Plan.ts
-  - client/app/(marketing)/terms/page.tsx
+  - client/app/[locale]/(marketing)/terms/page.tsx
   - api/config/analytics.php
   - api/resources/views/admin/accounts.blade.php
   - api/app/Providers/AppServiceProvider.php
@@ -119,7 +119,7 @@ All under the `admin` prefix and `auth:admin` guard (`routes/admin.php`, lines 9
 - **Admin panel:** sidebar link "Watermark clips" (`admin/layout.blade.php`), page `admin/watermark.blade.php`. States: warning banner when the install switch is off ("clips are still managed here, but nothing plays them"); warning when the switch is on and no clips exist ("N stations on a watermarked plan are currently broadcasting unmarked"); error when the directory is not writable; clip table (name, length as m:ss or a dash, size, "added" from mtime, Remove with a `confirm()` prompt); upload form with an `accept` list and the size cap; "How it plays" card (feature on/off, interval, duck percent, fade); "Who hears it" card (marked stations, and those on air); "Directory" card. The accounts page (`admin/accounts.blade.php`, line 99) appends ", watermarked" to a plan's summary when its flag is set.
 - **API, owner-only read-only flag:** `StationResource` emits `watermarked` only when the requester owns the station (`$request->user()->watermarked()`); `UserResource` emits `plan`-block `watermarked` (line 66). Neither can be written. `PublicEmbedController` and `StreamKeyController` docblocks refer to it being kept off public resources; not otherwise involved.
 - **Web dashboard / mobile / player page / help:** **nothing renders it.** `client/interfaces/Station.ts` (`watermarked?: boolean`) and `client/interfaces/Plan.ts` (`watermarked: boolean`) carry comments saying the field is kept only because the API sends it and nothing should render or gate on it. A grep of `client/` and `mobile/` for "watermark", "powered by GoCast" and "voice id" finds only those two interface files and the terms page.
-- **Terms of service** (`client/app/(marketing)/terms/page.tsx`, last updated October 14, 2026): section 4 (lines 59 to 62) says the licence extends to "mixing a short audible 'powered by GoCast' identifier into free-plan streams, which we do not do today and would announce before starting." Section 6, "Free and Paid Plans" (lines 97 to 101), says flatly that free plans "carry an audible GoCast identifier in the stream". Those are the only public-facing wordings, and they disagree.
+- **Terms of service** (`client/app/[locale]/(marketing)/terms/page.tsx`, last updated October 14, 2026): section 4 (lines 59 to 62) says the licence extends to "mixing a short audible 'powered by GoCast' identifier into free-plan streams, which we do not do today and would announce before starting." Section 6, "Free and Paid Plans" (lines 97 to 101), says flatly that free plans "carry an audible GoCast identifier in the stream". Those are the only public-facing wordings, and they disagree.
 - **Email:** `ProAccessGranted` docblock says the watermark is "not a real difference today: no clips are installed", and the email does not mention it.
 
 ## Gaps and traps

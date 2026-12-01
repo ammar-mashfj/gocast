@@ -1,6 +1,7 @@
 "use client"
 
 import { IconHeadphones } from "@tabler/icons-react"
+import { useTranslations } from "next-intl"
 import { StatusLamp } from "@/components/ds/StatusLamp"
 import { cn } from "@/lib/utils"
 import { demoListeners, useDemoClock } from "../useDemoClock"
@@ -14,10 +15,11 @@ import { demoListeners, useDemoClock } from "../useDemoClock"
  * advises). No play button: a labelled preview. Al-Noor is made up.
  */
 
+/** The Arabic stays as it is; the rest is `For.mosques.demo.friday.<id>.{title,by}`. */
 const FRIDAY = [
-  { en: "Surah Al-Kahf", ar: "سورة الكهف", by: "Recited by Imam Yusuf", kind: "autodj" as const },
-  { en: "Jumu’ah khutbah", ar: "خطبة الجمعة", by: "Imam Yusuf, live from the minbar", kind: "live" as const },
-  { en: "Surah Yasin", ar: "سورة يس", by: "Recited by Imam Yusuf", kind: "autodj" as const },
+  { id: "kahf", ar: "سورة الكهف", kind: "autodj" as const },
+  { id: "khutbah", ar: "خطبة الجمعة", kind: "live" as const },
+  { id: "yasin", ar: "سورة يس", kind: "autodj" as const },
 ]
 
 const STEP_S = 7
@@ -26,10 +28,11 @@ export function MosqueOnAirDemo() {
   const { ref, secs } = useDemoClock<HTMLDivElement>()
   const now = FRIDAY[Math.floor(secs / STEP_S) % FRIDAY.length]
   const live = now.kind === "live"
+  const t = useTranslations("For.mosques.demo")
 
   return (
     <div className="flex w-full max-w-md flex-col gap-2.5">
-      <span className="eyebrow-sm px-1 text-text-faint">Preview · Friday at Al-Noor</span>
+      <span className="eyebrow-sm px-1 text-text-faint">{t("preview")}</span>
       <div ref={ref} className="flex flex-col gap-4 rounded-card bg-card p-5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 flex-col gap-1">
@@ -45,7 +48,7 @@ export function MosqueOnAirDemo() {
         </div>
 
         <div
-          key={now.en}
+          key={now.id}
           className={cn(
             "flex animate-in fade-in flex-col gap-2 rounded-well p-4 duration-500",
             live ? "bg-live-tint shadow-[0_0_0_1.5px_var(--color-live)]" : "bg-background",
@@ -53,20 +56,20 @@ export function MosqueOnAirDemo() {
         >
           {live ? (
             <StatusLamp tone="live" size="sm" pulse>
-              Live
+              {t("live")}
             </StatusLamp>
           ) : (
             <StatusLamp tone="onair" size="sm">
-              Recitation · AutoDJ
+              {t("recitation")}
             </StatusLamp>
           )}
           <div className="flex items-baseline justify-between gap-3">
-            <span className="min-w-0 font-display text-title-sm">{now.en}</span>
+            <span className="min-w-0 font-display text-title-sm">{t(`friday.${now.id}.title`)}</span>
             <span dir="auto" className="shrink-0 text-title-sm font-semibold">
               {now.ar}
             </span>
           </div>
-          <span className="truncate text-body-sm text-muted-foreground">{now.by}</span>
+          <span className="truncate text-body-sm text-muted-foreground">{t(`friday.${now.id}.by`)}</span>
         </div>
       </div>
     </div>

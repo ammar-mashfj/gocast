@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
+import { useTranslations } from "next-intl"
 import { IconHeartFilled, IconHistory } from "@tabler/icons-react"
 import { StationArtwork } from "@/components/StationArtwork"
 import {
@@ -12,6 +13,7 @@ import {
 } from "@/lib/listenerLibrary"
 
 function StationTile({ entry }: { entry: LibraryEntry }) {
+  const t = useTranslations("ListenerLibrary")
   return (
     <Link
       href={`/station/${entry.slug}`}
@@ -22,7 +24,7 @@ function StationTile({ entry }: { entry: LibraryEntry }) {
       <StationArtwork src={entry.artworkUrl} alt={entry.name} className="size-12 shrink-0 overflow-hidden rounded-item" iconSize={18} />
       <div className="flex min-w-0 flex-col gap-0.5">
         <span className="truncate text-body font-semibold text-foreground">{entry.name}</span>
-        <span className="truncate text-caption text-text-faint">{entry.genre || "Live radio"}</span>
+        <span className="truncate text-caption text-text-faint">{entry.genre || t("liveRadio")}</span>
       </div>
     </Link>
   )
@@ -54,6 +56,7 @@ function Group({ icon, title, entries }: { icon: React.ReactNode; title: string;
  * visitors) and only mounts content once we know what's in the library.
  */
 export default function ListenerLibrary() {
+  const t = useTranslations("ListenerLibrary")
   const [hydrated, setHydrated] = useState(false)
   const [saved, setSaved] = useState<LibraryEntry[]>([])
   const [history, setHistory] = useState<LibraryEntry[]>([])
@@ -81,10 +84,10 @@ export default function ListenerLibrary() {
     <section className="border-t border-line">
       <div className="mx-auto flex w-full max-w-page flex-col gap-8 px-gutter py-12 sm:py-16">
         {saved.length > 0 && (
-          <Group icon={<IconHeartFilled size={16} />} title="Your saved stations" entries={saved.slice(0, 4)} />
+          <Group icon={<IconHeartFilled size={16} />} title={t("saved")} entries={saved.slice(0, 4)} />
         )}
         {recentEntries.length > 0 && (
-          <Group icon={<IconHistory size={16} />} title="Pick up where you left off" entries={recentEntries} />
+          <Group icon={<IconHistory size={16} />} title={t("recent")} entries={recentEntries} />
         )}
       </div>
     </section>

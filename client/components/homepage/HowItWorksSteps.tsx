@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { useTranslations } from "next-intl"
 import { IconCheck, IconChevronLeft, IconChevronRight, IconCopy } from "@tabler/icons-react"
 import { Button } from "@/components/ds/Button"
 import { StatusLamp } from "@/components/ds/StatusLamp"
@@ -47,6 +48,7 @@ const NARROW = "(max-width: 63.999rem)"
  * moving it, and whichever card is in view acts its step out from the start.
  */
 export function HowItWorksSteps() {
+  const t = useTranslations("HowItWorks")
   const ref = useRef<HTMLOListElement>(null)
   const [loopFrame, setFrame] = useState<Frame>(() => frameAt(0))
   const still = useReducedMotion()
@@ -69,7 +71,7 @@ export function HowItWorksSteps() {
     })
     io.observe(el)
 
-    const t = setInterval(() => {
+    const timer = setInterval(() => {
       const now = performance.now()
       if (inView && !document.hidden) elapsed += Math.min(now - last, 1000)
       last = now
@@ -77,7 +79,7 @@ export function HowItWorksSteps() {
     }, TICK_MS)
 
     return () => {
-      clearInterval(t)
+      clearInterval(timer)
       io.disconnect()
     }
   }, [still])
@@ -138,30 +140,25 @@ export function HowItWorksSteps() {
         <Step
           n={1}
           f={f}
-          time="15 seconds"
-          title="Create your station"
-          body="Pick a name, choose a genre, and claim your URL. Your player page goes live instantly."
+          time={t("steps.create.time")}
+          title={t("steps.create.title")}
+          body={t("steps.create.body")}
           screen={<CreateScreen f={f} />}
         />
         <Step
           n={2}
           f={f}
-          time="1 click"
-          title="Go on air"
-          body={
-            <>
-              Hit broadcast and your browser streams you in real time — or upload a library and let AutoDJ{" "}
-              <ProTag className="align-[0.125em]" /> run the station for you.
-            </>
-          }
+          time={t("steps.live.time")}
+          title={t("steps.live.title")}
+          body={t.rich("steps.live.body", { pro: () => <ProTag className="align-[0.125em]" /> })}
           screen={<LiveScreen f={f} />}
         />
         <Step
           n={3}
           f={f}
-          time="Instant"
-          title="Share your link"
-          body="Send your player page to anyone. They click, they listen. No app download required."
+          time={t("steps.share.time")}
+          title={t("steps.share.title")}
+          body={t("steps.share.body")}
           screen={<ShareScreen f={f} />}
         />
       </ol>
@@ -169,7 +166,7 @@ export function HowItWorksSteps() {
         <Button
           variant="subtle"
           size="icon"
-          aria-label="Previous step"
+          aria-label={t("prevStep")}
           aria-controls="how-steps"
           disabled={shown === 0}
           onClick={() => go(shown - 1)}
@@ -181,7 +178,7 @@ export function HowItWorksSteps() {
             <button
               key={i}
               type="button"
-              aria-label={`Step ${i + 1}`}
+              aria-label={t("stepN", { n: i + 1 })}
               aria-current={shown === i ? "step" : undefined}
               aria-controls="how-steps"
               onClick={() => go(i)}
@@ -196,7 +193,7 @@ export function HowItWorksSteps() {
         <Button
           variant="subtle"
           size="icon"
-          aria-label="Next step"
+          aria-label={t("nextStep")}
           aria-controls="how-steps"
           disabled={shown === STEPS - 1}
           onClick={() => go(shown + 1)}
@@ -223,6 +220,7 @@ function Step({
   body: React.ReactNode
   screen: React.ReactNode
 }) {
+  const t = useTranslations("HowItWorks")
   return (
     <li
       className={cn(
@@ -234,7 +232,7 @@ function Step({
       )}
     >
       <div className="flex items-center justify-between gap-3">
-        <span className="eyebrow text-foreground">Step 0{n}</span>
+        <span className="eyebrow text-foreground">{t("stepLabel", { n })}</span>
         <span className="eyebrow text-text-faint">{time}</span>
       </div>
       <div aria-hidden>{screen}</div>
@@ -255,16 +253,17 @@ function CreateScreen({ f }: { f: Frame }) {
   const typed = on ? SLUG.slice(0, Math.max(0, Math.floor((f.l - 0.6) / 0.35))) : SLUG
   const ok = !on || f.l > 4.4
   const caret = on && !ok && Math.floor(f.t / 400) % 2 === 1
+  const t = useTranslations("HowItWorks.screens")
   return (
     <Screen className="justify-center bg-background">
-      <span className="eyebrow-sm text-text-faint">Your URL</span>
+      <span className="eyebrow-sm text-text-faint">{t("yourUrl")}</span>
       <div className="flex h-13 items-center overflow-hidden rounded-item bg-surface-raised px-3.5 font-mono text-base whitespace-nowrap text-muted-foreground">
         gocast.fm/<span className="text-foreground">{typed}</span>
         <span className={cn("ml-0.5 h-5 w-0.5", caret ? "bg-foreground" : "bg-transparent")} />
       </div>
       <span className={cn("eyebrow inline-flex items-center gap-2", ok ? "text-ok" : "text-text-faint")}>
         <span className={cn("size-2 rounded-full", ok ? "bg-ok" : "bg-surface-strong")} />
-        {ok ? "Your player page is live" : "Checking…"}
+        {ok ? t("pageLive") : t("checking")}
       </span>
     </Screen>
   )
@@ -275,16 +274,17 @@ function LiveScreen({ f }: { f: Frame }) {
   const on = f.step === 2
   const live = !on || f.l > 2
   const secs = on ? (live ? f.l - 2 : 0) : 754
+  const t = useTranslations("HowItWorks.screens")
   return (
     <Screen className={cn("justify-between transition-colors duration-150", live && on ? "bg-live-tint" : "bg-background")}>
       <div className="flex items-center justify-between">
         {live ? (
           <StatusLamp tone="mic" variant="solid">
-            Mic live
+            {t("micLive")}
           </StatusLamp>
         ) : (
           <StatusLamp tone="off" variant="solid">
-            Off air
+            {t("offAir")}
           </StatusLamp>
         )}
         <span className="font-mono text-meter-sm tabular-nums">{clock(secs)}</span>
@@ -308,6 +308,7 @@ function ShareScreen({ f }: { f: Frame }) {
   const on = f.step === 3
   const copied = on && f.l > 1.5 && f.l < 3.5
   const listeners = on ? Math.min(MAX_LISTENERS, Math.max(0, Math.floor((f.l - 3.5) * 3.5))) : MAX_LISTENERS
+  const t = useTranslations("HowItWorks.screens")
   return (
     <Screen className="justify-center bg-background">
       {/* Never truncated: the link is the point. The copy button is an icon
@@ -327,7 +328,7 @@ function ShareScreen({ f }: { f: Frame }) {
         </span>
       </div>
       <div className="flex items-baseline justify-between px-1">
-        <span className="eyebrow-sm text-text-faint">Listening now</span>
+        <span className="eyebrow-sm text-text-faint">{t("listeningNow")}</span>
         <span className="font-mono text-meter tabular-nums">{listeners}</span>
       </div>
     </Screen>
