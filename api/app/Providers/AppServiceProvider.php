@@ -107,11 +107,12 @@ class AppServiceProvider extends ServiceProvider
 
         // Opening a listening session. Per-IP, because there is no identity
         // yet — the whole point of the call is to mint one. Roomy enough for a
-        // shared address (an office, a school, a household) where a dozen
-        // people might press play within a minute, tight enough that nobody
-        // can manufacture sessions fast enough to matter.
+        // shared address where a whole room presses play at once — an event
+        // on one venue Wi-Fi, a school, an office — tight enough that nobody
+        // can manufacture sessions fast enough to matter. Was 30, which a
+        // station's in-person event with dozens of phones outran.
         RateLimiter::for('listener-start', function (Request $request) {
-            return Limit::perMinute(30)->by($request->ip());
+            return Limit::perMinute(120)->by($request->ip());
         });
 
         // Check-ins and goodbyes, keyed by SESSION TOKEN rather than IP.

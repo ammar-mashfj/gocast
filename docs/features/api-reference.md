@@ -9,6 +9,7 @@ sources:
   - api/routes/console.php
   - api/bootstrap/app.php
   - api/config/cors.php
+  - api/app/Http/Middleware/PublicListenerCors.php
   - api/app/Providers/AppServiceProvider.php
   - api/app/Http/Middleware/EnsureEmailIsVerified.php
   - api/app/Http/Middleware/UseAuthTokenCookie.php
@@ -143,7 +144,7 @@ sources:
   - api/app/Console/Commands/CheckQueueBacklog.php
   - api/config/queue.php
   - api/app/Services/AdminTelegram.php
-fingerprint: c5f66e0911b4409a
+fingerprint: 71df6069fcec319e
 ---
 
 # API reference
@@ -160,7 +161,7 @@ Every HTTP route the Laravel app in `api/` exposes, what guards it, what it acce
 - **`UseAuthTokenCookie` is prepended to the `api` group only.** If no bearer header is present and the raw `Cookie` header contains one or more `token=` values, it sets `Authorization: Bearer <last value>` (duplicates are parsed from the raw header because `$request->cookie()` keeps the first, which is the stale one). When more than one `token` cookie arrived it also appends a `Set-Cookie: token=; Max-Age expired; Path=/` with no domain, which expires the legacy host-only cookie that pre-dated `SESSION_DOMAIN`.
 - **CSRF.** `validateCsrfTokens(except: ['unsubscribe'])`. API routes have no CSRF; the admin panel and `unsubscribe` are on the `web` group (session + CSRF), `unsubscribe` is exempted because mailbox providers POST to it with no cookie.
 - **Guest redirects.** `redirectGuestsTo`: `admin` and `admin/*` go to `route('admin.login')`, everything else returns null (so JSON callers get 401). `redirectUsersTo`: admin paths go to `admin.stations.index`, everything else to `/`.
-- **CORS (`api/config/cors.php`).** Paths `api/*`, `sanctum/csrf-cookie`, `broadcasting/auth`; origins from `CORS_ALLOWED_ORIGINS` (default `http://localhost:5173,http://localhost:3000`); all methods and headers; `supports_credentials: true`; `max_age: 0`.
+- **CORS (`api/config/cors.php`).** Paths `api/*`, `sanctum/csrf-cookie`, `broadcasting/auth`; origins from `CORS_ALLOWED_ORIGINS` (default `http://localhost:5173,http://localhost:3000`); all methods and headers; `supports_credentials: true`; `max_age: 0`. Exception: the three listener-session routes (`/public/stations/{slug}/listen`, `/public/listen/{token}/beat`, `/public/listen/{token}/end`) are skipped by `HandleCors` and answered by `PublicListenerCors` instead: any origin, no credentials, `Retry-After` exposed, so a station's own website player can report listeners. See docs/features/listener-analytics.md.
 - **Exception rendering.**
   - `StationLifecycleException` (public props `errorCode`, `status`): rendered only for `expectsJson()` requests as `{message, code}` with `status`.
   - `InviteException`: rendered as JSON regardless of `Accept`: `{message, code, errors: {invite_code: [message]}}`.
@@ -192,7 +193,7 @@ Every HTTP route the Laravel app in `api/` exposes, what guards it, what it acce
 | `public` | 60/min | IP; **`Limit::none()`** when header `X-Render-Key` matches `RENDER_API_KEY` (`hash_equals`, and only if the key is non-empty) | the `/public/*` group (except listener beacons) |
 | `internal` | 300/min | IP | the `internal` group; removed from `/internal/metrics` |
 | `uploads` | 20/min | user id | `POST /upload/{type}`, `POST /stations/{slug}/tracks` |
-| `listener-start` | 30/min | IP | `POST /public/stations/{slug}/listen` |
+| `listener-start` | 120/min | IP | `POST /public/stations/{slug}/listen` |
 | `listener-beat` | 20/min | route param `token` (not IP, on purpose) | `beat` and `end` |
 | `notification-poll` | 30/min | user id | `GET /notifications/unread-count` |
 | `slug-preview` | 120/min | user id | `GET /stations/slug-preview` |
