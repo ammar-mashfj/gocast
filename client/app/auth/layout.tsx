@@ -2,13 +2,19 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { IconArrowLeft } from "@tabler/icons-react"
 import { Wordmark } from "@/components/homepage/Wordmark"
+import { RootDocument } from "@/components/common/RootDocument"
+import { rootMetadata, rootViewport } from "@/lib/rootMetadata"
 
 // Auth surfaces should never show up in search results — don't want to rank
 // for "GoCast login" over the homepage. Child pages can still follow links
 // out of here so crawlers discover the rest of the site.
 export const metadata: Metadata = {
+  ...rootMetadata,
   robots: { index: false, follow: true },
 }
+
+// A root layout (there is no app/layout.tsx; see RootDocument).
+export const viewport = rootViewport
 
 /**
  * The auth pages wear the design system the way the homepage does:
@@ -22,6 +28,7 @@ export const metadata: Metadata = {
  */
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
+    <RootDocument>
     <div data-surface="marketing" className="flex min-h-svh flex-col bg-background text-foreground">
       <header className="mx-auto flex min-h-17 w-full max-w-page items-center justify-between gap-6 px-gutter py-2.5">
         <Link href="/" className="no-underline" aria-label="GoCast home">
@@ -41,5 +48,6 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         {children}
       </main>
     </div>
+    </RootDocument>
   )
 }

@@ -1,6 +1,7 @@
 "use client"
 
 import { IconHeadphones } from "@tabler/icons-react"
+import { useTranslations } from "next-intl"
 import { StatusLamp } from "@/components/ds/StatusLamp"
 import { demoListeners, useDemoClock } from "../useDemoClock"
 
@@ -13,12 +14,13 @@ import { demoListeners, useDemoClock } from "../useDemoClock"
  * No play button: a labelled preview.
  */
 
+/** The stations' own words stay as they are; the city each broadcasts from is `For.diaspora-radio.demo.from.<from>`. */
 const STATIONS = [
-  { name: "Sauti ya Nyumbani", now: "Habari za Jumuiya", lang: "Kiswahili", from: "London", base: 74 },
-  { name: "صوت البلد", now: "أخبار الجالية", lang: "العربية", from: "Berlin", base: 132 },
-  { name: "Rádio Saudade", now: "Notícias da Comunidade", lang: "Português", from: "Toronto", base: 58 },
-  { name: "Raadiyaha Hooyo", now: "Wararka Bulshada", lang: "Soomaali", from: "Minneapolis", base: 91 },
-  { name: "Tahanan FM", now: "Balita ng Komunidad", lang: "Tagalog", from: "Dubai", base: 66 },
+  { name: "Sauti ya Nyumbani", now: "Habari za Jumuiya", lang: "Kiswahili", from: "london", base: 74 },
+  { name: "صوت البلد", now: "أخبار الجالية", lang: "العربية", from: "berlin", base: 132 },
+  { name: "Rádio Saudade", now: "Notícias da Comunidade", lang: "Português", from: "toronto", base: 58 },
+  { name: "Raadiyaha Hooyo", now: "Wararka Bulshada", lang: "Soomaali", from: "minneapolis", base: 91 },
+  { name: "Tahanan FM", now: "Balita ng Komunidad", lang: "Tagalog", from: "dubai", base: 66 },
 ]
 
 const STEP_S = 6
@@ -26,10 +28,11 @@ const STEP_S = 6
 export function LanguagesDemo() {
   const { ref, secs } = useDemoClock<HTMLDivElement>()
   const s = STATIONS[Math.floor(secs / STEP_S) % STATIONS.length]
+  const t = useTranslations("For.diaspora-radio.demo")
 
   return (
     <div className="flex w-full max-w-md flex-col gap-2.5">
-      <span className="eyebrow-sm px-1 text-text-faint">Preview · five stations, five languages</span>
+      <span className="eyebrow-sm px-1 text-text-faint">{t("preview")}</span>
       <div ref={ref} className="flex flex-col gap-4 rounded-card bg-card p-5">
         <div key={s.name} className="flex animate-in fade-in flex-col gap-4 duration-500">
           <div className="flex items-center justify-between gap-3">
@@ -46,12 +49,12 @@ export function LanguagesDemo() {
           </span>
           <div className="flex flex-col gap-1 rounded-well bg-background p-4">
             <StatusLamp tone="live" size="sm" pulse>
-              Live
+              {t("live")}
             </StatusLamp>
             <span dir="auto" className="truncate text-body font-semibold">
               {s.now}
             </span>
-            <span className="text-body-sm text-muted-foreground">Broadcasting from {s.from}</span>
+            <span className="text-body-sm text-muted-foreground">{t("broadcastingFrom", { city: t(`from.${s.from}`) })}</span>
           </div>
         </div>
         <div className="flex gap-1.5" aria-hidden>

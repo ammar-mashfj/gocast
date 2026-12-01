@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { IconCheck, IconCopy, IconGripVertical } from "@tabler/icons-react"
+import { useTranslations } from "next-intl"
 import { Segmented } from "@/components/ds/Segmented"
 import { StatusLamp } from "@/components/ds/StatusLamp"
 import { cn } from "@/lib/utils"
@@ -15,35 +16,18 @@ import { PadMeter } from "./heroSection/HeroHandover"
 
 type Feat = "order" | "mic" | "room"
 
-/** One capability each, the same three the section has always made. */
-const FEATS: { id: Feat; tab: string; title: string; body: string }[] = [
-  {
-    id: "order",
-    tab: "Order",
-    title: "A running order, not a file picker",
-    body: "Drag tracks in, reorder them while they play, repeat one or all. The deck counts down what’s left of the track on air, so you know when to talk.",
-  },
-  {
-    id: "mic",
-    tab: "Mic",
-    title: "A mic that behaves like a mixer",
-    body: "Hold Space and the bed ducks under your voice, then lifts when you let go. Monitor through headphones while you do it — the mic is never on unless you put it there.",
-  },
-  {
-    id: "room",
-    tab: "Room",
-    title: "The room, while you’re in it",
-    body: "Your listener count moves in real time next to the deck, with your link one click away to copy. Hand it out without coming off air.",
-  },
-]
+/** One capability each, the same three the section has always made. Copy in Studio.demo.feats. */
+const FEATS: { id: Feat }[] = [{ id: "order" }, { id: "mic" }, { id: "room" }]
 
-type Item = { id: number; kind: "track" | "id" | "ad"; title: string; sub: string; len: string }
+/** Tracks carry their (fictional) title and artist; the station ID and the
+    sponsor read take theirs from Studio.demo.queue. */
+type Item = { id: number; kind: "track" | "id" | "ad"; title?: string; sub?: string; len: string }
 
 const QUEUE: Item[] = [
   { id: 1, kind: "track", title: "Harbour Lights", sub: "Sola", len: "3:41" },
-  { id: 2, kind: "id", title: "Station ID", sub: "Night Bus, every hour", len: "0:08" },
+  { id: 2, kind: "id", len: "0:08" },
   { id: 3, kind: "track", title: "Slow Return", sub: "Ama K", len: "4:12" },
-  { id: 4, kind: "ad", title: "Sponsor read", sub: "Corner Records", len: "0:30" },
+  { id: 4, kind: "ad", len: "0:30" },
   { id: 5, kind: "track", title: "Paper Moon", sub: "The Fens", len: "3:05" },
 ]
 
@@ -74,6 +58,7 @@ function mmss(secs: number) {
  * you (same rule as StudioDeck).
  */
 export function StudioDemo() {
+  const t = useTranslations("Studio.demo")
   const rootRef = useRef<HTMLDivElement>(null)
   const [feat, setFeat] = useState<Feat>("order")
   /** Which way the phone tabs last moved, so the new one slides in from that side. */
@@ -127,7 +112,7 @@ export function StudioDemo() {
   // The deck counts down; the room drifts on its own, mic or not.
   useEffect(() => {
     if (!inView) return
-    const t = setInterval(() => {
+    const timer = setInterval(() => {
       setLeft((l) => (l - TICK_MS / 1000 <= 0 ? TRACK_LEN : l - TICK_MS / 1000))
       setOnAir((s) => s + TICK_MS / 1000)
     }, TICK_MS)
@@ -138,7 +123,7 @@ export function StudioDemo() {
       })
     }, 2400)
     return () => {
-      clearInterval(t)
+      clearInterval(timer)
       clearInterval(r)
     }
   }, [inView])
@@ -205,9 +190,9 @@ export function StudioDemo() {
                     on ? "text-foreground" : "text-text-faint",
                   )}
                 >
-                  {x.title}
+                  {t(`feats.${x.id}.title`)}
                 </span>
-                {on && <span className="text-body-sm text-muted-foreground text-pretty">{x.body}</span>}
+                {on && <span className="text-body-sm text-muted-foreground text-pretty">{t(`feats.${x.id}.body`)}</span>}
               </button>
             )
           })}
@@ -219,7 +204,7 @@ export function StudioDemo() {
           <div className="flex h-11 items-center gap-3 bg-card px-3.5">
             <span className="flex h-7.5 items-center gap-2 rounded-[0.625rem] bg-surface-control px-3 text-body-sm font-semibold">
               <span className="size-2 rounded-full bg-live" />
-              Studio · Night Bus
+              {t("windowTab")}
             </span>
             <span className="flex h-7.5 flex-1 items-center rounded-[0.625rem] bg-background px-3 font-mono text-body-sm text-muted-foreground">
               gocast.fm/studio
@@ -236,7 +221,7 @@ export function StudioDemo() {
                   held={held}
                   press={press}
                   release={release}
-                  hint="Press and hold, or hold Space. The music dips while you talk."
+                  hint={t("hintDesktop")}
                   className="h-62.5"
                 />
               </Region>
@@ -249,8 +234,8 @@ export function StudioDemo() {
       {/* Phones and tablets */}
       <div className="flex flex-col gap-6 lg:hidden">
         <Segmented
-          aria-label="Inside the studio"
-          options={FEATS.map((x) => ({ value: x.id, label: x.tab }))}
+          aria-label={t("tabsLabel")}
+          options={FEATS.map((x) => ({ value: x.id, label: t(`feats.${x.id}.tab`) }))}
           value={feat}
           onChange={pickTab}
           className="h-12"
@@ -275,8 +260,8 @@ export function StudioDemo() {
                   aria-hidden={x.id !== feat}
                   className={cn("col-start-1 row-start-1 flex flex-col gap-2", x.id !== feat && "invisible")}
                 >
-                  <span className="font-display text-xl font-bold tracking-tight">{x.title}</span>
-                  <p className="text-body text-muted-foreground text-pretty">{x.body}</p>
+                  <span className="font-display text-xl font-bold tracking-tight">{t(`feats.${x.id}.title`)}</span>
+                  <p className="text-body text-muted-foreground text-pretty">{t(`feats.${x.id}.body`)}</p>
                 </div>
               ))}
             </div>
@@ -286,7 +271,7 @@ export function StudioDemo() {
               {deck}
               {feat === "order" && order}
               {feat === "mic" && (
-                <Pad held={held} press={press} release={release} hint="Press and hold. The music dips while you talk." className="flex-1" />
+                <Pad held={held} press={press} release={release} hint={t("hintPhone")} className="flex-1" />
               )}
               {feat === "room" && (
                 <>
@@ -325,19 +310,20 @@ function Region({ on, onPick, className, children }: { on: boolean; onPick: () =
 
 /** The track on air: lamp, bed level, countdown. */
 function Deck({ held, left }: { held: boolean; left: number }) {
+  const t = useTranslations("Studio.demo")
   return (
     <div className="flex flex-col gap-3 rounded-well bg-surface-raised p-4">
       <div className="flex items-center justify-between">
         {held ? (
           <StatusLamp tone="mic" variant="solid" className="lamp-settle">
-            Mic live
+            {t("micLive")}
           </StatusLamp>
         ) : (
           <StatusLamp tone="live" variant="solid">
-            Live
+            {t("live")}
           </StatusLamp>
         )}
-        <span className={cn("eyebrow-sm", held ? "text-live-text" : "text-text-faint")}>{held ? "Bed −12 dB · Ducked" : "Bed 0 dB"}</span>
+        <span className={cn("eyebrow-sm", held ? "text-live-text" : "text-text-faint")}>{held ? t("bedDucked") : t("bedFull")}</span>
       </div>
       <div className="flex items-center gap-3">
         <span className="size-12 shrink-0 rounded-[0.625rem]" style={STRIPES} />
@@ -363,6 +349,7 @@ function Deck({ held, left }: { held: boolean; left: number }) {
  * page). Rows move as you drag, not only on drop.
  */
 function RunningOrder({ queue, move, onStart }: { queue: Item[]; move: (from: number, to: number) => void; onStart: () => void }) {
+  const t = useTranslations("Studio.demo")
   const [dragging, setDragging] = useState<number | null>(null)
   const draggingRef = useRef<number | null>(null)
 
@@ -392,8 +379,8 @@ function RunningOrder({ queue, move, onStart }: { queue: Item[]; move: (from: nu
   return (
     <div className="flex flex-col rounded-well bg-card p-1.5">
       <div className="flex justify-between px-2.5 pt-2.5 pb-2 eyebrow-sm text-text-faint">
-        <span>Running order</span>
-        <span>Drag to reorder</span>
+        <span>{t("runningOrder")}</span>
+        <span>{t("dragToReorder")}</span>
       </div>
       <ol className="flex flex-col">
         {queue.map((q, i) => (
@@ -420,11 +407,11 @@ function RunningOrder({ queue, move, onStart }: { queue: Item[]; move: (from: nu
               className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-surface-strong font-mono text-[0.625rem] font-semibold text-muted-foreground"
               style={q.kind === "track" ? STRIPES : undefined}
             >
-              {q.kind === "id" ? "ID" : q.kind === "ad" ? "AD" : ""}
+              {q.kind === "track" ? "" : t(`queue.${q.kind}.badge`)}
             </span>
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <span className="truncate text-sm font-semibold">{q.title}</span>
-              <span className="truncate text-xs text-text-faint">{q.sub}</span>
+              <span className="truncate text-sm font-semibold">{q.title ?? t(`queue.${q.kind}.title`)}</span>
+              <span className="truncate text-xs text-text-faint">{q.sub ?? t(`queue.${q.kind}.sub`)}</span>
             </span>
             <span className="font-mono text-caption text-muted-foreground">{q.len}</span>
           </li>
@@ -448,6 +435,7 @@ function Pad({
   hint: string
   className?: string
 }) {
+  const t = useTranslations("Studio.demo.pad")
   return (
     <div
       onPointerDown={(e) => {
@@ -466,15 +454,15 @@ function Pad({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <span className="font-display text-title">{held ? "You’re on" : "Hold to talk"}</span>
+          <span className="font-display text-title">{held ? t("youreOn") : t("holdToTalk")}</span>
           <span className={cn("text-body-sm", held ? "text-live-deep" : "text-muted-foreground")}>
-            {held ? "Let go to close the mic" : hint}
+            {held ? t("letGo") : hint}
           </span>
         </div>
         {!held && (
           <span className="eyebrow mt-1 inline-flex shrink-0 items-center gap-1.5 text-muted-foreground">
             <span className="size-2 rounded-full bg-live" />
-            Live while held
+            {t("liveWhileHeld")}
           </span>
         )}
       </div>
@@ -486,15 +474,16 @@ function Pad({
 /** The rest of the real studio's stats strip: how long you've been on, and
     whether any audio has been lost on the way out. */
 function ShowStats({ onAir, className }: { onAir: number; className?: string }) {
+  const t = useTranslations("Studio.demo.stats")
   return (
     <div className={cn("grid grid-cols-2 gap-px overflow-hidden rounded-well bg-line", className)}>
       <div className="flex flex-col justify-center gap-1 bg-surface-raised p-4">
-        <span className="eyebrow-sm text-text-faint">On air</span>
+        <span className="eyebrow-sm text-text-faint">{t("onAir")}</span>
         <span className="font-mono text-meter-sm tabular-nums">{mmss(onAir)}</span>
-        <span className="text-caption text-text-faint">heard 15–20 s later</span>
+        <span className="text-caption text-text-faint">{t("heardLater")}</span>
       </div>
       <div className="flex flex-col justify-center gap-1 bg-surface-raised p-4">
-        <span className="eyebrow-sm text-text-faint">Audio lost</span>
+        <span className="eyebrow-sm text-text-faint">{t("audioLost")}</span>
         <span className="font-mono text-meter-sm text-ok tabular-nums">0 s</span>
         <span className="text-caption text-text-faint">128 kbps</span>
       </div>
@@ -504,14 +493,15 @@ function ShowStats({ onAir, className }: { onAir: number; className?: string }) 
 
 /** Who's listening, and the link to hand out. */
 function Room({ now, peak, copied, onCopy }: { now: number; peak: number; copied: boolean; onCopy: () => void }) {
+  const t = useTranslations("Studio.demo.room")
   return (
     <div className="flex flex-col gap-3.5 rounded-well bg-surface-raised p-4">
       <div className="flex items-end justify-between">
         <div className="flex flex-col gap-2">
-          <span className="eyebrow-sm text-muted-foreground">Listening now</span>
+          <span className="eyebrow-sm text-muted-foreground">{t("listeningNow")}</span>
           <span className="font-mono text-meter-lg tabular-nums">{now}</span>
         </div>
-        <span className="eyebrow-sm text-text-faint">Peak {peak}</span>
+        <span className="eyebrow-sm text-text-faint">{t("peak", { peak })}</span>
       </div>
       {/* Never truncated: Copy is an icon to leave the link its room. */}
       <div className="flex min-h-12 items-center justify-between gap-2.5 rounded-item bg-background py-1 pr-1 pl-3.5">
@@ -519,7 +509,7 @@ function Room({ now, peak, copied, onCopy }: { now: number; peak: number; copied
         <button
           type="button"
           tabIndex={-1}
-          aria-label={copied ? "Copied" : "Copy link"}
+          aria-label={copied ? t("copied") : t("copyLink")}
           onClick={onCopy}
           className={cn(
             "flex size-10 shrink-0 items-center justify-center rounded-[0.625rem] text-background transition-colors duration-150",

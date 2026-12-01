@@ -15,10 +15,10 @@ sources:
   - client/instrumentation-client.ts
   - client/sentry.server.config.ts
   - client/sentry.edge.config.ts
-  - client/app/layout.tsx
+  - client/components/common/RootDocument.tsx
   - client/app/globals.css
-  - client/app/not-found.tsx
-  - client/app/error.tsx
+  - client/components/common/NotFoundView.tsx
+  - client/components/common/ErrorView.tsx
   - client/app/global-error.tsx
   - client/app/manifest.ts
   - client/app/robots.ts
@@ -26,7 +26,7 @@ sources:
   - client/app/dashboard/error.tsx
   - client/app/dashboard/settings/layout.tsx
   - client/app/auth/layout.tsx
-  - client/app/(marketing)/layout.tsx
+  - client/app/[locale]/(marketing)/layout.tsx
   - client/app/hls-proxy/[...path]/route.ts
   - client/app/station/[slug]/getStation.ts
   - client/actions/auth.ts
@@ -122,7 +122,7 @@ sources:
   - client/components/ds/Switch.tsx
   - client/components/ds/Tag.tsx
   - client/components/ds/Checkbox.tsx
-  - client/app/(home)/layout.tsx
+  - client/app/[locale]/(home)/layout.tsx
   - client/components/dashboard/shell/DashboardShell.tsx
   - client/components/dashboard/billing/ProCheckoutDialog.tsx
   - client/lib/navigation.ts
@@ -198,7 +198,7 @@ This is a UX gate, not security: it trusts a client-writable `user` cookie and o
 ## Design tokens and theming (app/globals.css)
 
 - Imports `tailwindcss`, `tw-animate-css`, `shadcn/tailwind.css`, `./dashboard.css`, plugin `@tailwindcss/typography`. `@custom-variant dark (&:is(.dark *))`. (The round-1 `ds:` variant is gone.)
-- **Design-system scope** (`app/dashboard.css`): every brand and state colour in `globals.css` reads a `--ds-*` variable first with the old violet value as fallback; the block `.dark:has([data-surface="dashboard"], [data-surface="marketing"])` sets the `--ds-*` values. `data-surface="dashboard"` is on the dashboard's `SidebarProvider`; `data-surface="marketing"` on `app/(home)/layout.tsx`, `app/(marketing)/layout.tsx` and `app/auth/layout.tsx`. The block (the warm GoCast Design System palette), remaps the shadcn neutrals, sets `--radius: 0.75rem`, the fonts above, `scroll-padding-top: var(--chrome-h)` and scoped toast styles. It also declares the design-system tokens (`@theme`): type scale `text-hero/page/display/title-lg/title/title-sm/heading/lead/body/body-sm/caption/micro/meter-sm/meter/meter-lg/meter-xl`, radii `rounded-hero/card/panel/well/button-xl/button/control/item/chip/segment/tag/swatch`, `shadow-panel`, `max-w-page`, `px-gutter`, surfaces `bg-surface-inset/raised/control/strong`, `border-line/line-strong`, `bg-error` (#FF8177, permanent deletes only), and utilities `eyebrow`, `eyebrow-sm`, `border-stroke` (1.5px), `grille`/`grille-live` (the talk pad), `code-spaced`, `.surface-live`. `lib/utils.ts` registers all of these with `extendTailwindMerge` so `cn()` doesn't drop them.
+- **Design-system scope** (`app/dashboard.css`): every brand and state colour in `globals.css` reads a `--ds-*` variable first with the old violet value as fallback; the block `.dark:has([data-surface="dashboard"], [data-surface="marketing"])` sets the `--ds-*` values. `data-surface="dashboard"` is on the dashboard's `SidebarProvider`; `data-surface="marketing"` on `app/[locale]/(home)/layout.tsx`, `app/[locale]/(marketing)/layout.tsx` and `app/auth/layout.tsx`. The block (the warm GoCast Design System palette), remaps the shadcn neutrals, sets `--radius: 0.75rem`, the fonts above, `scroll-padding-top: var(--chrome-h)` and scoped toast styles. It also declares the design-system tokens (`@theme`): type scale `text-hero/page/display/title-lg/title/title-sm/heading/lead/body/body-sm/caption/micro/meter-sm/meter/meter-lg/meter-xl`, radii `rounded-hero/card/panel/well/button-xl/button/control/item/chip/segment/tag/swatch`, `shadow-panel`, `max-w-page`, `px-gutter`, surfaces `bg-surface-inset/raised/control/strong`, `border-line/line-strong`, `bg-error` (#FF8177, permanent deletes only), and utilities `eyebrow`, `eyebrow-sm`, `border-stroke` (1.5px), `grille`/`grille-live` (the talk pad), `code-spaced`, `.surface-live`. `lib/utils.ts` registers all of these with `extendTailwindMerge` so `cn()` doesn't drop them.
 - **Two token sets, one in use.** `:root` holds an oklch light palette (`color-scheme: light`); `.dark` holds the real palette: background `#08080d`, card `#101018`, popover `#13131d`, primary `#7f4ff0` (deliberately darker than brand violet `#8b5cf6` for AA with white text), ring `#c4b5fd`, border `rgb(255 255 255 / 9%)`, input 13%, sidebar `#0b0b12`. Because `<html>` always has `class="dark"` and nothing removes it, the light set is dead in practice. A stray `html, body, #root { background: #08080d }` rule also hardcodes the ground.
 - `next-themes` is imported in exactly one place, `components/ui/sonner.tsx` (`useTheme()`), and there is no `ThemeProvider`. With no provider `theme` is undefined and falls to `"system"`, so Sonner follows the OS light/dark preference while the page is always dark; the toast surface is forced onto the popover tokens via `--normal-bg`, `--normal-text`, `--normal-border`, so it mostly looks right.
 - Brand and state tokens (`@theme inline`): `violet-full #8b5cf6`, `violet-muted #a78bfa`, `violet #c4b5fd`, `violet-subtle #1f1145`, `emerald-live`, `text-primary/secondary/muted/faint`, `border-subtle`, `dark #08080d`, `panel #101018`. State vocabulary, one meaning each: `live` (emerald, a human is broadcasting), `on-air` (violet, AutoDJ), `mic` (sky), `fault` (= `--destructive`, red, reserved for faults), `pro` (amber), with `-text` variants for `live`, `mic`, `fault`, `pro`. Radius scale is derived from `--radius: 0.625rem`.
@@ -379,7 +379,7 @@ Hand-written mirrors of API payloads; nothing generates or validates them, so dr
 
 - Every web page inherits the root layout, fonts, tokens, Toaster and (in production) the four analytics/SEO scripts.
 - `/dashboard/**` additionally gets the provider tree, the sidebar shell and the dashboard error boundary.
-- Marketing (`app/(marketing)/layout.tsx`) and the homepage (`app/(home)/layout.tsx`) are `data-surface="marketing"` on `bg-background` with `Navbar` and `Footer`, no page-wide width cap (each page caps its own measure). The auth layout is also `data-surface="marketing"`: a slim bar with the wordmark and "Back to home", the card centred below. See [marketing-site-help-blog](marketing-site-help-blog.md) and [auth](auth.md).
+- Marketing (`app/[locale]/(marketing)/layout.tsx`) and the homepage (`app/[locale]/(home)/layout.tsx`) are `data-surface="marketing"` on `bg-background` with `Navbar` and `Footer`, no page-wide width cap (each page caps its own measure). The auth layout is also `data-surface="marketing"`: a slim bar with the wordmark and "Back to home", the card centred below. See [marketing-site-help-blog](marketing-site-help-blog.md) and [auth](auth.md).
 - `/hls-proxy/[...path]` (dev only) reads `LIQUIDSOAP_HLS_DIR` from disk: 404 unless `NODE_ENV === "development"`, path-traversal guard (`startsWith(HLS_DIR + sep)`), only `.m3u8/.aac/.ts/.m4s/.mp4`, `Cache-Control` no-cache for manifests and immutable for segments, `Access-Control-Allow-Origin: *`. Point the API at it with `LIQUIDSOAP_HLS_BASE_URL=http://localhost:3000/hls-proxy`.
 - Mobile app does not share this code; it has its own stack, see [mobile-app-shell-and-auth](mobile-app-shell-and-auth.md).
 

@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl"
 import { Section, SectionIntro } from "./Section"
 import { StudioDemo } from "./StudioDemo"
 
@@ -8,17 +9,18 @@ import { StudioDemo } from "./StudioDemo"
 
 /** The studio, to play with: hold the pad, drag the running order. */
 export default function StudioSection() {
+  const t = useTranslations("Studio.section")
   return (
     <Section id="studio">
       <SectionIntro
         split
-        eyebrow="Inside the studio"
+        eyebrow={t("eyebrow")}
         tag={<span className="rounded-tag bg-foreground px-1.5 py-0.75 eyebrow-sm text-background">Free</span>}
-        title="The whole studio, in one tab."
+        title={t("title")}
         lead={
           <>
-            Queue the music, open the mic, watch the room fill.
-            <span className="hidden lg:inline"> Try it — hold the pad or Space, and drag the running order.</span>
+            {t("lead")}
+            <span className="hidden lg:inline"> {t("leadTry")}</span>
           </>
         }
       />

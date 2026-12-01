@@ -1,6 +1,7 @@
 "use client"
 
 import { IconHeadphones } from "@tabler/icons-react"
+import { useTranslations } from "next-intl"
 import { StatusLamp } from "@/components/ds/StatusLamp"
 import { cn } from "@/lib/utils"
 import { airClock, demoListeners, useDemoClock } from "../useDemoClock"
@@ -29,6 +30,7 @@ const BARS = [
 
 export function DjDeckDemo() {
   const { ref, secs } = useDemoClock<HTMLDivElement>()
+  const t = useTranslations("For.djs.demo")
   const track = SET[Math.floor(secs / TRACK_S) % SET.length]
   // How far into this track: the red fill runs left to right over TRACK_S.
   const played = Math.round((((secs % TRACK_S) + 1) / TRACK_S) * BARS.length)
@@ -37,7 +39,7 @@ export function DjDeckDemo() {
 
   return (
     <div className="flex w-full flex-col gap-2.5 text-left">
-      <span className="eyebrow-sm px-1 text-text-faint">Preview · what your listeners see</span>
+      <span className="eyebrow-sm px-1 text-text-faint">{t("preview")}</span>
       <div ref={ref} className="flex w-full flex-col gap-5 rounded-card bg-card p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
@@ -45,9 +47,9 @@ export function DjDeckDemo() {
               N
             </span>
             <div className="flex min-w-0 flex-col gap-1">
-              <span className="truncate font-display text-heading">Nadia K — Friday Night Live</span>
+              <span className="truncate font-display text-heading">{t("show")}</span>
               <span key={track} className="animate-in fade-in duration-500 truncate text-body-sm text-muted-foreground">
-                Now: {track}
+                {t("now", { track })}
               </span>
             </div>
           </div>
@@ -57,7 +59,7 @@ export function DjDeckDemo() {
               <span className="text-foreground">{demoListeners(87, secs)}</span>
             </span>
             <StatusLamp tone="live" variant="solid" pulse>
-              Live mix
+              {t("liveMix")}
             </StatusLamp>
           </div>
         </div>
@@ -78,7 +80,7 @@ export function DjDeckDemo() {
           })}
         </div>
         <div className="flex items-center justify-between font-mono text-caption tabular-nums text-text-faint">
-          <span>{airClock(72 * 60 + 40, secs)} on air</span>
+          <span>{t("onAir", { clock: airClock(72 * 60 + 40, secs) })}</span>
           <span>gocast.fm/nadia-k</span>
         </div>
       </div>

@@ -1,6 +1,7 @@
 "use client"
 
 import { IconCheck, IconHeadphones } from "@tabler/icons-react"
+import { useTranslations } from "next-intl"
 import { StatusLamp } from "@/components/ds/StatusLamp"
 import { cn } from "@/lib/utils"
 import { demoListeners, useDemoClock } from "../useDemoClock"
@@ -13,30 +14,32 @@ import { demoListeners, useDemoClock } from "../useDemoClock"
  * are made up; first names only, as the page advises schools to do.
  */
 
+/** The running order; its copy is `For.student-radio.demo.rundown.<id>.{item,who}`. */
 const RUNDOWN = [
-  { at: "12:30", item: "Intro and today’s weather", who: "Maya" },
-  { at: "12:33", item: "Campus news: the new library hours", who: "Ethan" },
-  { at: "12:37", item: "Interview: the head of science", who: "Maya and Priya" },
-  { at: "12:46", item: "Sports results", who: "Jordan" },
-  { at: "12:50", item: "Requests from Year 9", who: "Priya" },
-  { at: "12:55", item: "Sign-off", who: "Everyone" },
-]
+  { id: "intro", at: "12:30" },
+  { id: "news", at: "12:33" },
+  { id: "interview", at: "12:37" },
+  { id: "sports", at: "12:46" },
+  { id: "requests", at: "12:50" },
+  { id: "signoff", at: "12:55" },
+] as const
 
 const STEP_S = 4
 
 export function RundownDemo() {
   const { ref, secs } = useDemoClock<HTMLDivElement>()
   const at = Math.floor(secs / STEP_S) % RUNDOWN.length
+  const t = useTranslations("For.student-radio.demo")
 
   return (
     <div className="flex w-full max-w-md flex-col gap-2.5">
-      <span className="eyebrow-sm px-1 text-text-faint">Preview · today’s lunchtime show</span>
+      <span className="eyebrow-sm px-1 text-text-faint">{t("preview")}</span>
       <div ref={ref} className="flex flex-col gap-4 rounded-card bg-card p-5">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 flex-col gap-1">
             <span className="truncate font-display text-heading">Northfield School Radio</span>
             <StatusLamp tone="live" size="sm" pulse>
-              Live from room 14
+              {t("live")}
             </StatusLamp>
           </div>
           <span className="inline-flex items-center gap-2 font-mono text-body-sm tabular-nums text-muted-foreground">
@@ -60,12 +63,12 @@ export function RundownDemo() {
                 <span className={cn("font-mono text-caption tabular-nums", now ? "text-live-text" : "text-text-faint")}>{r.at}</span>
                 <span className="flex min-w-0 flex-col">
                   <span className={cn("truncate text-body-sm font-semibold", done && "text-text-faint line-through decoration-1")}>
-                    {r.item}
+                    {t(`rundown.${r.id}.item`)}
                   </span>
-                  <span className="truncate text-caption text-muted-foreground">{r.who}</span>
+                  <span className="truncate text-caption text-muted-foreground">{t(`rundown.${r.id}.who`)}</span>
                 </span>
                 {now ? (
-                  <span className="eyebrow-sm text-live-text">On air</span>
+                  <span className="eyebrow-sm text-live-text">{t("onAir")}</span>
                 ) : done ? (
                   <IconCheck size={16} stroke={3} className="text-ok" />
                 ) : (

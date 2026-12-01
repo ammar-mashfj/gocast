@@ -1,6 +1,7 @@
 "use client"
 
 import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react"
+import { useTranslations } from "next-intl"
 import { StatusLamp } from "@/components/ds/StatusLamp"
 import { ProTag } from "@/components/ds/Tag"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
@@ -253,10 +254,10 @@ export function HeroStage({ className, children }: { className?: string; childre
   )
 }
 
-const STEPS: { phase: Phase; num: string; label: string; secs: number }[] = [
-  { phase: "count", num: "01", label: "Go live", secs: COUNT_END_S },
-  { phase: "live", num: "02", label: "You’re on", secs: LIVE_END_S - COUNT_END_S },
-  { phase: "autodj", num: "03", label: "AutoDJ", secs: LOOP_S - LIVE_END_S },
+const STEPS: { phase: Phase; num: string; secs: number }[] = [
+  { phase: "count", num: "01", secs: COUNT_END_S },
+  { phase: "live", num: "02", secs: LIVE_END_S - COUNT_END_S },
+  { phase: "autodj", num: "03", secs: LOOP_S - LIVE_END_S },
 ]
 
 /**
@@ -266,9 +267,10 @@ const STEPS: { phase: Phase; num: string; label: string; secs: number }[] = [
  */
 export function HandoverSteps({ className }: { className?: string }) {
   const { phase, step } = useContext(FrameContext)
+  const t = useTranslations("Hero.stage")
   return (
     <TooltipProvider>
-      <ol className={cn("flex flex-wrap gap-2 sm:gap-2.5", className)} aria-label="Go live, you’re on, AutoDJ">
+      <ol className={cn("flex flex-wrap gap-2 sm:gap-2.5", className)} aria-label={t("stepsLabel")}>
         {STEPS.map((s) => {
           const on = phase === s.phase
           const dj = s.phase === "autodj"
@@ -284,7 +286,7 @@ export function HandoverSteps({ className }: { className?: string }) {
               <span>
                 {/* Phones drop the numbers so the three chips fit one row at 390. */}
                 <span className="hidden sm:inline">{s.num} </span>
-                {s.label}
+                {t(`steps.${s.phase}`)}
               </span>
               {dj && <ProTag />}
               {on && (
@@ -301,7 +303,7 @@ export function HandoverSteps({ className }: { className?: string }) {
           return (
             <Tooltip key={s.phase}>
               <TooltipTrigger asChild>{chip}</TooltipTrigger>
-              <TooltipContent sideOffset={6}>AutoDJ is a Pro feature</TooltipContent>
+              <TooltipContent sideOffset={6}>{t("autodjIsPro")}</TooltipContent>
             </Tooltip>
           )
         })}
@@ -319,15 +321,11 @@ export function HandoverSteps({ className }: { className?: string }) {
  */
 function NextLine({ className }: { className?: string }) {
   const { phase, mic, nextIn } = useContext(FrameContext)
+  const t = useTranslations("Hero.stage.next")
   if (!nextIn) return null
-  const [now, next] =
-    phase === "count"
-      ? ["", "Going live in"]
-      : phase === "autodj"
-        ? ["AutoDJ has it", "going live again in"]
-        : mic
-          ? ["You’re talking", "show ends in"]
-          : ["Your music’s playing", "mic opens in"]
+  const key = phase === "count" ? "count" : phase === "autodj" ? "autodj" : mic ? "talking" : "music"
+  const now = key === "count" ? "" : t(`${key}.now`)
+  const next = t(`${key}.next`)
   return (
     <p aria-hidden className={cn("flex items-center gap-2 text-body-sm text-muted-foreground lg:text-body", className)}>
       <span className={cn("size-2 shrink-0 rounded-full", phase === "autodj" ? "bg-on-air" : "bg-live")} />
@@ -358,6 +356,7 @@ const MIN_PHONE_SCALE = 0.55
  */
 export function HandoverStack({ className }: { className?: string }) {
   const f = useContext(FrameContext)
+  const t = useTranslations("Hero.stage")
   const live = f.phase === "live"
   const box = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState<number | null>(null)
@@ -414,19 +413,19 @@ export function HandoverStack({ className }: { className?: string }) {
                 {/* Red from the countdown on, like the glow; violet only once AutoDJ has it. */}
                 {f.phase === "count" ? (
                   <StatusLamp tone="live" variant="solid">
-                    Going live
+                    {t("goingLive")}
                   </StatusLamp>
                 ) : live && f.mic ? (
                   <StatusLamp tone="mic" variant="solid" className="lamp-settle">
-                    Mic live
+                    {t("micLive")}
                   </StatusLamp>
                 ) : live ? (
                   <StatusLamp tone="live" variant="solid" className="lamp-settle">
-                    Live
+                    {t("live")}
                   </StatusLamp>
                 ) : (
                   <StatusLamp tone="onair" variant="solid" className="lamp-settle">
-                    On air · AutoDJ
+                    {t("onAirAutodj")}
                   </StatusLamp>
                 )}
                 <span className="font-mono text-meter-sm tabular-nums">{clock(f.liveSecs)}</span>
@@ -435,8 +434,8 @@ export function HandoverStack({ className }: { className?: string }) {
                 <span className="size-11 shrink-0 rounded-item bg-surface-control" />
                 <div className="flex min-w-0 flex-1 flex-col gap-2">
                   <span className="truncate font-display text-base font-bold">
-                    {live ? "Night Bus" : "Morning Coffee"}
-                    {live && <span className="text-muted-foreground">{f.mic ? " · ducked" : " · from your laptop"}</span>}
+                    {live ? "Night Bus" : t("morningCoffee")}
+                    {live && <span className="text-muted-foreground"> · {f.mic ? t("ducked") : t("fromLaptop")}</span>}
                   </span>
                   <div className="h-1 overflow-hidden rounded-full bg-surface-strong">
                     <div
@@ -461,7 +460,7 @@ export function HandoverStack({ className }: { className?: string }) {
                     >
                       {f.count}
                     </span>
-                    <span className="eyebrow text-live-deep">Going live</span>
+                    <span className="eyebrow text-live-deep">{t("goingLive")}</span>
                   </div>
                 ) : live ? (
                   <LiveStudio mic={f.mic} liveSecs={f.liveSecs} nudge={!f.mic && f.nextIn <= 2} />
@@ -476,10 +475,10 @@ export function HandoverStack({ className }: { className?: string }) {
               data-depth="front"
               className="absolute -bottom-15.5 -left-7.5 flex w-57.5 lg:-bottom-2.5 flex-col items-start gap-2.5 rounded-panel bg-surface-control p-4 shadow-2xl"
             >
-              <span className="eyebrow text-muted-foreground">Listening now</span>
+              <span className="eyebrow text-muted-foreground">{t("listeningNow")}</span>
               <span className="font-mono text-meter-lg tabular-nums">{f.listeners}</span>
               <span className="text-body-sm text-muted-foreground">
-                {live ? "Your link, in their browser." : f.phase === "autodj" ? "Still here, on AutoDJ." : "Waiting for you."}
+                {live ? t("listeners.live") : f.phase === "autodj" ? t("listeners.autodj") : t("listeners.waiting")}
               </span>
             </div>
           </div>
@@ -509,25 +508,26 @@ function mmss(secs: number) {
  * plays, then opens red when you talk over it. One card, so nothing jumps.
  */
 function LiveStudio({ mic, liveSecs, nudge }: { mic: boolean; liveSecs: number; nudge: boolean }) {
+  const t = useTranslations("Hero.stage.studio")
   return (
     <div className="lamp-settle flex size-full flex-col gap-3 rounded-hero bg-card p-5">
       <span className="eyebrow inline-flex items-center gap-2 text-live-text">
         <span className="size-2 rounded-full bg-live" />
-        Live · Your files
+        {t("yourFiles")}
       </span>
       <ol className="flex flex-col">
-        {YOUR_FILES.map((t, i) => {
+        {YOUR_FILES.map((track, i) => {
           const playing = i === 0
           return (
-            <li key={t.title} className="flex items-center gap-3 border-t border-line py-2">
+            <li key={track.title} className="flex items-center gap-3 border-t border-line py-2">
               <span className={cn("w-3 font-mono text-caption", playing ? "text-live-text" : "text-text-faint")}>
                 {playing ? "▶" : i + 1}
               </span>
               <span className="min-w-0 flex-1 truncate text-body">
-                <span className={cn("font-semibold", playing && "text-live-text")}>{t.title}</span>
-                <span className="text-muted-foreground"> — {t.artist}</span>
+                <span className={cn("font-semibold", playing && "text-live-text")}>{track.title}</span>
+                <span className="text-muted-foreground"> — {track.artist}</span>
               </span>
-              <span className="font-mono text-caption text-text-faint tabular-nums">{mmss(playing ? t.len - 56 - liveSecs : t.len)}</span>
+              <span className="font-mono text-caption text-text-faint tabular-nums">{mmss(playing ? track.len - 56 - liveSecs : track.len)}</span>
             </li>
           )
         })}
@@ -543,15 +543,15 @@ function LiveStudio({ mic, liveSecs, nudge }: { mic: boolean; liveSecs: number; 
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-col gap-0.5">
-            <span className="font-display text-title">{mic ? "You’re on" : "Hold to talk"}</span>
+            <span className="font-display text-title">{mic ? t("youreOn") : t("holdToTalk")}</span>
             <span className={cn("text-body-sm", mic ? "text-live-deep" : "text-muted-foreground")}>
-              {mic ? "Let go to close the mic" : "The music dips while you talk."}
+              {mic ? t("letGo") : t("musicDips")}
             </span>
           </div>
           {!mic && (
             <span className="eyebrow mt-1 inline-flex shrink-0 items-center gap-1.5 text-muted-foreground">
               <span className="size-2 rounded-full bg-live" />
-              Live while held
+              {t("liveWhileHeld")}
             </span>
           )}
         </div>
@@ -563,32 +563,33 @@ function LiveStudio({ mic, liveSecs, nudge }: { mic: boolean; liveSecs: number; 
 
 /** What AutoDJ plays after the show. Fictional, like everything here. */
 const UP_NEXT = [
-  { title: "Station ID", len: "0:12" },
-  { title: "Drivetime set", len: "3:41" },
-  { title: "Weekend Brunch", len: "4:12" },
+  { key: "stationId", len: "0:12" },
+  { key: "drivetime", len: "3:41" },
+  { key: "brunch", len: "4:12" },
 ] as const
 
 /** The middle card once the show ends: AutoDJ has the station, here's what's next. */
 function AutoDJQueue() {
+  const t = useTranslations("Hero.stage.queue")
   return (
     <div className="lamp-settle flex size-full flex-col justify-between gap-4 rounded-hero bg-card p-5">
       <div className="flex flex-col gap-1.5">
         <span className="eyebrow inline-flex items-center gap-2 text-on-air-text">
           <span className="size-2 rounded-full bg-on-air" />
-          AutoDJ has the station
+          {t("hasStation")}
         </span>
-        <span className="font-display text-display">Up next</span>
+        <span className="font-display text-display">{t("upNext")}</span>
       </div>
       <ol className="flex flex-col">
-        {UP_NEXT.map((t, i) => (
-          <li key={t.title} className="flex items-center gap-3 border-t border-line py-2.5">
+        {UP_NEXT.map((item, i) => (
+          <li key={item.key} className="flex items-center gap-3 border-t border-line py-2.5">
             <span className="font-mono text-caption text-text-faint">{String(i + 1).padStart(2, "0")}</span>
-            <span className="min-w-0 flex-1 truncate text-body font-semibold">{t.title}</span>
-            <span className="font-mono text-caption text-text-faint tabular-nums">{t.len}</span>
+            <span className="min-w-0 flex-1 truncate text-body font-semibold">{t(`items.${item.key}`)}</span>
+            <span className="font-mono text-caption text-text-faint tabular-nums">{item.len}</span>
           </li>
         ))}
       </ol>
-      <span className="text-sm font-medium text-muted-foreground">Go live any time — it steps aside.</span>
+      <span className="text-sm font-medium text-muted-foreground">{t("stepsAside")}</span>
     </div>
   )
 }

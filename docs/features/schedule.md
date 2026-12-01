@@ -36,10 +36,10 @@ sources:
   - client/contexts/StationContext.tsx
   - client/lib/setupItems.ts
   - client/components/ds/DayToggle.tsx
-  - client/app/(marketing)/help/_content/schedule-playlists-by-time.tsx
-  - client/app/(marketing)/help/_content/your-player-page.tsx
-  - client/app/(marketing)/help/_content/share-your-station.tsx
-  - client/app/(marketing)/blog/_content/how-to-schedule-playlists-on-your-radio-station.tsx
+  - client/app/[locale]/(marketing)/help/_content/schedule-playlists-by-time.tsx
+  - client/app/[locale]/(marketing)/help/_content/your-player-page.tsx
+  - client/app/[locale]/(marketing)/help/_content/share-your-station.tsx
+  - client/app/[locale]/(marketing)/blog/_content/how-to-schedule-playlists-on-your-radio-station.tsx
   - mobile/src/app/station/[slug]/schedule.tsx
   - mobile/src/components/station/ScheduleEditor.tsx
   - mobile/src/components/station/overview.tsx

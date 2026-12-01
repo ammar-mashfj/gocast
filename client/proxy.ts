@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
+import { DEFAULT_LOCALE, LOCALES, PUBLIC_SITE_SEGMENTS } from "@/lib/i18n"
 
 const protectedRoutes = ["/dashboard"]
 const authRoutes = ["/auth/login", "/auth/register"]
@@ -15,7 +16,43 @@ function isVerifiedUserCookie(value?: string): boolean {
   }
 }
 
+/**
+ * The public site's language routing (lib/i18n.ts). The pages live in
+ * app/[locale]; English is served without a prefix, so `/blog` is rewritten
+ * to `/en/blog` internally and the address bar keeps `/blog`. `/en/…` itself
+ * redirects to the unprefixed URL, so each English page has one address.
+ * `/es/…` matches app/[locale] as it is.
+ *
+ * No language detection, on purpose: `/` is English for everyone, whatever
+ * the browser's Accept-Language says. A redirect on that header would send
+ * crawlers (which send none, or English) and people to different pages for
+ * the same URL; the footer's language switch is how a visitor changes it.
+ */
+function localeRouting(request: NextRequest): NextResponse | null {
+  const { pathname } = request.nextUrl
+  const first = pathname.split("/")[1] ?? ""
+
+  if (first === DEFAULT_LOCALE) {
+    const url = request.nextUrl.clone()
+    url.pathname = pathname.slice(DEFAULT_LOCALE.length + 1) || "/"
+    return NextResponse.redirect(url, 308)
+  }
+  if ((LOCALES as readonly string[]).includes(first)) return null
+  // Files in public/ share these folders (public/blog/*.webp, public/help/*)
+  // and must be served as they are; no page slug has a file extension.
+  if (/\.[a-z0-9]+$/i.test(pathname)) return null
+  if ((PUBLIC_SITE_SEGMENTS as readonly string[]).includes(first)) {
+    const url = request.nextUrl.clone()
+    url.pathname = `/${DEFAULT_LOCALE}${pathname === "/" ? "" : pathname}`
+    return NextResponse.rewrite(url)
+  }
+  return null
+}
+
 export function proxy(request: NextRequest) {
+  const localized = localeRouting(request)
+  if (localized) return localized
+
   const { pathname } = request.nextUrl
   const token = request.cookies.get("token")?.value
   const isVerified = isVerifiedUserCookie(request.cookies.get("user")?.value)

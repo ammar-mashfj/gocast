@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
+import { useTranslations } from "next-intl"
 import { Button } from "@/components/ds/Button"
 
 interface NavLink {
@@ -30,6 +31,7 @@ const ROW =
  * appear).
  */
 export default function MobileMenu({ links, authed }: MobileMenuProps) {
+  const t = useTranslations("Nav")
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
 
@@ -68,13 +70,13 @@ export default function MobileMenu({ links, authed }: MobileMenuProps) {
         aria-controls="mobile-menu"
         onClick={() => setOpen((o) => !o)}
       >
-        {open ? "Close" : "Menu"}
+        {open ? t("close") : t("menu")}
       </Button>
 
       {open && (
         <nav
           id="mobile-menu"
-          aria-label="Site"
+          aria-label={t("site")}
           className="absolute inset-x-0 top-full flex flex-col border-y border-line bg-background px-gutter pt-1 pb-5 md:hidden"
         >
           {links.map((link) => (
@@ -85,17 +87,17 @@ export default function MobileMenu({ links, authed }: MobileMenuProps) {
           {authed ? (
             <div className="pt-4">
               <Button asChild size="lg" full>
-                <Link href="/dashboard" onClick={close} className="no-underline">Open dashboard</Link>
+                <Link href="/dashboard" onClick={close} className="no-underline">{t("openDashboard")}</Link>
               </Button>
             </div>
           ) : (
             <>
               <Link href="/auth/login" onClick={close} className={ROW.replace(" border-b border-line", "")}>
-                Sign in
+                {t("signIn")}
               </Link>
               <div className="pt-1">
                 <Button asChild size="lg" full>
-                  <Link href="/auth/register" onClick={close} className="no-underline">Sign up</Link>
+                  <Link href="/auth/register" onClick={close} className="no-underline">{t("signUp")}</Link>
                 </Button>
               </div>
             </>

@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server"
 import { HeroStationPlayer } from "./HeroStationPlayer"
 import { OFFICIAL_SLUG } from "./official"
 import { Section, SectionIntro } from "../Section"
@@ -34,18 +35,19 @@ async function getOfficialStation(): Promise<Station | null> {
  */
 export default async function HearOneNow() {
   const station = await getOfficialStation()
+  const t = await getTranslations("Listen")
 
   return (
     <Section id="listen">
       <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_35rem] lg:gap-16">
         <SectionIntro
-          eyebrow="Listen in"
-          title="A real station, on air right now."
+          eyebrow={t("eyebrow")}
+          title={t("title")}
           lead={
             <>
-              <span className="sm:hidden">Same studio you’ll get. Press play — this is what your listeners hear.</span>
+              <span className="sm:hidden">{t("leadShort")}</span>
               <span className="hidden sm:inline">
-                The GoCast Official Station runs on the same studio you’ll get. Press play — this is what your listeners hear.
+                {t("lead")}
               </span>
             </>
           }

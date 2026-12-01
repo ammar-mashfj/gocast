@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react"
+import { useTranslations } from "next-intl"
 import { Button } from "@/components/ds/Button"
 import { cn } from "@/lib/utils"
 import { useReducedMotion } from "./heroSection/HeroHandover"
@@ -28,6 +29,7 @@ function step(ul: HTMLUListElement, dir: 1 | -1) {
  * wheels it, it stops for good — they are driving now.
  */
 export function UseCaseRow({ children }: { children: React.ReactNode }) {
+  const t = useTranslations("UseCases")
   const ref = useRef<HTMLUListElement>(null)
   const still = useReducedMotion()
   const [edges, setEdges] = useState({ start: true, end: false })
@@ -66,14 +68,14 @@ export function UseCaseRow({ children }: { children: React.ReactNode }) {
       inView = entry.isIntersecting
     })
     io.observe(ul)
-    const t = setInterval(() => {
+    const timer = setInterval(() => {
       if (took.current || held.current || !inView || document.hidden) return
       const atEnd = ul.scrollLeft + ul.clientWidth >= ul.scrollWidth - 2
       if (atEnd) ul.scrollTo({ left: 0, behavior: "smooth" })
       else step(ul, 1)
     }, STEP_MS)
     return () => {
-      clearInterval(t)
+      clearInterval(timer)
       io.disconnect()
     }
   }, [still])
@@ -116,7 +118,7 @@ export function UseCaseRow({ children }: { children: React.ReactNode }) {
         <Button
           variant="subtle"
           size="icon"
-          aria-label="Previous"
+          aria-label={t("previous")}
           aria-controls="use-cases"
           disabled={edges.start}
           onClick={() => go(-1)}
@@ -126,7 +128,7 @@ export function UseCaseRow({ children }: { children: React.ReactNode }) {
         <Button
           variant="subtle"
           size="icon"
-          aria-label="Next"
+          aria-label={t("next")}
           aria-controls="use-cases"
           disabled={edges.end}
           onClick={() => go(1)}

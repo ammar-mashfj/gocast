@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl"
 import { cn } from "@/lib/utils"
 
 /**
@@ -36,6 +37,7 @@ const ORDER = (() => {
 const POS = new Map(ORDER.map((card, pos) => [card, pos]))
 
 export function ShuffleDeck() {
+  const t = useTranslations("For.ai-radio.deckKey")
   return (
     <figure className="flex flex-col gap-6 rounded-card bg-card p-5 sm:p-8">
       <div
@@ -58,9 +60,9 @@ export function ShuffleDeck() {
         })}
       </div>
       <figcaption className="grid gap-4 sm:grid-cols-3">
-        <Key swatch="border border-surface-strong" title="47 played" body="Spent for this pass. None of them comes back until the rest have played." />
-        <Key swatch="bg-on-air" title="1 on air" body="Dealt at random from what’s left, never the one that just played." />
-        <Key swatch="bg-on-air/40" title="72 to go" body="Then the deck reshuffles and a new pass begins." />
+        <Key swatch="border border-surface-strong" title={t("played.title", { count: NOW })} body={t("played.body")} />
+        <Key swatch="bg-on-air" title={t("onAir.title", { count: 1 })} body={t("onAir.body")} />
+        <Key swatch="bg-on-air/40" title={t("toGo.title", { count: N - NOW - 1 })} body={t("toGo.body")} />
       </figcaption>
     </figure>
   )

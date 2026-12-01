@@ -2,7 +2,18 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 import { act, fireEvent, render, screen } from "@testing-library/react"
 import type { PublicStationStats } from "@/hooks/usePublicStationStats"
 import type { Station } from "@/interfaces/Station"
+import { NextIntlClientProvider } from "next-intl"
+import en from "@/messages/en.json"
 import { HeroStationPlayer } from "./HeroStationPlayer"
+
+/** The player's copy comes from the public site's messages (lib/i18n.ts). */
+function renderPlayer(station: Station | null) {
+  return render(
+    <NextIntlClientProvider locale="en" messages={en}>
+      <HeroStationPlayer station={station} />
+    </NextIntlClientProvider>,
+  )
+}
 
 // The Icecast path by default: no Media Source, no native HLS.
 const hls = vi.hoisted(() => ({ supported: false, created: 0 }))
@@ -57,7 +68,7 @@ describe("HeroStationPlayer", () => {
   })
 
   function startPlaying() {
-    render(<HeroStationPlayer station={station} />)
+    renderPlayer(station)
     fireEvent.click(screen.getByRole("button", { name: "Play Night Show" }))
     const audio = document.querySelector("audio")!
     fireEvent.playing(audio)

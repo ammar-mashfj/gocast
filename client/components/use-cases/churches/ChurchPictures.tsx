@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl"
 import { StatusLamp } from "@/components/ds/StatusLamp"
 import { ProTag, Tag } from "@/components/ds/Tag"
 import { cn } from "@/lib/utils"
@@ -11,19 +12,19 @@ import { cn } from "@/lib/utils"
  */
 
 type Slot = {
+  /** Its copy: `For.churches.pictures.sunday.<id>.{title,note}`. */
+  id: string
   time: string
-  title: string
-  note: string
   kind: "live" | "autodj"
   now?: boolean
 }
 
 const SUNDAY: Slot[] = [
-  { time: "07:00", title: "Morning worship", note: "Your playlist, from the library", kind: "autodj" },
-  { time: "10:30", title: "Sunday service", note: "Live from the sound desk", kind: "live", now: true },
-  { time: "12:15", title: "Worship music", note: "Picks up by itself when the service ends", kind: "autodj" },
-  { time: "18:00", title: "Evening prayer", note: "Live from the pastor's laptop", kind: "live" },
-  { time: "19:00", title: "Hymns through the night", note: "Until the next live service", kind: "autodj" },
+  { id: "morning", time: "07:00", kind: "autodj" },
+  { id: "service", time: "10:30", kind: "live", now: true },
+  { id: "worship", time: "12:15", kind: "autodj" },
+  { id: "evening", time: "18:00", kind: "live" },
+  { id: "night", time: "19:00", kind: "autodj" },
 ]
 
 /**
@@ -32,13 +33,14 @@ const SUNDAY: Slot[] = [
  * are the browser studio (Free), violet rows are AutoDJ (Pro).
  */
 export function SundayRunSheet() {
+  const t = useTranslations("For.churches.pictures")
   return (
     <div className="flex flex-col gap-4 rounded-card bg-card p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-        <span className="font-display text-title-sm">Sunday at Grace Chapel</span>
+        <span className="font-display text-title-sm">{t("sundayTitle")}</span>
         <div className="flex flex-wrap items-center gap-2">
           <Tag variant="neutral" className="gap-2">
-            <span className="size-2 rounded-full bg-live" /> Live · Free
+            <span className="size-2 rounded-full bg-live" /> {t("liveFree")}
           </Tag>
           <Tag variant="onair" className="gap-2">
             <span className="size-2 rounded-full bg-on-air" /> AutoDJ · <ProTag />
@@ -57,13 +59,13 @@ export function SundayRunSheet() {
           >
             <span className="font-mono text-body-sm tabular-nums text-muted-foreground">{s.time}</span>
             <span className="flex min-w-0 flex-col gap-0.5">
-              <span className="text-body font-semibold">{s.title}</span>
-              <span className="text-body-sm text-muted-foreground">{s.note}</span>
+              <span className="text-body font-semibold">{t(`sunday.${s.id}.title`)}</span>
+              <span className="text-body-sm text-muted-foreground">{t(`sunday.${s.id}.note`)}</span>
             </span>
             <span className="col-start-2 sm:col-start-auto">
               {s.kind === "live" ? (
                 <StatusLamp tone="live" size="sm" pulse={s.now}>
-                  {s.now ? "On air now" : "Live"}
+                  {s.now ? t("onAirNow") : t("live")}
                 </StatusLamp>
               ) : (
                 <StatusLamp tone="onair" size="sm">
@@ -75,8 +77,7 @@ export function SundayRunSheet() {
         ))}
       </ol>
       <p className="px-1 text-body-sm text-text-faint text-pretty">
-        On Free the station is on air for the live rows only, and quiet in between. Pro fills the gaps with your own
-        music.
+        {t("sundayNote")}
       </p>
     </div>
   )
@@ -84,11 +85,8 @@ export function SundayRunSheet() {
 
 /** Sound desk → laptop → listeners, the whole setup in one line. */
 export function SetupChain() {
-  const links = [
-    { k: "Sound desk", v: "the mix you already make" },
-    { k: "Laptop", v: "GoCast open in the browser" },
-    { k: "Listeners", v: "one link, any phone" },
-  ]
+  const t = useTranslations("For.churches.pictures.setup")
+  const links = ["desk", "laptop", "listeners"].map((id) => ({ k: t(`${id}.k`), v: t(`${id}.v`) }))
   return (
     <ol role="list" className="grid gap-3 sm:grid-cols-3">
       {links.map((l, i) => (

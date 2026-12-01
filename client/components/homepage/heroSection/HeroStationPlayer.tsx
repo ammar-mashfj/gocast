@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import Hls from "hls.js"
+import { useTranslations } from "next-intl"
 import { IconChevronRight, IconLoader2, IconPlayerPauseFilled, IconPlayerPlayFilled } from "@tabler/icons-react"
 import { Station } from "@/interfaces/Station"
 import { env } from "@/lib/env"
@@ -65,6 +66,7 @@ interface HeroStationPlayerProps {
  * homepage people close.
  */
 export function HeroStationPlayer({ station, initialStats }: HeroStationPlayerProps) {
+  const t = useTranslations("OfficialPlayer")
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const hlsRef = useRef<Hls | null>(null)
   const [playing, setPlaying] = useState(false)
@@ -237,14 +239,14 @@ export function HeroStationPlayer({ station, initialStats }: HeroStationPlayerPr
   // The line under the name. The track only shows while audio is actually
   // playing here: it comes from the poll, which only runs then.
   const line = loading
-    ? "Connecting…"
+    ? t("connecting")
     : playing && title
       ? artist
         ? `${title} — ${artist}`
         : title
       : offAir
-        ? "Back on air shortly."
-        : "The station that never signs off."
+        ? t("backShortly")
+        : t("tagline")
 
   return (
     <div className="flex flex-col gap-4 rounded-hero bg-card p-4 sm:gap-5 sm:p-5">
@@ -263,9 +265,9 @@ export function HeroStationPlayer({ station, initialStats }: HeroStationPlayerPr
           {/* Public states only, like the station page: whether a person or
               AutoDJ is on is the owner's business. */}
           {offAir ? (
-            <StatusLamp tone="off">Off air</StatusLamp>
+            <StatusLamp tone="off">{t("offAir")}</StatusLamp>
           ) : (
-            <StatusLamp tone="onair">{playing ? "On air · You’re listening" : "On air"}</StatusLamp>
+            <StatusLamp tone="onair">{playing ? t("onAirListening") : t("onAir")}</StatusLamp>
           )}
           <span className="font-display text-title-sm sm:text-title">{name}</span>
           <span className="hidden truncate text-body text-muted-foreground sm:block">{line}</span>
@@ -276,7 +278,7 @@ export function HeroStationPlayer({ station, initialStats }: HeroStationPlayerPr
           // Not `offAir`: a failed attempt must stay retryable, and only the
           // API saying the mount is down is reason enough to refuse a press.
           disabled={known === false && !playing && !loading}
-          aria-label={playing ? `Pause ${name}` : `Play ${name}`}
+          aria-label={playing ? t("pause", { name }) : t("play", { name })}
           className="flex size-14.5 shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-[opacity,transform] duration-150 outline-none hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98] disabled:opacity-45 sm:size-16"
         >
           {loading ? (
@@ -291,7 +293,7 @@ export function HeroStationPlayer({ station, initialStats }: HeroStationPlayerPr
 
       <div className="flex items-center justify-center border-t border-line sm:justify-between sm:px-1">
         <span className="hidden font-mono text-caption font-semibold tracking-widest text-text-faint uppercase sm:block">
-          No app · No account
+          {t("noAppNoAccount")}
         </span>
         {/* A plain anchor rather than next/link: the slug is a constant, so
             this survives the API being down, and a link most visitors never
@@ -302,9 +304,9 @@ export function HeroStationPlayer({ station, initialStats }: HeroStationPlayerPr
           rel="noopener"
           className="inline-flex items-center gap-1 py-3.5 text-body font-semibold text-muted-foreground no-underline transition-colors hover:text-foreground"
         >
-          Open player page
+          {t("openPlayerPage")}
           <IconChevronRight size={16} aria-hidden="true" />
-          <span className="sr-only">(opens in a new tab)</span>
+          <span className="sr-only">{t("newTab")}</span>
         </a>
       </div>
 

@@ -1,6 +1,7 @@
 "use client"
 
 import { IconArrowsShuffle, IconHeadphones } from "@tabler/icons-react"
+import { useTranslations } from "next-intl"
 import { StatusLamp } from "@/components/ds/StatusLamp"
 import { airClock, demoListeners, useDemoClock } from "../useDemoClock"
 
@@ -13,19 +14,21 @@ import { airClock, demoListeners, useDemoClock } from "../useDemoClock"
  * button: a labelled preview. Hollow Pines and the songs are made up.
  */
 
+/** Song titles stay as they are; `from` is the release, `For.musicians.playlists.<from>`. */
 const TRACKS = [
-  { title: "Paper Boats", from: "Low Tide" },
-  { title: "Glasshouse", from: "Low Tide" },
-  { title: "Northbound (demo)", from: "Demos & B-sides" },
-  { title: "Small Hours", from: "Singles" },
-  { title: "Low Tide", from: "Low Tide" },
-]
+  { title: "Paper Boats", from: "album" },
+  { title: "Glasshouse", from: "album" },
+  { title: "Northbound (demo)", from: "demos" },
+  { title: "Small Hours", from: "singles" },
+  { title: "Low Tide", from: "album" },
+] as const
 
 const TRACK_S = 7
 const DECK = 42
 
 export function CatalogueDemo() {
   const { ref, secs } = useDemoClock<HTMLDivElement>()
+  const t = useTranslations("For.musicians")
   const i = Math.floor(secs / TRACK_S)
   const track = TRACKS[i % TRACKS.length]
   const played = 17 + (i % (DECK - 17))
@@ -33,7 +36,7 @@ export function CatalogueDemo() {
 
   return (
     <div className="flex w-full max-w-md flex-col gap-2.5">
-      <span className="eyebrow-sm px-1 text-text-faint">Preview · your station, between releases</span>
+      <span className="eyebrow-sm px-1 text-text-faint">{t("demo.preview")}</span>
       <div ref={ref} className="flex flex-col gap-5 rounded-card bg-card p-4 sm:p-5">
         {/* The sleeve: station artwork, drawn rather than shipped as an image. */}
         <div
@@ -55,7 +58,7 @@ export function CatalogueDemo() {
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between gap-3">
             <StatusLamp tone="onair" size="sm" pulse>
-              On air
+              {t("demo.onAir")}
             </StatusLamp>
             <span className="inline-flex items-center gap-2 font-mono text-body-sm tabular-nums text-muted-foreground">
               <IconHeadphones size={16} />
@@ -66,7 +69,9 @@ export function CatalogueDemo() {
             {track.title}
           </span>
           <span className="truncate text-body-sm text-muted-foreground">
-            Hollow Pines · from <span className="text-foreground">{track.from}</span>
+            {t.rich("demo.from", {
+              release: () => <span className="text-foreground">{t(`playlists.${track.from}`)}</span>,
+            })}
           </span>
         </div>
 
@@ -76,7 +81,7 @@ export function CatalogueDemo() {
 
         <div className="flex items-center justify-between gap-3 font-mono text-caption tabular-nums text-text-faint">
           <span className="inline-flex items-center gap-1.5">
-            <IconArrowsShuffle size={14} /> {played} of {DECK} played, no repeats yet
+            <IconArrowsShuffle size={14} /> {t("demo.played", { played, deck: DECK })}
           </span>
           <span>{airClock(3 * 3600 + 14 * 60, secs)}</span>
         </div>

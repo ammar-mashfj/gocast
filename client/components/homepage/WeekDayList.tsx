@@ -1,9 +1,10 @@
 "use client"
 
 import { useState } from "react"
+import { useTranslations } from "next-intl"
 import { SWATCHES } from "@/lib/playlistSwatches"
 import { cn } from "@/lib/utils"
-import { DAY_LABEL, DAY_NAME, MINUTES_PER_DAY, PLAYLISTS, SEGMENTS, WEEK_ORDER, hhmm, type Now, type Segment } from "./weekMock"
+import { MINUTES_PER_DAY, PLAYLISTS, SEGMENTS, WEEK_ORDER, hhmm, type Now, type Segment } from "./weekMock"
 
 type Row = { from: number; to: number; seg: Segment | null }
 
@@ -32,6 +33,7 @@ function rowsFor(day: number): Row[] {
  * it is, it opens on today and the current row is marked.
  */
 export function WeekDayList({ now }: { now: Now | null }) {
+  const t = useTranslations("Programme")
   const [picked, setPicked] = useState<number | null>(null)
   const day = picked ?? now?.day ?? 1
 
@@ -40,7 +42,7 @@ export function WeekDayList({ now }: { now: Now | null }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div role="tablist" aria-label="Day" className="grid grid-cols-7 gap-1.5">
+      <div role="tablist" aria-label={t("dayTabs")} className="grid grid-cols-7 gap-1.5">
         {WEEK_ORDER.map((d) => {
           const on = d === day
           const today = now?.day === d
@@ -57,7 +59,7 @@ export function WeekDayList({ now }: { now: Now | null }) {
                 on ? "bg-foreground text-background" : "bg-surface-raised text-foreground hover:bg-surface-control",
               )}
             >
-              <span className={cn("eyebrow-sm", !on && "text-muted-foreground")}>{DAY_LABEL[d]}</span>
+              <span className={cn("eyebrow-sm", !on && "text-muted-foreground")}>{t(`days.short.${d}`)}</span>
               {dates && (
                 <span className={cn("font-display text-meter-sm font-extrabold tabular-nums", today && !on && "text-on-air-text")}>
                   {dates[d]}
@@ -72,15 +74,15 @@ export function WeekDayList({ now }: { now: Now | null }) {
       </div>
 
       <div className="flex flex-col">
-        <span className="pb-2 font-display text-heading">{DAY_NAME[day]}</span>
+        <span className="pb-2 font-display text-heading">{t(`days.long.${day}`)}</span>
         {rowsFor(day).map((row) => {
           const p = row.seg ? PLAYLISTS[row.seg.index] : null
           const swatch = row.seg ? SWATCHES[row.seg.index % SWATCHES.length] : null
           const isNow = now !== null && now.day === day && now.minute >= row.from && now.minute < row.to
           const note = row.seg?.wraps
             ? row.seg.tail
-              ? `from ${DAY_LABEL[(day + 6) % 7]}`
-              : `into ${DAY_LABEL[(day + 1) % 7]}`
+              ? t("fromDay", { day: t(`days.short.${(day + 6) % 7}`) })
+              : t("intoDay", { day: t(`days.short.${(day + 1) % 7}`) })
             : null
           return (
             <div
@@ -98,10 +100,10 @@ export function WeekDayList({ now }: { now: Now | null }) {
                   aria-hidden
                   className={cn("size-2.5 shrink-0 rounded-swatch", swatch ? swatch.dot : "border border-line-strong bg-surface-inset")}
                 />
-                <span className={cn("truncate text-body font-semibold", !p && "text-muted-foreground")}>{p ? p.name : "All Tracks"}</span>
+                <span className={cn("truncate text-body font-semibold", !p && "text-muted-foreground")}>{p ? t(`playlists.${p.id}`) : t("allTracks")}</span>
                 {note && <span className="shrink-0 text-caption text-text-faint">{note}</span>}
               </span>
-              <span className="eyebrow-sm text-on-air-text">{isNow ? "Now" : ""}</span>
+              <span className="eyebrow-sm text-on-air-text">{isNow ? t("now") : ""}</span>
             </div>
           )
         })}

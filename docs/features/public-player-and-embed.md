@@ -14,14 +14,14 @@ sources:
   - client/app/embed/[slug]/page.tsx
   - client/app/embed/[slug]/EmbedPlayer.tsx
   - client/app/hls-proxy/[...path]/route.ts
-  - client/app/(marketing)/discover/page.tsx
-  - client/app/(marketing)/discover/DiscoverFilters.tsx
-  - client/app/(marketing)/discover/loading.tsx
+  - client/app/[locale]/(marketing)/discover/page.tsx
+  - client/app/[locale]/(marketing)/discover/DiscoverFilters.tsx
+  - client/app/[locale]/(marketing)/discover/loading.tsx
   - client/app/sitemap.ts
   - client/app/robots.ts
   - client/app/manifest.ts
-  - client/app/layout.tsx
-  - client/app/not-found.tsx
+  - client/components/common/RootDocument.tsx
+  - client/components/common/NotFoundView.tsx
   - client/proxy.ts
   - client/next.config.ts
   - client/lib/seo.ts
@@ -93,7 +93,7 @@ Related docs: [Listener analytics](listener-analytics.md) (what the session endp
 | `/embed/{slug}` | `client/app/embed/[slug]/page.tsx` | Pro only (via API 404) |
 | `/hls-proxy/*` | `client/app/hls-proxy/[...path]/route.ts` | **Dev only**; 404 unless `NODE_ENV === "development"` |
 | `/stream-proxy/*` | rewrite in `next.config.ts` | Dev only; proxies to local Icecast (`INTERNAL_ICECAST_URL`, default `http://127.0.0.1:8888`). Rewrites return `[]` outside development |
-| `/discover` | `client/app/(marketing)/discover/page.tsx` | Redirects to `/` (see Gaps) |
+| `/discover` | `client/app/[locale]/(marketing)/discover/page.tsx` | Redirects to `/` (see Gaps) |
 
 ## Data source: the public API
 
@@ -245,7 +245,7 @@ Segments are immutable, which is only safe because Liquidsoap puts a per-boot to
 ## Related stations, Discover
 
 - `RelatedStations.tsx` ("More on GoCast", 3 rows from `/public/featured`) is **dead code**: nothing imports it (checked by grep). It is not on the player page.
-- `/discover`: `next.config.ts` has a 307 redirect `/discover` -> `/`, and `discover/page.tsx` also unconditionally `redirect("/")`. `DiscoverFilters.tsx` (search, genre, sort live/new) and `loading.tsx` are orphaned; `PublicStationController::index` and `genres` still exist and are only reachable by direct API calls. The comment in `next.config.ts` says the files are in `app/discover/*`; they are actually under `app/(marketing)/discover/`.
+- `/discover`: `next.config.ts` has a 307 redirect `/discover` -> `/`, and `discover/page.tsx` also unconditionally `redirect("/")`. `DiscoverFilters.tsx` (search, genre, sort live/new) and `loading.tsx` are orphaned; `PublicStationController::index` and `genres` still exist and are only reachable by direct API calls. The comment in `next.config.ts` says the files are in `app/discover/*`; they are actually under `app/[locale]/(marketing)/discover/`.
 - The only "related" surface a listener sees today is the homepage rail (outside this doc).
 
 ## Notify-me box
@@ -314,7 +314,7 @@ Segments are immutable, which is only safe because Liquidsoap puts a per-boot to
 - **Player page**: `/station/{slug}` (this doc).
 - **Embed**: `/embed/{slug}`, Pro only.
 - **Dashboard**: overview header (Copy player link, QR code & embed, Open ↗), settings > Where listeners find you and Links; the Embed choice is Pro-tagged for Free.
-- **Marketing/help**: `client/app/(marketing)/help/_content/your-player-page.tsx`, `share-your-station.tsx` and `embed-the-player.tsx` describe these features to owners; see [Marketing, help and blog](marketing-site-help-blog.md).
+- **Marketing/help**: `client/app/[locale]/(marketing)/help/_content/your-player-page.tsx`, `share-your-station.tsx` and `embed-the-player.tsx` describe these features to owners; see [Marketing, help and blog](marketing-site-help-blog.md).
 - **Mobile**: not covered here; the app has its own player.
 - **Admin**: none.
 

@@ -1,6 +1,7 @@
 "use client"
 
 import { IconHeadphones, IconMapPin } from "@tabler/icons-react"
+import { useTranslations } from "next-intl"
 import { StatusLamp } from "@/components/ds/StatusLamp"
 import { cn } from "@/lib/utils"
 import { demoListeners, useDemoClock } from "../useDemoClock"
@@ -12,25 +13,28 @@ import { demoListeners, useDemoClock } from "../useDemoClock"
  * No play button: a labelled preview. Eastside and its people are made up.
  */
 
+/** Who and the show: `For.community-radio.people.<id>`; where from: `…demo.where.<id>`. */
 const EVENING = [
-  { who: "Amira", show: "Kitchen Table Talk", where: "Live from her kitchen", kind: "live" as const },
-  { who: "Youth Hour", show: "Four students, one mic", where: "Live from the school hall", kind: "live" as const },
-  { who: "Tom", show: "The Folk Show", where: "Recorded on Tuesday", kind: "recorded" as const },
-  { who: "Joy", show: "Eastside Tonight", where: "Live from the community centre", kind: "live" as const },
+  { id: "amira", kind: "live" as const },
+  { id: "youth", kind: "live" as const },
+  { id: "tom", kind: "recorded" as const },
+  { id: "joy", kind: "live" as const },
 ]
 
 const STEP_S = 7
 
 export function CommunityOnAirDemo() {
   const { ref, secs } = useDemoClock<HTMLDivElement>()
+  const t = useTranslations("For.community-radio")
   const i = Math.floor(secs / STEP_S) % EVENING.length
-  const now = EVENING[i]
-  const next = EVENING[(i + 1) % EVENING.length]
+  const person = (id: string) => ({ who: t(`people.${id}.who`), show: t(`people.${id}.show`) })
+  const now = { ...EVENING[i], ...person(EVENING[i].id), where: t(`demo.where.${EVENING[i].id}`) }
+  const next = person(EVENING[(i + 1) % EVENING.length].id)
   const live = now.kind === "live"
 
   return (
     <div className="flex w-full max-w-md flex-col gap-2.5">
-      <span className="eyebrow-sm px-1 text-text-faint">Preview · one evening on Eastside</span>
+      <span className="eyebrow-sm px-1 text-text-faint">{t("demo.preview")}</span>
       <div ref={ref} className="flex flex-col gap-4 rounded-card bg-card p-5">
         <div className="flex items-center justify-between gap-3">
           <span className="truncate font-display text-heading">Eastside Community Radio</span>
@@ -41,7 +45,7 @@ export function CommunityOnAirDemo() {
         </div>
 
         <div
-          key={now.who}
+          key={now.id}
           className={cn(
             "flex animate-in fade-in items-center gap-4 rounded-well p-4 duration-500",
             live ? "bg-live-tint" : "bg-on-air-tint",
@@ -58,11 +62,11 @@ export function CommunityOnAirDemo() {
           <div className="flex min-w-0 flex-col gap-1">
             {live ? (
               <StatusLamp tone="live" size="sm" pulse>
-                Live now
+                {t("demo.liveNow")}
               </StatusLamp>
             ) : (
               <StatusLamp tone="onair" size="sm">
-                On air · recorded
+                {t("demo.recorded")}
               </StatusLamp>
             )}
             <span className="truncate text-body font-semibold">
@@ -75,7 +79,7 @@ export function CommunityOnAirDemo() {
         </div>
 
         <div className="flex items-center gap-3 px-1 text-body-sm">
-          <span className="eyebrow-sm text-text-faint">Next</span>
+          <span className="eyebrow-sm text-text-faint">{t("demo.next")}</span>
           <span className="truncate text-muted-foreground">
             <span className="font-semibold text-foreground">{next.who}</span> · {next.show}
           </span>

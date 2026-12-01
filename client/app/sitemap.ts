@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next"
 import { env } from "@/lib/env"
-import { ARTICLES } from "./(marketing)/blog/_content/articles"
-import { HELP_ARTICLES } from "./(marketing)/help/_content/articles"
+import { ARTICLES } from "./[locale]/(marketing)/blog/_content/articles"
+import { HELP_ARTICLES } from "./[locale]/(marketing)/help/_content/articles"
 import { LEGAL_UPDATED } from "@/lib/legal"
 import { USE_CASE_PAGES } from "@/lib/use-cases"
+import { LOCALES, isTranslated, languageAlternates, localeHref } from "@/lib/i18n"
 
 /**
  * The site's own pages: home, audience pages, blog, help, legal.
@@ -60,7 +61,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
-  return [...staticRoutes, ...useCaseRoutes, ...articleRoutes, ...helpRoutes]
+  return withTranslations(base, [...staticRoutes, ...useCaseRoutes, ...articleRoutes, ...helpRoutes])
+}
+
+/**
+ * Each translated page gets its own entry, and every entry of a translated
+ * page lists all its languages as alternates (lib/i18n.ts). Google wants the
+ * hreflang set on each URL in the set, not only on the English one. Pages
+ * with no translation are left as they were.
+ */
+function withTranslations(base: string, routes: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
+  return routes.flatMap((route) => {
+    const path = route.url.slice(base.length) || "/"
+    const locales = LOCALES.filter((l) => isTranslated(l, path))
+    if (locales.length < 2) return [route]
+    const languages = Object.fromEntries(
+      Object.entries(languageAlternates(path)).map(([lang, href]) => [lang, `${base}${href}`]),
+    )
+    return locales.map((l) => ({ ...route, url: `${base}${localeHref(l, path)}`, alternates: { languages } }))
+  })
 }
 
 /** The most recent of a list of ISO dates, or undefined for an empty list. */

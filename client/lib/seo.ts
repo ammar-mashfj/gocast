@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { DEFAULT_LOCALE, OG_LOCALE, languageAlternates, localeHref, type Locale } from "@/lib/i18n"
 
 /**
  * The site-wide share image, with its REAL dimensions.
@@ -48,23 +49,29 @@ export function pageMetadata({
   title,
   description,
   path,
+  locale = DEFAULT_LOCALE,
 }: {
   title: string
   description: string
+  /** The page's unprefixed path; `locale` decides the URL it is served at. */
   path: string
+  locale?: Locale
 }): Metadata {
   const cardTitle = `${title} — GoCast`
+  const url = localeHref(locale, path)
   return {
     title,
     description,
-    alternates: { canonical: path },
+    // Each language is its own canonical; hreflang lists the languages the
+    // page exists in (lib/i18n.ts). An English-only page gets just itself.
+    alternates: { canonical: url, languages: languageAlternates(path) },
     openGraph: {
       type: "website",
       title: cardTitle,
       description,
-      url: path,
+      url,
       siteName: "GoCast",
-      locale: "en_US",
+      locale: OG_LOCALE[locale],
       images: [DEFAULT_OG_IMAGE],
     },
     twitter: {

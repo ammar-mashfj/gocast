@@ -1,6 +1,7 @@
 "use client"
 
 import { IconHeadphones } from "@tabler/icons-react"
+import { useTranslations } from "next-intl"
 import { StatusLamp } from "@/components/ds/StatusLamp"
 import { cn } from "@/lib/utils"
 import { airClock, demoListeners, useDemoClock } from "../useDemoClock"
@@ -13,25 +14,21 @@ import { airClock, demoListeners, useDemoClock } from "../useDemoClock"
  * Grace Chapel and everything on the card are made up.
  */
 
-const ORDER = [
-  { now: "Welcome and notices", by: "Pastor Ruth" },
-  { now: "Hymn: Amazing Grace", by: "Choir and congregation" },
-  { now: "Reading: Luke 10:25–37", by: "Read by Daniel" },
-  { now: "Sermon: Love your neighbour", by: "Pastor Ruth" },
-  { now: "Prayers of the people", by: "Led by Grace" },
-  { now: "Hymn: Be Thou My Vision", by: "Choir and congregation" },
-]
+/** The order of service; its copy is `For.churches.demo.order.<id>.{now,by}`. */
+const ORDER = ["welcome", "hymn1", "reading", "sermon", "prayers", "hymn2"] as const
 
 const STEP_S = 6
 const EQ = [0.55, 0.9, 0.7, 1, 0.6]
 
 export function ChurchPlayerDemo() {
   const { ref, secs } = useDemoClock<HTMLDivElement>()
-  const part = ORDER[Math.floor(secs / STEP_S) % ORDER.length]
+  const t = useTranslations("For.churches.demo")
+  const id = ORDER[Math.floor(secs / STEP_S) % ORDER.length]
+  const part = { now: t(`order.${id}.now`), by: t(`order.${id}.by`) }
 
   return (
     <div className="flex w-full max-w-sm flex-col gap-2.5">
-      <span className="eyebrow-sm px-1 text-text-faint">Preview · what members see on Sunday</span>
+      <span className="eyebrow-sm px-1 text-text-faint">{t("preview")}</span>
       <div
         ref={ref}
         className="flex flex-col gap-5 rounded-card bg-card p-5 shadow-[0_24px_60px_-30px_rgb(0_0_0/0.6)]"
@@ -43,14 +40,14 @@ export function ChurchPlayerDemo() {
           <div className="flex min-w-0 flex-col gap-1.5">
             <span className="truncate font-display text-heading">Grace Chapel Radio</span>
             <StatusLamp tone="live" size="sm" pulse>
-              Live
+              {t("live")}
             </StatusLamp>
           </div>
         </div>
 
         <div className="flex flex-col gap-1 rounded-well bg-background p-4">
           <div className="flex items-center justify-between gap-3">
-            <span className="eyebrow-sm text-text-faint">Now</span>
+            <span className="eyebrow-sm text-text-faint">{t("now")}</span>
             {/* A level that moves with the clock: there is sound, without a button that pretends to play it. */}
             <span aria-hidden className="flex h-3.5 items-end gap-[2px]">
               {EQ.map((b, i) => (
@@ -72,10 +69,12 @@ export function ChurchPlayerDemo() {
         </div>
 
         <div className="flex items-center justify-between font-mono text-body-sm tabular-nums">
-          <span className="text-text-faint">On air {airClock(47 * 60 + 12, secs)}</span>
+          <span className="text-text-faint">{t("onAir", { clock: airClock(47 * 60 + 12, secs) })}</span>
           <span className="inline-flex items-center gap-2 text-muted-foreground">
             <IconHeadphones size={16} />
-            <span className={cn("text-foreground")}>{demoListeners(48, secs)}</span> listening
+            {t.rich("listening", {
+              count: () => <span className={cn("text-foreground")}>{demoListeners(48, secs)}</span>,
+            })}
           </span>
         </div>
         <span className="truncate font-mono text-caption text-text-faint">gocast.fm/grace-chapel</span>

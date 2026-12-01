@@ -1,6 +1,7 @@
 "use client"
 
 import { IconHeadphones } from "@tabler/icons-react"
+import { useTranslations } from "next-intl"
 import { StatusLamp } from "@/components/ds/StatusLamp"
 import { cn } from "@/lib/utils"
 import { demoListeners, useDemoClock } from "../useDemoClock"
@@ -25,16 +26,17 @@ export function AiStationDemo() {
   const i = Math.floor(secs / TRACK_S)
   const k = i % TRACKS.length
   const played = 212 + i
+  const t = useTranslations("For.ai-radio.demo")
 
   return (
     <div className="flex w-full max-w-md flex-col gap-2.5">
-      <span className="eyebrow-sm px-1 text-text-faint">Preview · an AI station, day 41</span>
+      <span className="eyebrow-sm px-1 text-text-faint">{t("preview")}</span>
       <div ref={ref} className="flex flex-col gap-4 rounded-card bg-card p-5">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 flex-col gap-1">
             <span className="truncate font-display text-heading">Neon Drift Radio</span>
             <StatusLamp tone="onair" size="sm" pulse>
-              On air · 24/7
+              {t("onAir")}
             </StatusLamp>
           </div>
           <span className="inline-flex items-center gap-2 font-mono text-body-sm tabular-nums text-muted-foreground">
@@ -44,23 +46,21 @@ export function AiStationDemo() {
         </div>
 
         <div className="flex flex-col gap-1 rounded-well bg-background p-4">
-          <span className="eyebrow-sm text-text-faint">Now</span>
+          <span className="eyebrow-sm text-text-faint">{t("now")}</span>
           <span key={k} className="animate-in fade-in duration-500 truncate font-display text-title-sm">
             {TRACKS[k]}
           </span>
-          <span className="text-body-sm text-muted-foreground">AI-made synthwave</span>
+          <span className="text-body-sm text-muted-foreground">{t("genre")}</span>
         </div>
 
         {/* Before and after levelling: the file's loudness, and what plays. */}
         <div className="flex flex-col gap-2.5">
-          <Meter label="As uploaded" lufs={RAW[k]} tone="bg-surface-strong" />
-          <Meter label="On air" lufs={TARGET} tone="bg-on-air" />
+          <Meter label={t("asUploaded")} lufs={RAW[k]} tone="bg-surface-strong" />
+          <Meter label={t("onAirMeter")} lufs={TARGET} tone="bg-on-air" />
         </div>
 
         <div className="flex items-center justify-between gap-3 font-mono text-caption tabular-nums text-text-faint">
-          <span>
-            {played} of {DECK} played, no repeats yet
-          </span>
+          <span>{t("played", { played: String(played), deck: String(DECK) })}</span>
           <span>{TARGET} LUFS</span>
         </div>
       </div>

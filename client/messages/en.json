@@ -1,0 +1,1832 @@
+{
+  "Pricing": {
+    "eyebrow": "Pricing",
+    "title": "Free is the whole product.",
+    "lead": "Free needs no card and never runs out. <sm>Everything below is live today — </sm>Pro is there when you outgrow it.",
+    "lastUpdated": "Pricing last updated {date}",
+    "lastUpdatedDate": "23 November 2026",
+    "termLine": {
+      "monthly": "One month at a time. Nothing renews by itself.",
+      "perMonth": "{price} a month",
+      "save": "save {saving}%"
+    },
+    "free": {
+      "eyebrow": "Where everyone starts",
+      "lamp": "Live now",
+      "per": "/ forever",
+      "lead": "You’re the station. Go live from any browser, share one link, done.",
+      "cta": "Start broadcasting free",
+      "features": {
+        "listeners": "100 concurrent listeners",
+        "browser": "Browser broadcasting + push-to-talk",
+        "queue": "Drag-and-drop file queue",
+        "playerPage": "Shareable player page with live metadata",
+        "listenerCount": "Live listener count and all-time peak",
+        "hours": "Unlimited broadcast hours",
+        "bandwidth": "No bandwidth bill, ever",
+        "noApp": "Listeners need no app or account"
+      },
+      "limits": "Broadcast mic, files or both. It plays while your browser is open, and goes quiet when you close it."
+    },
+    "pro": {
+      "eyebrow": "When you outgrow it",
+      "termLabel": "Pro term",
+      "termShort": "{count, plural, =1 {Monthly} other {# mo}}",
+      "termLong": "{count, plural, =1 {month} other {# months}}",
+      "cta": "Start free, then go Pro",
+      "ctaAuthed": "Go Pro from your dashboard",
+      "includes": "Everything in Free, plus",
+      "features": {
+        "autodj": "24/7 AutoDJ from your library (3 GB)",
+        "schedule": "Playlists and a weekly schedule",
+        "encoders": "Broadcast from BUTT, Mixxx or any Icecast encoder",
+        "streamUrl": "Public stream URL for TuneIn & Sonos",
+        "embed": "Embed your player, on your own domain",
+        "listeners": "1,000 concurrent listeners",
+        "analytics": "90 days of listener analytics, by country",
+        "support": "Priority support"
+      },
+      "footnote": "Upgrade from your dashboard whenever you’re ready."
+    },
+    "custom": {
+      "eyebrow": "By hand · Made to order",
+      "name": "Custom",
+      "price": "Let’s talk",
+      "lead": "Tell us what you’re running — a network, a campus station, a festival — and we’ll scope it with you.",
+      "dialog": {
+        "title": "Tell us what you need",
+        "description": "Custom plans are put together one at a time. Tell us about your station and what you're missing.",
+        "confirmation": "Thanks — we've got your note. We'll read it properly and get back to you.",
+        "submit": "Send request"
+      },
+      "cta": "Talk to us →",
+      "includes": "Everything in Pro, shaped around you",
+      "features": {
+        "listeners": "Unlimited listeners",
+        "whiteLabel": "A white-label player",
+        "website": "A full website around your player — pages, widgets and templates",
+        "unbuilt": "Something we haven't built yet"
+      },
+      "addon": {
+        "eyebrow": "Add-on · Custom design",
+        "body": "We design your site and player around your brand — your colours, your type, your layout. Quoted on top."
+      }
+    }
+  },
+  "Cta": {
+    "title": "Ready to go on air?",
+    "titleAuthed": "Ready for your next broadcast?",
+    "lead": "Create your station in under a minute. Free forever.",
+    "leadAuthed": "Jump back into your dashboard and go live in a click.",
+    "cta": "Start broadcasting free",
+    "ctaAuthed": "Open dashboard"
+  },
+  "TrustCues": {
+    "browser": {
+      "label": "Browser-based",
+      "hint": "No install, no plugin"
+    },
+    "noApp": {
+      "label": "Listeners need no app",
+      "hint": "Your link opens the player in any browser"
+    },
+    "free": {
+      "label": "Free forever",
+      "hint": "No credit card to start"
+    }
+  },
+  "Nav": {
+    "home": "GoCast home",
+    "howItWorks": "How it works",
+    "pricing": "Pricing",
+    "blog": "Blog",
+    "help": "Help",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "menu": "Menu",
+    "close": "Close",
+    "site": "Site",
+    "openDashboard": "Open dashboard",
+    "dashboard": "Dashboard",
+    "signingOut": "Signing out…",
+    "signOut": "Sign out"
+  },
+  "Footer": {
+    "tagline": "Live radio for everyone, from a browser tab.",
+    "groups": {
+      "explore": "Explore",
+      "legal": "Legal"
+    },
+    "links": {
+      "help": "Help",
+      "blog": "Blog",
+      "terms": "Terms",
+      "privacy": "Privacy"
+    },
+    "contact": "Contact",
+    "contacts": {
+      "hello": "Questions and support",
+      "business": "Partnerships and press"
+    },
+    "language": "Language"
+  },
+  "Metadata": {
+    "title": "GoCast — Start an Internet Radio Station in Your Browser",
+    "description": "Go live in 60 seconds, then let AutoDJ keep your station on air 24/7. Browser broadcasting, scheduled playlists and one shareable link — no servers, no downloads."
+  },
+  "Hero": {
+    "title": "Your voice. On air in 60 seconds.",
+    "lead": "Go live from your browser and your voice takes over. End the show and AutoDJ holds the station until you’re back.",
+    "leadAuthed": "Welcome back. Open your dashboard to manage stations or hit the studio and go live.",
+    "cta": "Create a free station",
+    "ctaAuthed": "Open dashboard",
+    "stage": {
+      "stepsLabel": "Go live, you’re on, AutoDJ",
+      "steps": {
+        "count": "Go live",
+        "live": "You’re on",
+        "autodj": "AutoDJ"
+      },
+      "autodjIsPro": "AutoDJ is a Pro feature",
+      "next": {
+        "count": {
+          "next": "Going live in"
+        },
+        "autodj": {
+          "now": "AutoDJ has it",
+          "next": "going live again in"
+        },
+        "talking": {
+          "now": "You’re talking",
+          "next": "show ends in"
+        },
+        "music": {
+          "now": "Your music’s playing",
+          "next": "mic opens in"
+        }
+      },
+      "goingLive": "Going live",
+      "micLive": "Mic live",
+      "live": "Live",
+      "onAirAutodj": "On air · AutoDJ",
+      "morningCoffee": "Morning Coffee",
+      "ducked": "ducked",
+      "fromLaptop": "from your laptop",
+      "listeningNow": "Listening now",
+      "listeners": {
+        "live": "Your link, in their browser.",
+        "autodj": "Still here, on AutoDJ.",
+        "waiting": "Waiting for you."
+      },
+      "studio": {
+        "yourFiles": "Live · Your files",
+        "youreOn": "You’re on",
+        "holdToTalk": "Hold to talk",
+        "letGo": "Let go to close the mic",
+        "musicDips": "The music dips while you talk.",
+        "liveWhileHeld": "Live while held"
+      },
+      "queue": {
+        "hasStation": "AutoDJ has the station",
+        "upNext": "Up next",
+        "items": {
+          "stationId": "Station ID",
+          "drivetime": "Drivetime set",
+          "brunch": "Weekend Brunch"
+        },
+        "stepsAside": "Go live any time — it steps aside."
+      }
+    }
+  },
+  "Programme": {
+    "eyebrow": "AutoDJ scheduling",
+    "title": "Your week, on air.",
+    "lead": "Set it once and the station follows it — at the mic, asleep, or on holiday. Go live at any point and your voice takes over; end the show and the schedule picks straight back up.",
+    "points": {
+      "playlists": {
+        "title": "Playlists, not one big folder",
+        "body": "Group your library the way a radio station thinks — by show, by mood, by hour of the day."
+      },
+      "order": {
+        "title": "Sequential or shuffled",
+        "body": "Play a set in the order you built it, or shuffle a deck that never repeats a track until it has played them all."
+      },
+      "unattended": {
+        "title": "Nothing to babysit",
+        "body": "Slots start at the next track change, or on the dot if you switch that on, in your station’s timezone. Gaps fall back to your default rotation."
+      }
+    },
+    "proExtrasTitle": "Also included in Pro",
+    "proExtras": {
+      "stream": {
+        "title": "A stream URL of your own",
+        "body": "A public Icecast URL that works in TuneIn, Sonos, VLC and every directory that takes one."
+      },
+      "embed": {
+        "title": "A player on your own site",
+        "body": "Embed the live player on any page you run. One iframe, copied from your dashboard."
+      },
+      "encoder": {
+        "title": "Broadcast from your own gear",
+        "body": "BUTT, Mixxx, or any Icecast source client connects straight to your station."
+      },
+      "audience": {
+        "title": "Know who is listening",
+        "body": "Ninety days of listener history, by day and by country. Live count and all-time peak stay free on every plan."
+      }
+    },
+    "onAir": "On air",
+    "connected": "Connected",
+    "thisWeek": "This week",
+    "filterLabel": "Show one playlist",
+    "all": "All",
+    "allTracks": "All Tracks",
+    "legendGaps": "All Tracks fills the gaps",
+    "legendNow": "Now, on your station’s clock",
+    "dayTabs": "Day",
+    "now": "Now",
+    "fromDay": "from {day}",
+    "intoDay": "into {day}",
+    "playlists": {
+      "coffee": "Morning Coffee",
+      "drive": "Drivetime",
+      "brunch": "Weekend Brunch",
+      "late": "After Dark",
+      "sunday": "Sunday Wind-down"
+    },
+    "days": {
+      "short": {
+        "0": "Sun",
+        "1": "Mon",
+        "2": "Tue",
+        "3": "Wed",
+        "4": "Thu",
+        "5": "Fri",
+        "6": "Sat"
+      },
+      "long": {
+        "0": "Sunday",
+        "1": "Monday",
+        "2": "Tuesday",
+        "3": "Wednesday",
+        "4": "Thursday",
+        "5": "Friday",
+        "6": "Saturday"
+      }
+    }
+  },
+  "UseCases": {
+    "eyebrow": "Who it's for",
+    "title": "One platform, a lot of different stations.",
+    "lead": "DJs and musicians, newsrooms, student and community stations, churches and mosques. See how each one runs on GoCast.",
+    "seeHow": "See how",
+    "previous": "Previous",
+    "next": "Next",
+    "items": {
+      "djs": {
+        "title": "DJs",
+        "line": "Play live mixes from your browser, no software needed."
+      },
+      "news": {
+        "title": "News",
+        "line": "Bulletins on the hour, AutoDJ in between."
+      },
+      "musicians": {
+        "title": "Musicians & labels",
+        "line": "A station that plays only your catalogue."
+      },
+      "community-radio": {
+        "title": "Community radio",
+        "line": "Several presenters taking turns on one station."
+      },
+      "fm-simulcast": {
+        "title": "FM stations",
+        "line": "Put your FM station online through your own encoder."
+      },
+      "student-radio": {
+        "title": "School & university radio",
+        "line": "A station run by students, news included."
+      },
+      "ai-radio": {
+        "title": "AI-generated stations",
+        "line": "AI-made music or shows, playing day and night."
+      },
+      "diaspora-radio": {
+        "title": "Diaspora & language radio",
+        "line": "Radio in your language for a community abroad."
+      },
+      "churches": {
+        "title": "Churches",
+        "line": "Sunday service live, worship music in between."
+      },
+      "mosques": {
+        "title": "Mosques",
+        "line": "Friday khutbah live, Quran recitation the rest of the week."
+      }
+    },
+    "pictures": {
+      "days": {
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "fri": "Fri",
+        "sun": "Sun"
+      },
+      "campusNews": "Campus news",
+      "lunchMix": "Lunch mix",
+      "sundayService": "Sunday service",
+      "worshipMusic": "Worship music",
+      "khutbah": "Khutbah",
+      "quranRecitation": "Quran recitation",
+      "liveMix": "Live mix",
+      "onAir": "On air",
+      "yourCatalogue": "Your catalogue",
+      "newsAt": "News at 14:00",
+      "online": "Online",
+      "encoderConnected": "Encoder connected"
+    }
+  },
+  "ListenerLibrary": {
+    "liveRadio": "Live radio",
+    "saved": "Your saved stations",
+    "recent": "Pick up where you left off"
+  },
+  "Listen": {
+    "eyebrow": "Listen in",
+    "title": "A real station, on air right now.",
+    "leadShort": "Same studio you’ll get. Press play — this is what your listeners hear.",
+    "lead": "The GoCast Official Station runs on the same studio you’ll get. Press play — this is what your listeners hear."
+  },
+  "OfficialPlayer": {
+    "connecting": "Connecting…",
+    "backShortly": "Back on air shortly.",
+    "tagline": "The station that never signs off.",
+    "offAir": "Off air",
+    "onAir": "On air",
+    "onAirListening": "On air · You’re listening",
+    "play": "Play {name}",
+    "pause": "Pause {name}",
+    "noAppNoAccount": "No app · No account",
+    "openPlayerPage": "Open player page",
+    "newTab": "(opens in a new tab)"
+  },
+  "HowItWorks": {
+    "eyebrow": "How it works",
+    "title": "Three steps. Zero complexity.",
+    "lead": "Everything happens in your browser. No software to install, no servers to manage.",
+    "steps": {
+      "create": {
+        "time": "15 seconds",
+        "title": "Create your station",
+        "body": "Pick a name, choose a genre, and claim your URL. Your player page goes live instantly."
+      },
+      "live": {
+        "time": "1 click",
+        "title": "Go on air",
+        "body": "Hit broadcast and your browser streams you in real time — or upload a library and let AutoDJ <pro></pro> run the station for you."
+      },
+      "share": {
+        "time": "Instant",
+        "title": "Share your link",
+        "body": "Send your player page to anyone. They click, they listen. No app download required."
+      }
+    },
+    "stepLabel": "Step 0{n}",
+    "stepN": "Step {n}",
+    "prevStep": "Previous step",
+    "nextStep": "Next step",
+    "screens": {
+      "yourUrl": "Your URL",
+      "pageLive": "Your player page is live",
+      "checking": "Checking…",
+      "micLive": "Mic live",
+      "offAir": "Off air",
+      "listeningNow": "Listening now"
+    }
+  },
+  "Studio": {
+    "section": {
+      "eyebrow": "Inside the studio",
+      "title": "The whole studio, in one tab.",
+      "lead": "Queue the music, open the mic, watch the room fill.",
+      "leadTry": "Try it — hold the pad or Space, and drag the running order."
+    },
+    "demo": {
+      "feats": {
+        "order": {
+          "tab": "Order",
+          "title": "A running order, not a file picker",
+          "body": "Drag tracks in, reorder them while they play, repeat one or all. The deck counts down what’s left of the track on air, so you know when to talk."
+        },
+        "mic": {
+          "tab": "Mic",
+          "title": "A mic that behaves like a mixer",
+          "body": "Hold Space and the bed ducks under your voice, then lifts when you let go. Monitor through headphones while you do it — the mic is never on unless you put it there."
+        },
+        "room": {
+          "tab": "Room",
+          "title": "The room, while you’re in it",
+          "body": "Your listener count moves in real time next to the deck, with your link one click away to copy. Hand it out without coming off air."
+        }
+      },
+      "windowTab": "Studio · Night Bus",
+      "hintDesktop": "Press and hold, or hold Space. The music dips while you talk.",
+      "hintPhone": "Press and hold. The music dips while you talk.",
+      "tabsLabel": "Inside the studio",
+      "micLive": "Mic live",
+      "live": "Live",
+      "bedDucked": "Bed −12 dB · Ducked",
+      "bedFull": "Bed 0 dB",
+      "runningOrder": "Running order",
+      "dragToReorder": "Drag to reorder",
+      "queue": {
+        "id": {
+          "badge": "ID",
+          "title": "Station ID",
+          "sub": "Night Bus, every hour"
+        },
+        "ad": {
+          "badge": "AD",
+          "title": "Sponsor read",
+          "sub": "Corner Records"
+        }
+      },
+      "pad": {
+        "youreOn": "You’re on",
+        "holdToTalk": "Hold to talk",
+        "letGo": "Let go to close the mic",
+        "liveWhileHeld": "Live while held"
+      },
+      "stats": {
+        "onAir": "On air",
+        "heardLater": "heard 15–20 s later",
+        "audioLost": "Audio lost"
+      },
+      "room": {
+        "listeningNow": "Listening now",
+        "peak": "Peak {peak}",
+        "copied": "Copied",
+        "copyLink": "Copy link"
+      }
+    },
+    "deck": {
+      "label": "A working demo of the studio",
+      "qrMessage": "Welcome to GoCast! You just scanned a radio station that doesn't exist (yet). Late Shift is only a demo — name yours and it's on air in a minute: https://gocast.fm",
+      "onMic": "On mic",
+      "live": "Live",
+      "silence": "Silence",
+      "onAirNow": "On air now",
+      "paused": "Paused",
+      "left": "{time} left",
+      "talkUp": "Talk up — ",
+      "upNext": "Up next · ",
+      "play": "Play",
+      "pause": "Pause",
+      "nextTrack": "Next track",
+      "youreOn": "You’re on",
+      "holdAnywhere": "Hold anywhere here to talk",
+      "micLiveWhileHeld": "Mic live while held",
+      "ducked": "Music ducked under your voice · release to stop",
+      "hintPhone": "Keep your finger down for as long as you talk",
+      "hintDesktop": "Or hold Space while the deck is on screen",
+      "bedTalking": "Bed at 20% while you talk",
+      "bedFull": "Bed at full level",
+      "nothingPlaying": "Nothing’s playing right now.",
+      "repeat": {
+        "all": "Repeat all",
+        "one": "Repeat one"
+      },
+      "listening": "Listening",
+      "rightNow": "right now",
+      "peak": "Peak",
+      "allTime": "all time",
+      "runningOrder": "Running order",
+      "qrBigger": "Show the QR code bigger",
+      "scanMe": "Scan me",
+      "pointCamera": "Point your phone camera at it.",
+      "qrTitle": "Demo QR code",
+      "demoLinkToast": "That one is a demo. Your station gets its own link the moment you name it.",
+      "copyLink": "Copy link",
+      "spaceToast": "Hold the pad, or hold Space, to talk.",
+      "keys": {
+        "Space": {
+          "cap": "Space",
+          "label": "talk"
+        },
+        "K": {
+          "cap": "K",
+          "label": "play / pause"
+        },
+        "N": {
+          "cap": "N",
+          "label": "next"
+        },
+        "P": {
+          "cap": "P",
+          "label": "previous"
+        },
+        "R": {
+          "cap": "R",
+          "label": "repeat"
+        }
+      },
+      "shortcutsNote": "Shortcuts work while the deck is on screen."
+    }
+  },
+  "For": {
+    "churches": {
+      "meta": {
+        "title": "Church Radio: Stream Your Services Live Online",
+        "description": "Stream your church service live from the sound desk. Members tap one link, no app needed. Free for live services; Pro plays worship music all week."
+      },
+      "breadcrumbLabel": "Breadcrumb",
+      "breadcrumb": "For churches",
+      "hero": {
+        "title": "Your church service, live on your own radio station.",
+        "lead": "Stream the service from the laptop at the sound desk. The housebound, the sick and members far away tap one link and hear it as it happens, with no app to install. Free for live services.",
+        "secondary": "See a Sunday on GoCast →"
+      },
+      "cta": "Start your church station",
+      "sunday": {
+        "eyebrow": "A Sunday on GoCast",
+        "title": "Live for the service. Worship music the rest of the week.",
+        "lead": "Grace Chapel goes live twice on a Sunday, from the sound desk in the morning and the pastor’s laptop in the evening. Between services, and all week, the station plays its own worship music."
+      },
+      "setup": {
+        "eyebrow": "Setting it up",
+        "title": "Use the sound you already have.",
+        "lead": "If your church already runs a sound desk, you have everything you need. The desk feeds the laptop, the laptop goes live from the browser, and anyone with the link can listen."
+      },
+      "features": {
+        "eyebrow": "What churches use",
+        "title": "Built for the people who can’t be in the room.",
+        "lead": "Four things churches on GoCast lean on. Two are free on every station; two come with Pro.",
+        "items": {
+          "desk": {
+            "title": "Live from the sound desk",
+            "body": "Pick the desk’s USB interface as your microphone and the congregation hears the same mix as the room. No encoder, no streaming software."
+          },
+          "everyone": {
+            "title": "For everyone who can’t be there",
+            "body": "The housebound, the sick, members working Sunday or living abroad. They open a link on any phone, with no app and no account."
+          },
+          "music": {
+            "title": "Worship music between services",
+            "body": "Upload your songs and sermons, set a weekly schedule, and the station stays on air all week. Go live and you take over; finish and the music comes back."
+          },
+          "website": {
+            "title": "On your church website",
+            "body": "Put the live player on your own site with one copied snippet, so the website’s Listen button plays the service."
+          }
+        }
+      },
+      "faq": {
+        "eyebrow": "Questions churches ask",
+        "title": "Before your first Sunday.",
+        "lead": "The questions we hear most from churches setting up a station.",
+        "free": {
+          "q": "Is it really free to stream our services?",
+          "a": "Yes. On Free you can broadcast live from a browser for as many hours as you like, to up to 100 listeners at once, with no card. The station is on air while you are live and quiet when you finish. Pro adds worship music between services, a weekly schedule, the player on your website and up to 1,000 listeners.",
+          "link": "Free and Pro side by side"
+        },
+        "app": {
+          "q": "Do members need an app or an account to listen?",
+          "a": "No. You share one link, in the bulletin, the church WhatsApp group or on your website, and it opens the player in any browser, on a phone, tablet or computer. Listeners can also leave their email on the player to hear when you next go live."
+        },
+        "desk": {
+          "q": "Can we use our sound desk and microphones?",
+          "a": "Yes. Connect the desk’s output to the laptop, usually through a USB audio interface, and choose it as the microphone in the GoCast studio. Whatever the desk sends, the pulpit mic, the choir and the band, is what goes out.",
+          "link": "How to go live from your browser"
+        },
+        "longService": {
+          "q": "Will the stream stop in the middle of a long service?",
+          "a": "Not while the studio is open. Keep the GoCast tab open on the laptop for the whole service, and keep the laptop plugged in and awake. If the browser closes, the broadcast ends with it. On Pro, if the laptop drops off, AutoDJ carries on with your music until you are back.",
+          "link": "Why a station goes off air"
+        },
+        "later": {
+          "q": "Can people hear last Sunday’s sermon later?",
+          "a": "GoCast is live radio, not a podcast, so services aren’t recorded for you. On Pro you can upload a recording of the sermon and schedule it to play again, for example on Wednesday evening.",
+          "link": "Scheduling playlists by time"
+        },
+        "songs": {
+          "q": "Can we play worship songs on our station?",
+          "a": "You can, but the licence is yours to hold. Most worship songs are under copyright, and streaming them needs a licence that covers where your listeners are. Many churches use a streaming licence such as CCLI’s, where it is available. GoCast hosts your station; it doesn’t license the music you play."
+        },
+        "website": {
+          "q": "Can we put the player on our church website?",
+          "a": "Yes, on Pro. Copy the embed snippet from your dashboard into any page of your site and the live player appears there.",
+          "link": "How to embed the player"
+        }
+      },
+      "closing": {
+        "title": "This Sunday, on air.",
+        "lead": "Create your church’s station in under a minute and go live from the sound desk. Free for live services."
+      },
+      "pictures": {
+        "sundayTitle": "Sunday at Grace Chapel",
+        "liveFree": "Live · Free",
+        "onAirNow": "On air now",
+        "live": "Live",
+        "sundayNote": "On Free the station is on air for the live rows only, and quiet in between. Pro fills the gaps with your own music.",
+        "sunday": {
+          "morning": {
+            "title": "Morning worship",
+            "note": "Your playlist, from the library"
+          },
+          "service": {
+            "title": "Sunday service",
+            "note": "Live from the sound desk"
+          },
+          "worship": {
+            "title": "Worship music",
+            "note": "Picks up by itself when the service ends"
+          },
+          "evening": {
+            "title": "Evening prayer",
+            "note": "Live from the pastor's laptop"
+          },
+          "night": {
+            "title": "Hymns through the night",
+            "note": "Until the next live service"
+          }
+        },
+        "setup": {
+          "desk": {
+            "k": "Sound desk",
+            "v": "the mix you already make"
+          },
+          "laptop": {
+            "k": "Laptop",
+            "v": "GoCast open in the browser"
+          },
+          "listeners": {
+            "k": "Listeners",
+            "v": "one link, any phone"
+          }
+        }
+      },
+      "demo": {
+        "preview": "Preview · what members see on Sunday",
+        "live": "Live",
+        "now": "Now",
+        "onAir": "On air {clock}",
+        "listening": "<count></count> listening",
+        "order": {
+          "welcome": {
+            "now": "Welcome and notices",
+            "by": "Pastor Ruth"
+          },
+          "hymn1": {
+            "now": "Hymn: Amazing Grace",
+            "by": "Choir and congregation"
+          },
+          "reading": {
+            "now": "Reading: Luke 10:25–37",
+            "by": "Read by Daniel"
+          },
+          "sermon": {
+            "now": "Sermon: Love your neighbour",
+            "by": "Pastor Ruth"
+          },
+          "prayers": {
+            "now": "Prayers of the people",
+            "by": "Led by Grace"
+          },
+          "hymn2": {
+            "now": "Hymn: Be Thou My Vision",
+            "by": "Choir and congregation"
+          }
+        }
+      }
+    },
+    "student-radio": {
+      "meta": {
+        "title": "School and University Radio Station, Free to Start",
+        "description": "Start a school or student radio station that runs in a browser: lunchtime shows, campus news and interviews, with one link for the whole school. Free to start."
+      },
+      "breadcrumbLabel": "Breadcrumb",
+      "breadcrumb": "For school & university radio",
+      "breadcrumbLd": "For school and university radio",
+      "hero": {
+        "title": "A student radio station, on air by lunchtime.",
+        "lead": "Students present, report and produce from a classroom laptop. The whole school listens on one link, on any phone, with nothing to install. Free to start, and no IT project.",
+        "secondary": "For teachers →"
+      },
+      "cta": "Start your school station",
+      "skills": {
+        "eyebrow": "What students learn",
+        "title": "A newsroom in a classroom.",
+        "lead": "Radio is a deadline every day. A school station gives students the real thing: a live audience, a clock that doesn’t wait, and a show that’s theirs.",
+        "items": {
+          "presenting": {
+            "title": "Presenting",
+            "body": "Speaking clearly to an audience they can’t see, with a clock running."
+          },
+          "reporting": {
+            "title": "Reporting",
+            "body": "Finding a story on campus, checking it and reading it as a bulletin."
+          },
+          "producing": {
+            "title": "Producing",
+            "body": "Writing a running order, keeping time and handing over between presenters."
+          },
+          "audience": {
+            "title": "Knowing the audience",
+            "body": "Watching the live listener count, and on Pro, where listeners are from."
+          }
+        }
+      },
+      "before": {
+        "eyebrow": "For teachers",
+        "title": "Before students go on air.",
+        "lead": "A school station is publishing. Four things to set up first.",
+        "step": "Step {n}",
+        "items": {
+          "teacher": "A teacher or staff member holds the account. Everyone on GoCast must be 13 or older.",
+          "public": "The station is public: anyone with the link can listen, and it can appear in GoCast’s station listings.",
+          "names": "Use first names on air, and leave out timetables, home towns and anything that locates a student.",
+          "login": "Share the login only with the students you supervise, and change the password at the end of the year."
+        }
+      },
+      "plans": {
+        "eyebrow": "Free and Pro, for a school",
+        "title": "Lunchtime shows are free.",
+        "lead": "Most school stations start on Free. Pro is for when you want the station on air all day, between the live shows.",
+        "feature": "Feature",
+        "included": "Included",
+        "notIncluded": "Not included",
+        "freeListeners": "100",
+        "proListeners": "1,000",
+        "rows": {
+          "live": "Live shows from any browser",
+          "studio": "Mic, files and talk-over in the studio",
+          "link": "One link that opens on any phone",
+          "listeners": "Listeners at once",
+          "autodj": "Music and recorded shows when nobody’s live",
+          "schedule": "A weekly schedule of student shows",
+          "embed": "The player on the school website",
+          "countries": "Listener history by country"
+        }
+      },
+      "faq": {
+        "eyebrow": "Questions from schools",
+        "title": "Before your first show.",
+        "lead": "What teachers and student stations ask us before they go on air.",
+        "students": {
+          "q": "Can students run the station themselves?",
+          "a": "Students aged 13 and over can present, produce and run the studio. We recommend that a teacher or staff member holds the account, signs students in and is around while they’re live, especially in a school with younger pupils. A station has one login, so whoever holds it is responsible for what goes out."
+        },
+        "private": {
+          "q": "Can we keep the station private to the school?",
+          "a": "No. Every GoCast station is public: anyone with the link can listen, and stations can appear in our public listings. Plan your shows as you would anything the school publishes online, and keep personal details about students off air."
+        },
+        "equipment": {
+          "q": "What equipment do we need?",
+          "a": "A laptop with a browser and a microphone. A USB microphone sounds much better than the laptop’s own, and a small mixer lets two presenters and a guest share the show. Choose the mic or mixer as the input in the GoCast studio.",
+          "link": "Going live from your browser"
+        },
+        "network": {
+          "q": "Will it work on the school network?",
+          "a": "Usually. The studio checks your connection before you go live and picks a bitrate the network can hold. If the check fails on the school network but works at home, ask your IT team to allow GoCast."
+        },
+        "music": {
+          "q": "Can students play music on the station?",
+          "a": "Only music you’re licensed to stream. A school’s music licence usually covers playing music in school, not streaming it online, and GoCast doesn’t provide one. Talk, news, interviews and music students made themselves are all fine."
+        },
+        "free": {
+          "q": "Is it free?",
+          "a": "Live shows are free: from any browser, for as long as you like, to up to 100 listeners at once, with no card. The station is on air while someone is live. Pro adds music and recorded shows between live ones, a weekly schedule, the player on your website and up to 1,000 listeners.",
+          "link": "Free and Pro side by side"
+        }
+      },
+      "closing": {
+        "title": "On air by lunchtime.",
+        "lead": "Create your school’s station in under a minute and go live from a classroom laptop. Free to start, no card."
+      },
+      "demo": {
+        "preview": "Preview · today’s lunchtime show",
+        "live": "Live from room 14",
+        "onAir": "On air",
+        "rundown": {
+          "intro": {
+            "item": "Intro and today’s weather",
+            "who": "Maya"
+          },
+          "news": {
+            "item": "Campus news: the new library hours",
+            "who": "Ethan"
+          },
+          "interview": {
+            "item": "Interview: the head of science",
+            "who": "Maya and Priya"
+          },
+          "sports": {
+            "item": "Sports results",
+            "who": "Jordan"
+          },
+          "requests": {
+            "item": "Requests from Year 9",
+            "who": "Priya"
+          },
+          "signoff": {
+            "item": "Sign-off",
+            "who": "Everyone"
+          }
+        }
+      }
+    },
+    "ai-radio": {
+      "meta": {
+        "title": "Start an AI Radio Station: AI Music On Air 24/7",
+        "description": "Turn your AI-generated music or shows into a radio station that plays around the clock. Every track levelled to the same loudness, no repeats until all have played."
+      },
+      "breadcrumbLabel": "Breadcrumb",
+      "breadcrumb": "For AI-generated stations",
+      "hero": {
+        "badge": "24/7 needs AutoDJ",
+        "title": "Your AI music, on air around the clock.",
+        "lead": "Generate the tracks, upload them in one go, and your station plays them day and night. Every track at the same loudness, and no repeats until the whole library has played.",
+        "secondary": "How the shuffle works →"
+      },
+      "cta": "Start your AI station",
+      "deck": {
+        "eyebrow": "The shuffle",
+        "title": "Hundreds of tracks, and none twice until all have played.",
+        "lead": "AI makes libraries big, and a big library on a bad shuffle still repeats. AutoDJ deals the playlist like a deck of cards: every track once per pass, then a fresh shuffle."
+      },
+      "steps": {
+        "eyebrow": "From generator to listener",
+        "title": "Three steps, then leave it on.",
+        "lead": "No server, no streaming software, no playlist scripts.",
+        "items": {
+          "make": {
+            "title": "Make the music",
+            "body": "Generate tracks, mixes or spoken shows in the AI tool you already use, and export them as audio files."
+          },
+          "drop": {
+            "title": "Drop them in",
+            "body": "Select or drag in dozens of files at once: MP3, WAV, FLAC and more, up to 300 MB a file. Titles come from each file’s tags."
+          },
+          "leave": {
+            "title": "Leave it on",
+            "body": "AutoDJ plays the library day and night, shuffled or in order, on a weekly schedule if you want one. One link for listeners."
+          }
+        }
+      },
+      "rights": {
+        "eyebrow": "The rights",
+        "tag": "Read this",
+        "title": "Made by AI still means someone’s terms.",
+        "body1": "Whether you can stream a generated track is set by the tool that made it, and many only allow it on a paid plan. Check before you upload. GoCast hosts your station; it doesn’t license what’s on it.",
+        "body2": "And no cloned voices of real people: our terms don’t allow impersonating anyone."
+      },
+      "faq": {
+        "eyebrow": "AI station questions",
+        "title": "Before you go 24/7.",
+        "lead": "What people running AI stations ask us first.",
+        "allowed": {
+          "q": "Am I allowed to stream AI-generated music?",
+          "a": "That depends on the tool that made it. Many AI music generators only grant commercial or streaming rights on their paid plans, and their terms change, so check what yours allows for the tracks you upload. GoCast hosts your station; it doesn’t license the music on it."
+        },
+        "volumes": {
+          "q": "My AI tracks are all at different volumes. Does that matter?",
+          "a": "No. GoCast measures every track’s loudness when you upload it and plays each one at the station’s level, so listeners don’t reach for the volume between songs. It’s one fixed adjustment per track, not compression, so nothing pumps or breathes."
+        },
+        "repeats": {
+          "q": "Will listeners hear the same track twice in a row?",
+          "a": "No. A shuffled playlist plays every track once before any repeats, and when it starts over, the first track is never the one that just played.",
+          "link": "Playlists and the rotation"
+        },
+        "voice": {
+          "q": "Can I use an AI voice for presenters or news?",
+          "a": "Yes, as long as it isn’t a copy of a real person’s voice. Our terms don’t allow impersonating another person, so use original or licensed synthetic voices. Telling listeners the station is AI-made, in its description, is good practice."
+        },
+        "howMany": {
+          "q": "How many tracks can I upload?",
+          "a": "On Pro, a 3 GB library: about 750 four-minute MP3s. Up to 300 MB a file, so hour-long generated mixes fit too.",
+          "link": "Uploading your music"
+        },
+        "free": {
+          "q": "Can I run an AI station on the free plan?",
+          "a": "Only while you’re there: on Free, the station plays what you queue in the browser studio and goes quiet when you close the tab. A station that plays on its own, around the clock, is what Pro’s AutoDJ is for.",
+          "link": "Free and Pro side by side"
+        }
+      },
+      "closing": {
+        "title": "Always on. Never the same twice.",
+        "lead": "Create your station in under a minute, upload your tracks with Pro, and leave it playing."
+      },
+      "demo": {
+        "preview": "Preview · an AI station, day 41",
+        "onAir": "On air · 24/7",
+        "now": "Now",
+        "genre": "AI-made synthwave",
+        "asUploaded": "As uploaded",
+        "onAirMeter": "On air",
+        "played": "{played} of {deck} played, no repeats yet"
+      },
+      "deckKey": {
+        "played": {
+          "title": "{count} played",
+          "body": "Spent for this pass. None of them comes back until the rest have played."
+        },
+        "onAir": {
+          "title": "{count} on air",
+          "body": "Dealt at random from what’s left, never the one that just played."
+        },
+        "toGo": {
+          "title": "{count} to go",
+          "body": "Then the deck reshuffles and a new pass begins."
+        }
+      }
+    },
+    "diaspora-radio": {
+      "meta": {
+        "title": "Diaspora Radio: Your Language, Heard Worldwide",
+        "description": "Start an online radio station for your community abroad, in your own language. Family back home and abroad tap one link, no app. Free to go live."
+      },
+      "breadcrumbLabel": "Breadcrumb",
+      "breadcrumb": "For diaspora & language radio",
+      "breadcrumbLd": "For diaspora and language radio",
+      "hero": {
+        "title": "Radio from home, in your own language, wherever you are.",
+        "lead": "Start a station for your community abroad: news, music, faith and talk in the language you grew up with. Family in five countries tap the same link, with no app to install. Free to go live.",
+        "secondary": "One show, six countries →"
+      },
+      "cta": "Start your community’s station",
+      "board": {
+        "eyebrow": "Wherever home went",
+        "title": "One show, heard in six countries at once.",
+        "lead": "A diaspora station is home, sent everywhere your community lives. Go live on Sunday evening in Lagos and it’s Sunday lunchtime in Houston, and every listener hears the same show at the same moment."
+      },
+      "language": {
+        "eyebrow": "Your language, end to end",
+        "title": "Everything listeners see and hear is yours.",
+        "lead": "Any language, any script, left to right or right to left. The one part in English is the dashboard you run the station from.",
+        "anyLanguage": "Any language",
+        "dashboard": "The dashboard",
+        "englishForNow": "English for now",
+        "items": {
+          "name": "Your station’s name",
+          "description": "Its description and artwork",
+          "shows": "Every show, every word on air",
+          "titles": "Track and show titles on the player"
+        }
+      },
+      "pro": {
+        "eyebrow": "Between live shows",
+        "title": "On air in every time zone.",
+        "body1": "When nobody’s live, AutoDJ plays your library on a weekly schedule set in your station’s time zone: morning music when it’s morning at home, the Friday sermon again on Saturday, songs from home all night.",
+        "body2": "And the audience page shows which countries your listeners are in, so you know where home has gone."
+      },
+      "faq": {
+        "eyebrow": "Community questions",
+        "title": "Before your first broadcast.",
+        "lead": "What diaspora and language stations ask us before they go on air.",
+        "language": {
+          "q": "Is GoCast in my language?",
+          "a": "Your station is: its name, description, shows and track titles can be in any language and any script, including right-to-left ones like Arabic, and that’s what listeners see. The dashboard you run it from is in English for now."
+        },
+        "app": {
+          "q": "Do my older relatives need an app?",
+          "a": "No. Send them the link on WhatsApp or by text, and it opens the player in their phone’s browser. They press play. There’s no account to make and nothing to install."
+        },
+        "home": {
+          "q": "Can people back home listen?",
+          "a": "Yes, anywhere GoCast isn’t blocked: your station is on the open web, and on Pro the audience page shows which countries your listeners are in. GoCast doesn’t get around blocks or hide who runs a station."
+        },
+        "timezone": {
+          "q": "Which time zone does the schedule use?",
+          "a": "Your station’s, which you choose: home time, or the city where most of your listeners live. AutoDJ slots start at that time in that time zone, daylight saving included (Pro).",
+          "link": "Scheduling by time"
+        },
+        "music": {
+          "q": "Can we play music from home?",
+          "a": "Yes, with a licence that covers it. Streaming other people’s music online usually needs a licence for the countries your listeners are in, and GoCast doesn’t provide one. Talk, news, religious programmes, interviews and music the artists have cleared need nothing extra."
+        },
+        "free": {
+          "q": "Is it free?",
+          "a": "Going live is free: from any browser, for as long as you like, to up to 100 listeners at once, with no card. The station is on air while you’re live. Pro adds AutoDJ and a schedule, listeners by country, the player on your website and up to 1,000 listeners.",
+          "link": "Free and Pro side by side"
+        }
+      },
+      "closing": {
+        "title": "Home, on one link.",
+        "lead": "Create your community’s station in under a minute and go live from your browser. Free to start, no card."
+      },
+      "boardDemo": {
+        "show": "Lagos Sunday Live",
+        "stationTime": "Station time {time} WAT",
+        "listeningIn": "Listening in",
+        "localTime": "Local time",
+        "share": "Share",
+        "day": "Sun",
+        "caption": "One show, six countries. Shares like these come from the audience page, which Pro keeps for 90 days.",
+        "rows": {
+          "ng": {
+            "country": "Nigeria",
+            "note": "Home"
+          },
+          "uk": {
+            "country": "United Kingdom"
+          },
+          "us": {
+            "country": "United States",
+            "note": "Houston"
+          },
+          "ca": {
+            "country": "Canada",
+            "note": "Toronto"
+          },
+          "ie": {
+            "country": "Ireland"
+          },
+          "ae": {
+            "country": "UAE",
+            "note": "Dubai"
+          }
+        }
+      },
+      "demo": {
+        "preview": "Preview · five stations, five languages",
+        "live": "Live",
+        "broadcastingFrom": "Broadcasting from {city}",
+        "from": {
+          "london": "London",
+          "berlin": "Berlin",
+          "toronto": "Toronto",
+          "minneapolis": "Minneapolis",
+          "dubai": "Dubai"
+        }
+      }
+    },
+    "mosques": {
+      "meta": {
+        "title": "Mosque Radio: Stream the Khutbah and Quran Live",
+        "description": "Stream the Friday khutbah, lessons and taraweeh live from your mosque, free. With Pro, Quran recitation plays between them. Listeners tap one link, no app."
+      },
+      "breadcrumbLabel": "Breadcrumb",
+      "breadcrumb": "For mosques",
+      "hero": {
+        "title": "The khutbah, heard in every home.",
+        "lead": "Stream the Friday khutbah, lessons and taraweeh live from your mosque’s sound system. Between them, your station can play Quran recitation. Listeners tap one link on any phone. Free to go live.",
+        "secondary": "See a Friday →"
+      },
+      "cta": "Start your mosque’s station",
+      "friday": {
+        "eyebrow": "A Friday at Al-Noor",
+        "title": "Live when the imam speaks. Recitation in between.",
+        "lead": "The mosque goes live after Fajr, for Jumu’ah and for the lesson after Isha. The rest of the day, the station plays recitation from its own library, so there’s always something to come back to.",
+        "freeKey": "the live moments",
+        "proKey": "the recitation between them"
+      },
+      "who": {
+        "eyebrow": "For those who can’t come",
+        "title": "The mosque, wherever your community is.",
+        "items": {
+          "elderly": {
+            "who": "The elderly and the sick",
+            "how": "who can’t make it to the mosque, but can hear the khutbah at home as it’s given."
+          },
+          "sisters": {
+            "who": "Sisters at home with children",
+            "how": "who want the weekly lesson without missing it."
+          },
+          "workers": {
+            "who": "Workers and travellers",
+            "how": "listening from a shift, a car or another city."
+          },
+          "families": {
+            "who": "Families who moved away",
+            "how": "who still hear their home mosque, from another city or another country."
+          }
+        }
+      },
+      "ramadan": {
+        "eyebrow": "Ramadan",
+        "title": "Taraweeh, every night of the month.",
+        "body1": "Go live each night from the mosque and stay live for as long as the prayer lasts. There’s no time limit on a live broadcast, on Free too. Keep the laptop plugged in and the tab open.",
+        "body2": "Share the link before the month begins, so families know where to listen from the first night."
+      },
+      "faq": {
+        "eyebrow": "Questions from mosques",
+        "title": "Before the first Jumu’ah.",
+        "lead": "What mosques ask us before they go on air.",
+        "adhan": {
+          "q": "Can the station play the adhan at each prayer time?",
+          "a": "Not by itself. Prayer times change every day, and GoCast’s schedule repeats each week, so it can’t follow them. Most mosques go live for the adhan from the mosque’s own sound system, the same way as the khutbah."
+        },
+        "recitation": {
+          "q": "Can we play Quran recitation all day?",
+          "a": "Yes, on Pro. Upload recitations to your library and AutoDJ plays them whenever nobody is live, in order or shuffled, on a weekly schedule if you want one. Recordings belong to whoever made them, so use your imam’s own recitations or ones you have permission to stream.",
+          "link": "Uploading audio"
+        },
+        "soundSystem": {
+          "q": "Can we stream from the mosque’s sound system?",
+          "a": "Yes. Connect the sound system’s output to a laptop, usually through a small USB audio interface, and choose it as the input in the GoCast studio. Listeners hear the minbar microphone exactly as the mosque does.",
+          "link": "Going live from your browser"
+        },
+        "taraweeh": {
+          "q": "Will a long taraweeh be cut off?",
+          "a": "No. A live broadcast runs as long as the GoCast tab stays open on the laptop, with no time limit, on Free too. Keep the laptop plugged in and stop it from going to sleep."
+        },
+        "arabic": {
+          "q": "Can the station name and titles be in Arabic?",
+          "a": "Yes. The station’s name, description and the titles on the player can be in Arabic, or any language, and that’s what listeners see. The dashboard you run the station from is in English for now."
+        },
+        "free": {
+          "q": "Is it free?",
+          "a": "Live is free: the khutbah, lessons and taraweeh from any browser, to up to 100 listeners at once, with no card. The station is on air while you’re live. Pro adds recitation between live times, a weekly schedule, the player on your mosque’s website and up to 1,000 listeners.",
+          "link": "Free and Pro side by side"
+        }
+      },
+      "closing": {
+        "title": "This Friday, in every home.",
+        "lead": "Create your mosque’s station in under a minute and go live from the sound system. Free to start, no card."
+      },
+      "ribbon": {
+        "band": "Recitation · AutoDJ",
+        "sub": "{sub} · Free",
+        "live": {
+          "fajr": {
+            "label": "After Fajr",
+            "sub": "Morning reminder"
+          },
+          "jumuah": {
+            "label": "Jumu’ah",
+            "sub": "Khutbah, live"
+          },
+          "isha": {
+            "label": "After Isha",
+            "sub": "Weekly lesson"
+          }
+        }
+      },
+      "demo": {
+        "preview": "Preview · Friday at Al-Noor",
+        "live": "Live",
+        "recitation": "Recitation · AutoDJ",
+        "friday": {
+          "kahf": {
+            "title": "Surah Al-Kahf",
+            "by": "Recited by Imam Yusuf"
+          },
+          "khutbah": {
+            "title": "Jumu’ah khutbah",
+            "by": "Imam Yusuf, live from the minbar"
+          },
+          "yasin": {
+            "title": "Surah Yasin",
+            "by": "Recited by Imam Yusuf"
+          }
+        }
+      }
+    },
+    "djs": {
+      "meta": {
+        "title": "Online Radio for DJs: Stream Your Live Sets",
+        "description": "Stream live DJ sets to anyone with a link, from your browser or from Mixxx. Free to go live; Pro replays your mixes when you're off the decks."
+      },
+      "breadcrumbLabel": "Breadcrumb",
+      "breadcrumb": "For DJs",
+      "hero": {
+        "title": "Your DJ set, live on your own station.",
+        "lead": "Plug your mixer into your laptop and go live from the browser, or connect Mixxx. Listeners tap one link and hear the set as you play it, with each track’s name on the player."
+      },
+      "cta": "Start your DJ station free",
+      "ways": {
+        "eyebrow": "Two ways on air",
+        "title": "From the browser, or from your DJ software.",
+        "lead": "Start with the gear on your desk and a browser tab. When you want your own software in charge, connect it straight to your station.",
+        "browser": {
+          "label": "Way 01",
+          "title": "Your mixer, into the browser",
+          "body": "Run the mixer’s record out into your computer and pick it as the input in the GoCast studio. No encoder to configure. Talk over the mix on the same input, or queue a few files for the gaps."
+        },
+        "encoder": {
+          "label": "Way 02",
+          "title": "Mixxx, BUTT or any Icecast encoder",
+          "body": "Paste three values from your Go live page and your software broadcasts directly to your station, with track titles updating on the player as you mix."
+        }
+      },
+      "mixes": {
+        "eyebrow": "Between sets",
+        "title": "Your mixes keep playing when you stop.",
+        "lead": "Upload your recorded sets and AutoDJ plays them whenever you’re not live. Give each one a weekly slot, so the Friday set replays on Sunday. Go live and you take over; stop and the crate picks back up.",
+        "link": "How scheduling works →"
+      },
+      "licensing": {
+        "eyebrow": "The honest part",
+        "title": "About the music you play.",
+        "p1": "GoCast hosts your station. It doesn’t license the music on it. Playing other people’s records to an online audience usually needs a licence covering the countries your listeners are in, and arranging it is up to you.",
+        "p2": "Playing your own productions, or tracks the artist has cleared for streaming? Then there’s nothing to arrange."
+      },
+      "faq": {
+        "eyebrow": "DJ questions",
+        "title": "Before your first set.",
+        "lead": "What DJs ask us before they go live for the first time.",
+        "noSoftware": {
+          "q": "Can I stream a DJ set without any broadcasting software?",
+          "a": "Yes, on Free. Connect your mixer’s record or booth output to your computer, through an audio interface or the line-in, then open the GoCast studio in your browser and choose that input. The studio takes it in stereo with the voice-call filters switched off, so the music isn’t squashed.",
+          "link": "How to go live from your browser"
+        },
+        "serato": {
+          "q": "Does it work with Serato or rekordbox?",
+          "a": "Neither broadcasts on its own, but you can still stream what they play. Route their output to a virtual audio cable, such as BlackHole on a Mac or VB-Cable on Windows, and choose that cable as the input in the GoCast studio. Or run your mixer’s output into the computer as above."
+        },
+        "mixxx": {
+          "q": "Can I broadcast straight from Mixxx or BUTT?",
+          "a": "Yes, on Pro. Your station accepts any software that can broadcast to an Icecast server: Mixxx, BUTT, RadioDJ and most others. Paste the server, port, mount and password from your Go live page and you’re on air, with Mixxx sending each track’s title to your player.",
+          "link": "Connecting BUTT or Mixxx"
+        },
+        "quality": {
+          "q": "What sound quality do listeners get?",
+          "a": "Listeners hear your set in 128 kbps stereo. From the browser studio GoCast checks your upload speed before you go live and steps the bitrate down if your connection can’t hold 128 kbps, so the set doesn’t stutter."
+        },
+        "oldMixes": {
+          "q": "Can my station play my old mixes when I’m not live?",
+          "a": "Yes, on Pro. Upload your recorded sets, up to 300 MB each, and AutoDJ plays them when you’re off the decks. Put them on a weekly schedule, so last Friday’s set replays on Sunday evening, and go live at any time to take over.",
+          "link": "Uploading your music"
+        },
+        "licence": {
+          "q": "Do I need a licence to stream my DJ sets?",
+          "a": "Usually, yes, and it’s yours to arrange. Playing other people’s records to an online audience needs licences that cover the countries your listeners are in. GoCast hosts your station; it doesn’t license the music you play. If you only play your own productions, or music you have permission to stream, you don’t need one."
+        },
+        "listeners": {
+          "q": "How many people can listen at once?",
+          "a": "Up to 100 at the same time on Free, and up to 1,000 on Pro. Listeners don’t need an app or an account: your link opens the player in any browser.",
+          "link": "Free and Pro side by side"
+        }
+      },
+      "closing": {
+        "title": "Drop the first track tonight.",
+        "lead": "Create your station in under a minute and go live from your browser. Free to start, no card."
+      },
+      "demo": {
+        "preview": "Preview · what your listeners see",
+        "show": "Nadia K — Friday Night Live",
+        "now": "Now: {track}",
+        "liveMix": "Live mix",
+        "onAir": "{clock} on air"
+      },
+      "pictures": {
+        "input": "Input",
+        "stereo": "Stereo, no voice filters",
+        "connected": "Mixxx connected",
+        "playing": "▶ Playing",
+        "slots": {
+          "fri": "Fri 22:00",
+          "sun": "Sun 18:00",
+          "wed": "Wed 20:00",
+          "rotation": "Rotation"
+        }
+      }
+    },
+    "news": {
+      "meta": {
+        "title": "News Radio Station: Bulletins on the Hour",
+        "description": "Run an online news radio station: bulletins on the hour, music and talk between, and breaking news live from any browser. Listeners need no app."
+      },
+      "breadcrumbLabel": "Breadcrumb",
+      "breadcrumb": "For news",
+      "hero": {
+        "title": "The news on the hour. Breaking news in seconds.",
+        "lead": "A radio station for your newsroom: bulletins that start on the dot, music and talk between them, and a browser tab that puts you on air the moment a story breaks. Listeners tap one link, anywhere.",
+        "secondary": "See the hour →"
+      },
+      "cta": "Start your news station",
+      "hour": {
+        "eyebrow": "The news hour",
+        "title": "Draw your hour once. The station keeps it.",
+        "lead": "Radio newsrooms plan the hour as a clock. On GoCast the bulletins are slots that start on time, everything else plays around them, and a live voice can take over at any minute."
+      },
+      "breaking": {
+        "eyebrow": "Breaking news",
+        "title": "On air from wherever the story is.",
+        "p1": "Open your station in a browser, on the newsroom laptop or your phone at the scene, and press Go live. GoCast checks your connection first and sends at a bitrate it can hold, so a weak signal doesn’t drop you mid-sentence.",
+        "p2": "Your listeners don’t change a thing. The same link they already have plays you live, and on Pro the station goes back to its schedule when you finish."
+      },
+      "features": {
+        "eyebrow": "For newsrooms",
+        "title": "Built to be found and heard.",
+        "lead": "What independent and local newsrooms use most. Two are free on every station; two come with Pro.",
+        "items": {
+          "heard": {
+            "title": "Heard wherever your readers are",
+            "body": "One link opens the player in any browser, on any phone. No app, no account, nothing for listeners to install."
+          },
+          "told": {
+            "title": "Listeners told when you’re live",
+            "body": "Off air, your player page lets listeners leave an email, and they hear from us when you next go live."
+          },
+          "embed": {
+            "title": "The player on your news site",
+            "body": "Embed the live player on your homepage or above an article with one copied snippet."
+          },
+          "where": {
+            "title": "Know where your audience is",
+            "body": "Ninety days of listener history by day and by country. The live count and all-time peak are free on every plan."
+          }
+        }
+      },
+      "faq": {
+        "eyebrow": "Newsroom questions",
+        "title": "Before your first bulletin.",
+        "lead": "What newsrooms ask us before they go on air.",
+        "onTheHour": {
+          "q": "Will the news really start on the hour?",
+          "a": "Yes, when AutoDJ is on air and the slot is set to start exactly on time (Pro). Before the hour, AutoDJ only picks songs that finish in time; if none fits, it fades the last one out. It never starts late, and at most 20 seconds early rather than play a few seconds of a song. If you’re live at that moment, your live show carries on; the bulletin never interrupts you.",
+          "link": "Scheduling by time"
+        },
+        "everyHour": {
+          "q": "How do I play a recorded bulletin every hour?",
+          "a": "Put your bulletin in a playlist of its own and add a slot for it at each hour you want, set to start exactly on time. Make each slot as long as the bulletin: a slot longer than the only recording in it plays it again. When you record a new bulletin, upload it and remove the old one.",
+          "link": "Playlists and the rotation"
+        },
+        "phone": {
+          "q": "Can I go live with breaking news from my phone?",
+          "a": "Yes. Open your station in the phone’s browser and go live, with nothing to install. Keep the studio on screen with the display on: phones pause a browser tab you switch away from, and a paused tab can’t send audio.",
+          "link": "Broadcasting from your phone"
+        },
+        "free": {
+          "q": "Is it free?",
+          "a": "Going live is free: from a browser, for as long as you like, to up to 100 listeners at once, with no card. The station is on air while you are live. Pro adds AutoDJ, on-time bulletins, the player on your site, listener history by country and up to 1,000 listeners.",
+          "link": "Free and Pro side by side"
+        },
+        "abroad": {
+          "q": "Can people listen from another country?",
+          "a": "Yes. Your station is on the open web, so anyone with the link can listen from anywhere it isn’t blocked, and on Pro your audience page shows which countries they’re in. GoCast doesn’t hide who runs a station or get around blocks; if that matters for your reporting, plan for it separately."
+        },
+        "music": {
+          "q": "Can we play music between bulletins?",
+          "a": "You can, with the licence for it. Playing other people’s music online usually needs a licence for the countries your listeners are in, and GoCast doesn’t provide one. Talk, interviews, your own features and music you’re cleared to stream need nothing extra."
+        }
+      },
+      "closing": {
+        "title": "Your first bulletin, today.",
+        "lead": "Create your news station in under a minute and go live from your browser. Free to start, no card."
+      },
+      "clock": {
+        "svgTitle": "An hour on a news station: news at the top of the hour and headlines at half past, both on time, music and talk in between, and breaking news live at any minute.",
+        "oneHour": "One hour",
+        "bulletins": {
+          "title": ":00 News and :30 Headlines",
+          "tag": "On time · Pro",
+          "body": "Recorded bulletins in slots set to start exactly on time. AutoDJ picks songs that end before the hour, or fades the last one out, so the news starts on the dot."
+        },
+        "between": {
+          "title": "Everything in between",
+          "body": "Music, features and repeats from your library, on a weekly schedule."
+        },
+        "breaking": {
+          "title": "Breaking news, any minute",
+          "tag": "Live · Free",
+          "body": "Go live from a browser, on a laptop or a phone, and you take over the station within seconds. On Pro, the hour carries on when you finish."
+        }
+      },
+      "demo": {
+        "preview": "Preview · the top of the hour",
+        "stationTime": "Station time",
+        "onTime": "On time",
+        "newsIn": "News in {seconds}s",
+        "newsAt": "News at 14:00",
+        "music": "Afternoon music",
+        "bulletinBy": "Recorded bulletin, read by Sam",
+        "endsInTime": "Ends in time for the bulletin",
+        "slotNote": "A slot set to start exactly on time"
+      }
+    },
+    "musicians": {
+      "meta": {
+        "title": "Radio Station for Musicians and Labels",
+        "description": "Turn your catalogue into a radio station of your own. Premiere a release live for free, then keep your music on air around the clock with Pro."
+      },
+      "breadcrumbLabel": "Breadcrumb",
+      "breadcrumb": "For musicians & labels",
+      "breadcrumbLd": "For musicians and labels",
+      "hero": {
+        "title": "A radio station that plays only your music.",
+        "lead": "Premiere a release live from your browser, then let your albums, singles and demos play around the clock. One link for fans, no app to install, and your name on every track.",
+        "secondary": "See how artists use it →"
+      },
+      "cta": "Start your station free",
+      "rows": {
+        "premiere": {
+          "eyebrow": "Release night",
+          "title": "Premiere it live, and talk between the tracks.",
+          "body": "Go live from your browser, queue the new record and hold to talk between songs: the story behind each one, a thank-you, a shout-out to whoever’s listening. Share the link the week before and listeners can ask to be told when you start."
+        },
+        "catalogue": {
+          "eyebrow": "Every other night",
+          "title": "Your whole catalogue, on air all the time.",
+          "body": "Upload albums, singles, demos and live recordings, and AutoDJ plays them when you’re not there. Shuffle a playlist and every track plays once before any repeats; play an album in order on Sunday nights. Go live whenever you like and you take over."
+        },
+        "listeners": {
+          "eyebrow": "Who’s listening",
+          "title": "See where your listeners are.",
+          "body": "Ninety days of listening by day and by country, so you know where your music travels before you plan a tour or a release. The live count and all-time peak are free on every plan."
+        }
+      },
+      "rights": {
+        "eyebrow": "Your rights",
+        "title": "Your music, your call.",
+        "p1": "If you wrote it, recorded it and still own it, you can stream it: there’s nothing to license. That’s what makes a station of your own catalogue so simple.",
+        "p2": "Signed to a label, or a member of a collecting society? Check what they allow first, since some license streaming even when the writer does it. GoCast hosts your station; the rights stay with whoever holds them."
+      },
+      "faq": {
+        "eyebrow": "Artist questions",
+        "title": "Before you upload.",
+        "lead": "What musicians and labels ask us before they start a station.",
+        "licence": {
+          "q": "Do I need a licence to stream my own music?",
+          "a": "Not if you wrote and recorded it and still hold the rights. If you’ve signed your recordings to a label, or your songs’ performing rights to a collecting society (PRS, ASCAP, BMI, GEMA and others), check what they allow: some ask for a licence even when the writer streams their own songs. Covers and other people’s tracks need a licence for the countries your listeners are in, and GoCast doesn’t provide one."
+        },
+        "premiere": {
+          "q": "Can I premiere a new release for free?",
+          "a": "Yes. On Free you go live from your browser, drop the tracks into the studio’s queue and hold to talk between them, to up to 100 listeners at once. Listeners can leave their email on your player page beforehand and get a message when you go live.",
+          "link": "Using the studio"
+        },
+        "titles": {
+          "q": "Will my song titles and artist name show on the player?",
+          "a": "Yes. When you upload, GoCast reads the title and artist from each file’s tags, and you can edit them in your library. The player shows the track that’s playing alongside your station’s artwork.",
+          "link": "Uploading your music"
+        },
+        "howMuch": {
+          "q": "How much music can I upload?",
+          "a": "On Pro, a 3 GB library: about 750 four-minute songs as MP3. MP3, M4A, AAC, FLAC, OGG and WAV all work, up to 300 MB a file, so full live recordings fit too. Lossless files are bigger, so they fill the library faster."
+        },
+        "label": {
+          "q": "Can a label run one station for all its artists?",
+          "a": "Yes. Give each artist or release a playlist, shuffle some and play others in order, and put them on a weekly schedule: a different artist each evening, a new release on repeat at the weekend.",
+          "link": "Scheduling playlists by time"
+        },
+        "download": {
+          "q": "Can listeners download my tracks?",
+          "a": "No. Your player streams the station live, like radio: there is no download button and no track list to pick from. Listeners hear what’s on air, in the order your station plays it."
+        }
+      },
+      "closing": {
+        "title": "Your music, on air tonight.",
+        "lead": "Create your station in under a minute and premiere something live from your browser. Free to start, no card."
+      },
+      "playlists": {
+        "album": "Low Tide",
+        "albumFull": "Low Tide (album)",
+        "singles": "Singles",
+        "demos": "Demos & B-sides",
+        "crypt": "Live at The Crypt"
+      },
+      "demo": {
+        "preview": "Preview · your station, between releases",
+        "onAir": "On air",
+        "from": "Hollow Pines · from <release></release>",
+        "played": "{played} of {deck} played, no repeats yet"
+      },
+      "pictures": {
+        "premiere": "Live · album premiere",
+        "premiereTime": "Fri 20:00",
+        "playing": "Playing",
+        "next": "Next",
+        "holdToTalk": "Hold to talk",
+        "tracks": "{count} tracks",
+        "inOrder": "In order",
+        "shuffle": "Shuffle",
+        "sundays": "Sundays 20:00",
+        "startToFinish": "The album, start to finish",
+        "byCountry": "Listeners by country",
+        "last90": "Last 90 days",
+        "countries": {
+          "gb": "United Kingdom",
+          "us": "United States",
+          "de": "Germany",
+          "br": "Brazil",
+          "jp": "Japan"
+        }
+      }
+    },
+    "community-radio": {
+      "meta": {
+        "title": "Community Radio Station: Many Presenters, One Link",
+        "description": "Start an online community radio station. Presenters go live from their own laptops, one after another; recorded shows play on time with Pro. Free to start."
+      },
+      "breadcrumbLabel": "Breadcrumb",
+      "breadcrumb": "For community radio",
+      "hero": {
+        "title": "Your neighbourhood’s radio station, run by your neighbours.",
+        "lead": "Every presenter goes live from their own laptop, one show after another, on one station with one link. No studio, no transmitter, no software to install. Free to start.",
+        "secondary": "See an evening →"
+      },
+      "cta": "Start your community station",
+      "evening": {
+        "eyebrow": "An evening on Eastside",
+        "title": "Five voices, one station, no studio.",
+        "lead": "Community radio is a relay. Each presenter takes the station, does their show from wherever they are and hands it on. Recorded shows and local music keep it going when nobody’s live."
+      },
+      "handover": {
+        "eyebrow": "The handover",
+        "title": "The next presenter’s page knows when it’s their turn.",
+        "lead": "Your station takes one live voice at a time. If the next presenter opens Go live early, it tells them someone is on air, then opens up by itself the moment that show ends. Nobody is cut off, and nobody has to text the person before them."
+      },
+      "points": {
+        "eyebrow": "What community stations use",
+        "title": "Made for volunteers.",
+        "lead": "The three things community stations on GoCast rely on.",
+        "items": {
+          "studio": {
+            "title": "No studio to book",
+            "body": "Each presenter broadcasts from wherever they are: a kitchen, a school hall, the community centre. A laptop and a mic is a studio."
+          },
+          "recorded": {
+            "title": "Recorded shows, on time",
+            "body": "Volunteers who can’t be live upload their show and it plays in its own slot, starting on the dot. Music from local bands fills the gaps."
+          },
+          "website": {
+            "title": "On your group’s website",
+            "body": "Put the live player on your website so neighbours can press play where they already read your news."
+          }
+        }
+      },
+      "faq": {
+        "eyebrow": "Questions from community groups",
+        "title": "Before your first show.",
+        "lead": "What community groups ask us before they go on air.",
+        "logins": {
+          "q": "Can each presenter have their own login?",
+          "a": "Not yet. Today a station has one account, and presenters sign in to it from their own computer. Whoever holds the account is responsible for everything that goes out on it, so share the login only with people you trust, and change the password when a presenter leaves."
+        },
+        "twoAtOnce": {
+          "q": "What happens if two presenters try to go live at once?",
+          "a": "The station takes one live voice at a time. The second presenter’s Go live page says the station is already live, and it turns back into the normal Go live screen by itself as soon as the first show ends. Nobody gets cut off mid-sentence."
+        },
+        "recorded": {
+          "q": "Can volunteers record their show and have it play later?",
+          "a": "Yes, on Pro. Upload the recording, put it in a playlist of its own and give it a weekly slot set to start exactly on time. Going live always takes over from a recorded show, so a presenter can still jump in.",
+          "link": "Scheduling by time"
+        },
+        "schedule": {
+          "q": "Can listeners see our programme schedule?",
+          "a": "Not on the GoCast player: it shows what’s on air now. Put your weekly line-up on your website or social pages next to the station link. Listeners can also leave their email on the player to hear when you’re next live."
+        },
+        "free": {
+          "q": "Is it free?",
+          "a": "Going live is free, from any browser, for as long as you like, to up to 100 listeners at once, with no card. The station is on air while someone is live. Pro adds recorded shows on a schedule, music between shows, the player on your website and up to 1,000 listeners.",
+          "link": "Free and Pro side by side"
+        },
+        "music": {
+          "q": "Can we play music on our station?",
+          "a": "You can, with the right licence. Playing other people’s music online usually needs a licence for the countries your listeners are in, and GoCast doesn’t provide one. Talk, local news, interviews, and music from local bands who’ve said yes need nothing extra."
+        }
+      },
+      "closing": {
+        "title": "Your first show, this week.",
+        "lead": "Create your community station in under a minute and go live from a browser. Free to start, no card."
+      },
+      "people": {
+        "amira": {
+          "who": "Amira",
+          "show": "Kitchen Table Talk"
+        },
+        "youth": {
+          "who": "Youth Hour",
+          "show": "Four students, one mic"
+        },
+        "tom": {
+          "who": "Tom",
+          "show": "The Folk Show"
+        },
+        "joy": {
+          "who": "Joy",
+          "show": "Eastside Tonight"
+        },
+        "overnight": {
+          "who": "Overnight",
+          "show": "Local bands"
+        }
+      },
+      "demo": {
+        "preview": "Preview · one evening on Eastside",
+        "liveNow": "Live now",
+        "recorded": "On air · recorded",
+        "next": "Next",
+        "where": {
+          "amira": "Live from her kitchen",
+          "youth": "Live from the school hall",
+          "tom": "Recorded on Tuesday",
+          "joy": "Live from the community centre"
+        }
+      },
+      "pictures": {
+        "live": "Live",
+        "recorded": "Recorded",
+        "relay": {
+          "amira": "From home",
+          "youth": "From the school hall",
+          "tom": "Recorded Tuesday, plays on time",
+          "joy": "From the community centre",
+          "overnight": "From the station’s library"
+        },
+        "handover": {
+          "laptop": "Youth Hour’s laptop · {time}",
+          "stillOnAir": "Amira is still on air from home. The station takes one source at a time.",
+          "waiting": "Waiting for the show to end",
+          "signedOff": "Amira has signed off",
+          "changed": "The page changed by itself: no refresh, no phone call."
+        }
+      }
+    },
+    "fm-simulcast": {
+      "meta": {
+        "title": "Stream Your FM Station Online, with a Backup",
+        "description": "Put your FM or AM station online: connect your encoder, get a player page, a stream URL for TuneIn and Sonos, and AutoDJ as backup if the feed drops. Pro."
+      },
+      "breadcrumbLabel": "Breadcrumb",
+      "breadcrumb": "For FM stations",
+      "hero": {
+        "title": "Your FM station, online, with a backup.",
+        "lead": "Connect the encoder you already have and your programme reaches listeners beyond the transmitter: a player page, your website, TuneIn and Sonos. If the feed drops, AutoDJ keeps the stream going until it’s back.",
+        "proNote": "Connecting an encoder is a <pro>Pro</pro> feature, and so is everything on this page except the player page.",
+        "secondary": "See pricing →"
+      },
+      "cta": "Get Pro",
+      "chain": {
+        "eyebrow": "The signal chain",
+        "title": "One more output from the desk you already run.",
+        "lead": "Your studio keeps feeding the transmitter. A second feed goes from your encoder to GoCast, which turns it into a stream every listener can reach.",
+        "studio": {
+          "k": "Your studio",
+          "v": "Desk, playout, processing"
+        },
+        "encoder": {
+          "k": "Your encoder",
+          "v": "BUTT, RadioDJ, SAM, ffmpeg…"
+        },
+        "gocast": {
+          "k": "GoCast",
+          "v": "Takes the feed, 128 kbps stereo out"
+        },
+        "playerPage": {
+          "k": "Your player page",
+          "v": "One link, any browser"
+        },
+        "website": {
+          "k": "Your website",
+          "v": "The embedded player"
+        },
+        "apps": {
+          "k": "Radio apps",
+          "v": "TuneIn, Sonos, VLC via your stream URL"
+        }
+      },
+      "backup": {
+        "eyebrow": "When the feed drops",
+        "title": "Your stream doesn’t go silent.",
+        "p1": "Encoders crash and studio internet drops. When your feed stops, the station switches to AutoDJ and plays from your library: idents, a promo, music you’re licensed for. Online listeners hear the station, not dead air.",
+        "p2": "When the encoder reconnects, the FM feed takes over again by itself. Nobody has to press anything."
+      },
+      "features": {
+        "eyebrow": "What comes with it",
+        "title": "Everything a station expects online.",
+        "lead": "All of it part of Pro.",
+        "items": {
+          "url": {
+            "title": "A stream URL of your own",
+            "body": "A public Icecast URL for TuneIn, Sonos, VLC and the radio directories that take one."
+          },
+          "embed": {
+            "title": "The player on your website",
+            "body": "Embed the live player on your station’s site with one copied snippet."
+          },
+          "listeners": {
+            "title": "1,000 listeners at once",
+            "body": "Room for a busy morning show. Need more? Our Custom plan has no listener cap."
+          },
+          "countries": {
+            "title": "Listeners by country",
+            "body": "Ninety days of online listening by day and country, next to the live count and all-time peak."
+          },
+          "nowPlaying": {
+            "title": "Now playing, from your playout",
+            "body": "If your encoder sends track titles, they appear on your player as each one starts."
+          }
+        }
+      },
+      "faq": {
+        "eyebrow": "Station questions",
+        "title": "Before you connect.",
+        "lead": "What FM and AM stations ask us before they simulcast.",
+        "encoders": {
+          "q": "Which encoders work?",
+          "a": "Anything that can stream to an Icecast 2 server: BUTT, RadioDJ, SAM Broadcaster, Mixxx, Audio Hijack, ffmpeg and most others. Paste the server, port, mount and password from your Go live page.",
+          "link": "Connecting your encoder"
+        },
+        "drops": {
+          "q": "What happens if our encoder or internet drops?",
+          "a": "Your station switches to AutoDJ and plays from your library, so online listeners hear music instead of silence. When the encoder reconnects, the FM feed takes over again by itself. Upload a playlist of station idents and music you’re licensed to stream so the backup sounds like you."
+        },
+        "allDay": {
+          "q": "Can we stream 24 hours a day?",
+          "a": "Yes. Leave the encoder connected and the station carries your programme around the clock. There’s no limit on hours and no bandwidth bill."
+        },
+        "licence": {
+          "q": "Does our FM licence cover streaming online?",
+          "a": "Often not. In many countries the music licences for broadcasting and for streaming are separate, and online listeners can be anywhere. Check with your licensing bodies before you simulcast. GoCast hosts your stream; it doesn’t license the music on it."
+        },
+        "same": {
+          "q": "Will online listeners hear exactly what's on FM?",
+          "a": "Yes, the same programme, about 15 to 20 seconds behind the radio, as with most online streams. Listeners get 128 kbps stereo in any browser, with no app to install."
+        },
+        "try": {
+          "q": "Can we try it before paying?",
+          "a": "Connecting an encoder is part of Pro. On Free you can still put the station online from a browser: run the desk’s output into a computer, choose it as the input in the GoCast studio and keep the tab open. It’s a fair test of how your audience finds you before you move to an encoder.",
+          "link": "Free and Pro side by side"
+        }
+      },
+      "closing": {
+        "title": "Beyond the transmitter.",
+        "lead": "Create your station, move to Pro and connect your encoder. Your listeners get one link that works anywhere."
+      },
+      "demo": {
+        "preview": "Preview · your simulcast, with a backup",
+        "online": "<count></count> online",
+        "transmitter": "FM transmitter",
+        "show": "Morning Show with Dee",
+        "onAir": "On air",
+        "encoder": "Encoder → GoCast",
+        "disconnected": "Disconnected",
+        "connected": "Connected",
+        "reconnecting": "Reconnecting…",
+        "up": "Up {time}",
+        "hear": "Online listeners hear",
+        "backup": "Backup: Coastline Classics",
+        "fromFm": "From FM"
+      }
+    }
+  },
+  "Blog": {
+    "index": {
+      "metaTitle": "Blog",
+      "metaDescription": "Guides, comparisons, and notes on internet radio.",
+      "title": "Blog",
+      "lead": "Notes on internet radio — guides, comparisons, and what we learned building a station that never signs off.",
+      "read": "Read the article"
+    },
+    "article": {
+      "all": "All articles",
+      "updated": "Updated",
+      "more": "More from the blog",
+      "railTitle": "Ready to start your station?",
+      "railLead": "Free forever. Live in 60 seconds.",
+      "railCta": "Create a free station"
+    }
+  },
+  "Help": {
+    "index": {
+      "metaTitle": "Help — GoCast",
+      "metaDescription": "How to set up your station, go live from a browser or from BUTT and Mixxx, run AutoDJ on a schedule, and fix the things that most often go wrong.",
+      "ogTitle": "GoCast Help",
+      "ogDescription": "Guides for setting up your station, broadcasting, AutoDJ scheduling and troubleshooting.",
+      "title": "Help",
+      "lead": "Short answers to the things people actually ask. If none of these cover it, <email>email us</email> — a real person reads it.",
+      "blogTitle": "Looking for the longer reads?",
+      "blogLead": "The <blog>blog</blog> covers what internet radio costs, how the licensing works, and how the whole thing fits together — the background these pages assume."
+    },
+    "article": {
+      "metaTitle": "{title} — GoCast Help",
+      "crumbHome": "Home",
+      "all": "All help articles",
+      "needsPro": "This one needs Pro. <link>What that includes</link>.",
+      "relatedLabel": "Related articles",
+      "readNext": "Read next",
+      "stuckTitle": "Still stuck?",
+      "stuckLead": "Tell us what happened and we will look at your station.",
+      "stuckCta": "Email hello@gocast.fm"
+    },
+    "categories": {
+      "getting-started": {
+        "title": "Getting started",
+        "blurb": "From a new account to a station with a link you can share."
+      },
+      "going-live": {
+        "title": "Going live",
+        "blurb": "Broadcasting from your browser, or from the software you already use."
+      },
+      "autodj": {
+        "title": "AutoDJ and scheduling",
+        "blurb": "Music that keeps playing when you are not there, at the times you choose."
+      },
+      "listeners": {
+        "title": "Your listeners",
+        "blurb": "Getting people to your station, and seeing who turned up."
+      },
+      "troubleshooting": {
+        "title": "When something is wrong",
+        "blurb": "The three failures that account for most of them, and what each one means."
+      }
+    }
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "body": "The page you’re looking for doesn’t exist or has been moved.",
+    "back": "Back to GoCast"
+  }
+}
