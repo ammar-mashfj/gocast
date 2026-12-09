@@ -16,15 +16,15 @@
 export const MINUTES_PER_DAY = 24 * 60
 /** Monday first, as the Schedule page draws it; indexes are JS `getDay()`. */
 export const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0] as const
-export const DAY_LABEL = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-export const DAY_NAME = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+
+/** Names live in the "Programme" messages: `playlists.<id>`, `days.short.<getDay()>`, `days.long.<getDay()>`. */
 
 export const PLAYLISTS = [
-  { id: "coffee", name: "Morning Coffee", days: [1, 2, 3, 4, 5], start: "06:00", end: "10:00" },
-  { id: "drive", name: "Drivetime", days: [1, 2, 3, 4, 5], start: "16:00", end: "19:00" },
-  { id: "brunch", name: "Weekend Brunch", days: [0, 6], start: "09:00", end: "13:00" },
-  { id: "late", name: "After Dark", days: [5, 6], start: "19:00", end: "02:00" },
-  { id: "sunday", name: "Sunday Wind-down", days: [0], start: "18:00", end: "00:00" },
+  { id: "coffee", days: [1, 2, 3, 4, 5], start: "06:00", end: "10:00" },
+  { id: "drive", days: [1, 2, 3, 4, 5], start: "16:00", end: "19:00" },
+  { id: "brunch", days: [0, 6], start: "09:00", end: "13:00" },
+  { id: "late", days: [5, 6], start: "19:00", end: "02:00" },
+  { id: "sunday", days: [0], start: "18:00", end: "00:00" },
 ] as const
 
 export type PlaylistId = (typeof PLAYLISTS)[number]["id"]

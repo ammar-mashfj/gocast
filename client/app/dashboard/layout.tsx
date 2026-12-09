@@ -14,6 +14,8 @@ import { IdleShowGuard } from "@/components/studio/IdleShowGuard"
 import { apiFetch, redirectIfSessionExpired } from "@/lib/api-server"
 import { getMyStation } from "@/lib/station-server"
 import { User } from "@/interfaces/User"
+import { RootDocument } from "@/components/common/RootDocument"
+import { rootMetadata, rootViewport } from "@/lib/rootMetadata"
 
 // For anything that fetches this page anyway. Not a complement to the
 // robots.txt disallow for Google: a disallowed URL is never fetched, so this
@@ -21,11 +23,15 @@ import { User } from "@/interfaces/User"
 // because a signed-out visitor is redirected to /auth/login, which is
 // crawlable and noindex itself.
 export const metadata: Metadata = {
+  ...rootMetadata,
   // Restates the root template: a layout's own title replaces its parent's,
   // so a plain string here would drop "— GoCast" from every page below it.
   title: { default: "Dashboard", template: "%s — GoCast" },
   robots: { index: false, follow: false },
 }
+
+// A root layout (there is no app/layout.tsx; see RootDocument).
+export const viewport = rootViewport
 
 export default async function DashboardLayout({
   children,
@@ -102,10 +108,11 @@ export default async function DashboardLayout({
   ])
 
   return (
-    // The socket is opened here, once, for everything under the dashboard.
-    // `user` comes from the cookie rather than the /user fetch beside it: the
-    // id is identity, it cannot change mid-session, and the channel must not
-    // wait on a request that is allowed to fail.
+    <RootDocument>
+    {/* The socket is opened here, once, for everything under the dashboard.
+        `user` comes from the cookie rather than the /user fetch beside it: the
+        id is identity, it cannot change mid-session, and the channel must not
+        wait on a request that is allowed to fail. */}
     <RealtimeProvider userId={user.id}>
       <BroadcastProvider>
         <AccountProvider account={account}>
@@ -127,5 +134,6 @@ export default async function DashboardLayout({
         </AccountProvider>
       </BroadcastProvider>
     </RealtimeProvider>
+    </RootDocument>
   )
 }

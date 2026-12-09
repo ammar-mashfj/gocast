@@ -1,4 +1,5 @@
 import { IconCheck, IconChevronDown } from "@tabler/icons-react"
+import { useTranslations } from "next-intl"
 import { cn } from "@/lib/utils"
 
 /**
@@ -10,9 +11,10 @@ import { cn } from "@/lib/utils"
 
 /** Way 1 (Free): the mixer's output is the studio's input. */
 export function BrowserInputPicture() {
+  const t = useTranslations("For.djs.pictures")
   return (
     <div className="flex min-h-44 flex-col justify-center gap-3 rounded-well bg-background p-4">
-      <span className="eyebrow-sm text-text-faint">Input</span>
+      <span className="eyebrow-sm text-text-faint">{t("input")}</span>
       <div className="flex h-11 items-center justify-between gap-2 rounded-item bg-surface-raised px-3">
         <span className="truncate text-body-sm font-semibold">Mixer · USB Audio (2 ch)</span>
         <IconChevronDown size={16} className="shrink-0 text-text-faint" />
@@ -23,7 +25,7 @@ export function BrowserInputPicture() {
         ))}
       </div>
       <span className="eyebrow-sm inline-flex items-center gap-2 text-ok">
-        <IconCheck size={14} stroke={3} /> Stereo, no voice filters
+        <IconCheck size={14} stroke={3} /> {t("stereo")}
       </span>
     </div>
   )
@@ -31,6 +33,8 @@ export function BrowserInputPicture() {
 
 /** Way 2 (Pro): the encoder fields, as the Go live page lists them. */
 export function EncoderFieldsPicture() {
+  const t = useTranslations("For.djs.pictures")
+  // The field names are the Go live page's own labels; the dashboard is English.
   const rows = [
     ["Server", "ingest.gocast.fm"],
     ["Mount", "/nadia-k"],
@@ -45,21 +49,23 @@ export function EncoderFieldsPicture() {
         </div>
       ))}
       <span className="eyebrow-sm mt-1 inline-flex items-center gap-2 text-ok">
-        <span className="size-2 rounded-full bg-ok" /> Mixxx connected
+        <span className="size-2 rounded-full bg-ok" /> {t("connected")}
       </span>
     </div>
   )
 }
 
+/** Mix titles stay as they are (they are the DJ's own); the slot's copy is `For.djs.pictures.slots.<slot>`. */
 const MIXES = [
-  { title: "Warehouse Sessions 014", length: "1:58:12", slot: "Fri 22:00" },
-  { title: "Sunday Deep House", length: "1:02:40", slot: "Sun 18:00" },
-  { title: "Back to '98 — Garage", length: "1:31:05", slot: "Wed 20:00" },
-  { title: "Live at The Basement", length: "2:14:51", slot: "Rotation" },
+  { title: "Warehouse Sessions 014", length: "1:58:12", slot: "fri" },
+  { title: "Sunday Deep House", length: "1:02:40", slot: "sun" },
+  { title: "Back to '98 — Garage", length: "1:31:05", slot: "wed" },
+  { title: "Live at The Basement", length: "2:14:51", slot: "rotation" },
 ]
 
 /** The crate: past sets in the library, each with when AutoDJ plays it. */
 export function MixCrate() {
+  const t = useTranslations("For.djs.pictures")
   return (
     <div className="flex flex-col gap-2 rounded-card bg-card p-3 sm:p-4">
       {MIXES.map((m, i) => (
@@ -78,7 +84,7 @@ export function MixCrate() {
               i === 0 ? "text-on-air-text" : "text-text-faint",
             )}
           >
-            {i === 0 ? "▶ Playing" : m.slot}
+            {i === 0 ? t("playing") : t(`slots.${m.slot}`)}
           </span>
         </div>
       ))}

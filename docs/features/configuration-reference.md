@@ -68,7 +68,7 @@ sources:
   - client/sentry.edge.config.ts
   - client/playwright.config.ts
   - client/app/hls-proxy/[...path]/route.ts
-  - client/app/layout.tsx
+  - client/components/common/RootDocument.tsx
   - mobile/.env.example
   - mobile/app.json
   - mobile/eas.json
@@ -399,7 +399,7 @@ Other native-host config: the systemd client unit loads `/etc/gocast/client.env`
 17. **`EXPO_PUBLIC_INGEST_URL` overrides the API's ingest address unconditionally** when non-empty (`broadcastManager.ts:290`). A production build made from the dev `.env` would send every phone show to a LAN address.
 18. **`mobile/eas.json` has no env section**, so where a production EAS build gets `EXPO_PUBLIC_*` from is not defined in the repo. `.env.production.local` is gitignored (`mobile/.gitignore` `.env*.local`); whether EAS picks it up is decided by EAS, not by any file here.
 19. **The on-disk `infra/native/env/domains.env` lacks the `NEXT_PUBLIC_PUSHER_*` lines** that `domains.env.example` documents, and neither file defines `NEXT_PUBLIC_SENTRY_DSN`/`SENTRY_AUTH_TOKEN` although `deploy-native.sh` forwards them; a build without them silently has realtime and Sentry off.
-20. **Analytics and third-party script IDs are hardcoded** (Umami site id, GA `G-44FJYHJWQR`, Clarity id in `client/app/layout.tsx`): switching environments does not change them, but they only load with `NODE_ENV=production`.
+20. **Analytics and third-party script IDs are hardcoded** (Umami site id, GA `G-44FJYHJWQR`, Clarity id in `client/components/common/RootDocument.tsx`): switching environments does not change them, but they only load with `NODE_ENV=production`.
 21. **Dev host swap covers the API but not the socket auth.** In `next dev` the browser's API base follows the page's host (`client/lib/env.ts`), but `NEXT_PUBLIC_BROADCAST_AUTH_URL` does not, so on whichever host it does not name `/broadcasting/auth` goes without the login cookie and the dashboard silently stays on polling.
 22. **`ICECAST_MAX_SOURCES` is read in two places with separate defaults** (`config/services.php` 150, `setup-native.sh` `${ICECAST_MAX_SOURCES:-150}`): changing it in `api/.env` moves Laravel's 80% warning after `config:cache`, but Icecast's real limit only after `setup-native.sh` is re-run and Icecast reloaded.
 

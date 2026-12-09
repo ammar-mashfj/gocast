@@ -1,4 +1,5 @@
 import { IconArrowDown, IconArrowRight } from "@tabler/icons-react"
+import { useTranslations } from "next-intl"
 import { cn } from "@/lib/utils"
 
 /**
@@ -10,17 +11,14 @@ import { cn } from "@/lib/utils"
 
 type Node = { k: string; v: string; ours?: boolean }
 
-const STUDIO: Node[] = [
-  { k: "Your studio", v: "Desk, playout, processing" },
-  { k: "Your encoder", v: "BUTT, RadioDJ, SAM, ffmpeg…" },
-  { k: "GoCast", v: "Takes the feed, 128 kbps stereo out", ours: true },
+/** Each box's copy is `For.fm-simulcast.chain.<id>.{k,v}`. */
+const STUDIO = [
+  { id: "studio" },
+  { id: "encoder" },
+  { id: "gocast", ours: true },
 ]
 
-const OUT = [
-  { k: "Your player page", v: "One link, any browser" },
-  { k: "Your website", v: "The embedded player" },
-  { k: "Radio apps", v: "TuneIn, Sonos, VLC via your stream URL" },
-]
+const OUT = ["playerPage", "website", "apps"]
 
 function Box({ n, className }: { n: Node; className?: string }) {
   return (
@@ -47,16 +45,18 @@ function Join() {
 }
 
 export function SignalChain() {
+  const t = useTranslations("For.fm-simulcast.chain")
+  const node = (id: string) => ({ k: t(`${id}.k`), v: t(`${id}.v`) })
   return (
     <div className="grid items-center gap-3 lg:grid-cols-[minmax(0,1fr)_1.5rem_minmax(0,1fr)_1.5rem_minmax(0,1fr)_1.5rem_minmax(0,1.1fr)]">
-      {STUDIO.map((n) => (
-        <div key={n.k} className="contents">
-          <Box n={n} />
+      {STUDIO.map((s) => (
+        <div key={s.id} className="contents">
+          <Box n={{ ...node(s.id), ours: s.ours }} />
           <Join />
         </div>
       ))}
       <ul role="list" className="flex flex-col gap-2">
-        {OUT.map((o) => (
+        {OUT.map((id) => node(id)).map((o) => (
           <li key={o.k} className="flex flex-col gap-0.5 rounded-item bg-card px-4 py-3">
             <span className="text-body font-semibold">{o.k}</span>
             <span className="text-body-sm text-muted-foreground">{o.v}</span>

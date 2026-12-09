@@ -8,6 +8,9 @@ describe("Button", () => {
   it("renders a link with its dot when asChild", () => {
     render(
       <Button asChild dot="live">
+        {/* A plain anchor is what's under test. The rule reads any one-segment
+            path as a page since app/[locale] became a dynamic root segment. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a href="/live">Go live</a>
       </Button>,
     )

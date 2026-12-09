@@ -1,8 +1,12 @@
 import { withSentryConfig } from "@sentry/nextjs";
 import type { NextConfig } from "next";
 import bundleAnalyzer from "@next/bundle-analyzer";
+import createNextIntlPlugin from "next-intl/plugin";
 
 const withBundleAnalyzer = bundleAnalyzer({ enabled: process.env.ANALYZE === "true" });
+// The public site's translations: messages/<locale>.json, loaded by
+// i18n/request.ts (lib/i18n.ts has the locales and the routing rules).
+const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 // The RFC1918 ranges, plus mDNS names. Note the matcher only treats a whole
 // dot-separated segment as a wildcard — "172.1*.*.*" matches nothing — so the
@@ -15,6 +19,20 @@ const LAN_DEV_ORIGINS = [
 ];
 
 const nextConfig: NextConfig = {
+  // There is no app/layout.tsx (components/common/RootDocument), so a URL no
+  // route matches has no layout to render a not-found.tsx inside;
+  // app/global-not-found.tsx is that page instead.
+  //
+  // rootParams: `next/root-params` is how i18n/request.ts learns the
+  // language: app/[locale]/layout.tsx is a root layout, so `locale` is a
+  // root param. next-intl's setRequestLocale() fallback is deprecated, and
+  // under this Next it left the page's server components in English while
+  // the metadata (given the locale explicitly) came out in Spanish.
+  experimental: {
+    globalNotFound: true,
+    rootParams: true,
+  },
+
   // Pin the workspace root to this directory.
   //
   // Turbopack otherwise infers the root by walking up looking for lockfiles,
@@ -181,7 +199,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withSentryConfig(withBundleAnalyzer(nextConfig), {
+export default withSentryConfig(withBundleAnalyzer(withNextIntl(nextConfig)), {
   // For all available options, see:
   // https://www.npmjs.com/package/@sentry/webpack-plugin#options
 

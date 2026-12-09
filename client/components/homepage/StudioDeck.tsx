@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { IconPlayerPauseFilled, IconPlayerPlayFilled, IconPlayerSkipForwardFilled } from "@tabler/icons-react"
+import { useTranslations } from "next-intl"
 import { toast } from "sonner"
 import { QRCodeSVG } from "qrcode.react"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ds/Dialog"
@@ -26,14 +27,8 @@ type Repeat = "all" | "one"
 const NEXT_REPEAT: Record<Repeat, Repeat> = { all: "one", one: "all" }
 
 /** The row the real studio prints under the deck, minus the ones that need
-    a monitor device to make sense. */
-const KEYS = [
-  { key: "Space", label: "talk" },
-  { key: "K", label: "play / pause" },
-  { key: "N", label: "next" },
-  { key: "P", label: "previous" },
-  { key: "R", label: "repeat" },
-] as const
+    a monitor device to make sense. Labels in Studio.deck.keys. */
+const KEYS = [{ key: "Space" }, { key: "K" }, { key: "N" }, { key: "P" }, { key: "R" }] as const
 
 /** Simulation tick. Ten a second is enough for a countdown and a meter. */
 const TICK_MS = 100
@@ -76,11 +71,6 @@ function mmss(total: number) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`
 }
 
-/** What the demo deck's QR says when someone actually scans it off the screen. */
-const DEMO_QR_MESSAGE =
-  "Welcome to GoCast! You just scanned a radio station that doesn't exist (yet). " +
-  "Late Shift is only a demo — name yours and it's on air in a minute: https://gocast.fm"
-
 /**
  * A working mock of the on-air deck. Nothing is fetched and no audio plays:
  * a timer walks a fictional running order, the pad opens a pretend mic, the
@@ -92,6 +82,9 @@ const DEMO_QR_MESSAGE =
  * the page until the deck is in front of you.
  */
 export function StudioDeck() {
+  const t = useTranslations("Studio.deck")
+  /** What the demo deck's QR says when someone actually scans it off the screen. */
+  const DEMO_QR_MESSAGE = t("qrMessage")
   const rootRef = useRef<HTMLDivElement>(null)
   const [sim, setSim] = useState<Sim>(INITIAL)
   const [inView, setInView] = useState(false)
@@ -144,7 +137,7 @@ export function StudioDeck() {
   // The simulation, while on screen.
   useEffect(() => {
     if (!inView) return
-    const t = setInterval(() => {
+    const timer = setInterval(() => {
       setSim((s) => {
         const n: Sim = { ...s, showSecs: s.showSecs + TICK_MS / 1000 }
         if (s.micOpen) n.level = 0.35 + Math.random() * 0.55
@@ -168,7 +161,7 @@ export function StudioDeck() {
       })
     }, 2400)
     return () => {
-      clearInterval(t)
+      clearInterval(timer)
       clearInterval(l)
     }
   }, [inView])
@@ -212,20 +205,20 @@ export function StudioDeck() {
   const left = Math.max(0, track.len - sim.pos)
   const talkUp = sim.playing && left < TALK_UP_S
   const tone = sim.micOpen ? "mic" : sim.playing ? "live" : "warn"
-  const queue = TRACKS.map((t, i) => ({ ...t, i })).filter((t) => t.i !== sim.cur)
+  const queue = TRACKS.map((tr, i) => ({ ...tr, i })).filter((tr) => tr.i !== sim.cur)
 
   return (
     <div
       ref={rootRef}
       id="studio-deck"
       className="flex flex-col gap-3 rounded-hero bg-background p-3 sm:p-4"
-      aria-label="A working demo of the studio"
+      aria-label={t("label")}
     >
       {/* Status bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-2 py-1.5">
         <div className="flex items-center gap-3.5">
           <StatusLamp tone={tone} variant="solid">
-            {sim.micOpen ? "On mic" : sim.playing ? "Live" : "Silence"}
+            {sim.micOpen ? t("onMic") : sim.playing ? t("live") : t("silence")}
             <span className="font-medium tabular-nums">{clock(sim.showSecs)}</span>
           </StatusLamp>
           <span className="font-display text-heading">{STATION.name}</span>
@@ -238,13 +231,13 @@ export function StudioDeck() {
         <div className="flex min-w-0 flex-col gap-3">
           <div className="flex flex-col gap-3 rounded-card bg-card p-4">
             <div className="flex items-baseline justify-between gap-3">
-              <span className="eyebrow text-text-faint">{sim.playing ? "On air now" : "Paused"}</span>
+              <span className="eyebrow text-text-faint">{sim.playing ? t("onAirNow") : t("paused")}</span>
               <span
                 className={cn(
                   "font-mono text-meter-sm tabular-nums",
                   talkUp ? "text-fault-text motion-safe:animate-pulse" : "text-foreground",
                 )}
-                aria-label={`${mmss(left)} left`}
+                aria-label={t("left", { time: mmss(left) })}
               >
                 −{mmss(left)}
               </span>
@@ -261,14 +254,14 @@ export function StudioDeck() {
             </div>
             <div className="flex items-center justify-between gap-3">
               <span className="min-w-0 truncate text-caption text-text-faint">
-                {talkUp ? "Talk up — " : "Up next · "}
+                {talkUp ? t("talkUp") : t("upNext")}
                 {upNext.title} — {upNext.artist}
               </span>
               <div className="flex shrink-0 items-center gap-1.5">
-                <Button variant="subtle" size="icon" onClick={togglePlay} aria-label={sim.playing ? "Pause" : "Play"}>
+                <Button variant="subtle" size="icon" onClick={togglePlay} aria-label={sim.playing ? t("pause") : t("play")}>
                   {sim.playing ? <IconPlayerPauseFilled /> : <IconPlayerPlayFilled />}
                 </Button>
-                <Button variant="subtle" size="icon" onClick={next} aria-label="Next track">
+                <Button variant="subtle" size="icon" onClick={next} aria-label={t("nextTrack")}>
                   <IconPlayerSkipForwardFilled />
                 </Button>
               </div>
@@ -308,22 +301,22 @@ export function StudioDeck() {
             )}
           >
             <span className="flex items-start justify-between gap-3">
-              <span className="font-display text-display">{sim.micOpen ? "You’re on" : "Hold anywhere here to talk"}</span>
+              <span className="font-display text-display">{sim.micOpen ? t("youreOn") : t("holdAnywhere")}</span>
               {!sim.micOpen && (
                 <span className="eyebrow mt-1.5 inline-flex shrink-0 items-center gap-1.5 text-muted-foreground">
                   <span aria-hidden className="size-2 rounded-full bg-live" />
-                  Mic live while held
+                  {t("micLiveWhileHeld")}
                 </span>
               )}
             </span>
             <span className="flex flex-col gap-3">
               <span className={cn("text-sm font-medium", sim.micOpen ? "text-live-ink/70" : "text-muted-foreground")}>
                 {sim.micOpen ? (
-                  "Music ducked under your voice · release to stop"
+                  t("ducked")
                 ) : (
                   <>
-                    <span className="md:hidden">Keep your finger down for as long as you talk</span>
-                    <span className="hidden md:inline">Or hold Space while the deck is on screen</span>
+                    <span className="md:hidden">{t("hintPhone")}</span>
+                    <span className="hidden md:inline">{t("hintDesktop")}</span>
                   </>
                 )}
               </span>
@@ -352,35 +345,35 @@ export function StudioDeck() {
 
           <div className="flex flex-wrap items-center justify-between gap-2 px-1.5 text-body-sm text-text-faint">
             <span>
-              {sim.micOpen ? "Bed at 20% while you talk" : sim.playing ? "Bed at full level" : "Nothing’s playing right now."}
+              {sim.micOpen ? t("bedTalking") : sim.playing ? t("bedFull") : t("nothingPlaying")}
             </span>
-            <span className="font-mono text-caption uppercase tracking-widest">Repeat {sim.repeat}</span>
+            <span className="font-mono text-caption uppercase tracking-widest">{t(`repeat.${sim.repeat}`)}</span>
           </div>
         </div>
 
         {/* Right: the room */}
         <div className="flex min-w-0 flex-col gap-3">
           <div className="grid grid-cols-2 gap-3">
-            <StatTile label="Listening" value={sim.listeners} sub="right now" />
-            <StatTile label="Peak" value={sim.peak} sub="all time" />
+            <StatTile label={t("listening")} value={sim.listeners} sub={t("rightNow")} />
+            <StatTile label={t("peak")} value={sim.peak} sub={t("allTime")} />
           </div>
 
           <div className="flex flex-col rounded-card bg-surface-raised p-4">
-            <span className="eyebrow pt-1 pb-2 text-text-faint">Running order</span>
+            <span className="eyebrow pt-1 pb-2 text-text-faint">{t("runningOrder")}</span>
             <ol>
-              {queue.map((t, j) => (
-                <li key={t.i}>
+              {queue.map((tr, j) => (
+                <li key={tr.i}>
                   <button
                     type="button"
-                    onClick={() => playAt(t.i)}
+                    onClick={() => playAt(tr.i)}
                     className="grid min-h-12 w-full grid-cols-[28px_minmax(0,1fr)_auto] items-center gap-3 rounded-item border-t border-line px-1 text-left transition-colors outline-none hover:bg-surface-control focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <span className="font-mono text-caption text-text-faint">{String(j + 1).padStart(2, "0")}</span>
                     <span className="flex min-w-0 flex-col gap-0.5">
-                      <span className="truncate text-body font-semibold">{t.title}</span>
-                      <span className="text-body-sm text-muted-foreground">{t.artist}</span>
+                      <span className="truncate text-body font-semibold">{tr.title}</span>
+                      <span className="text-body-sm text-muted-foreground">{tr.artist}</span>
                     </span>
-                    <span className="font-mono text-caption text-text-faint tabular-nums">{mmss(t.len)}</span>
+                    <span className="font-mono text-caption text-text-faint tabular-nums">{mmss(tr.len)}</span>
                   </button>
                 </li>
               ))}
@@ -396,7 +389,7 @@ export function StudioDeck() {
               <DialogTrigger asChild>
                 <button
                   type="button"
-                  aria-label="Show the QR code bigger"
+                  aria-label={t("qrBigger")}
                   className="aspect-square cursor-zoom-in rounded-item bg-white p-1.5 outline-none transition-transform duration-150 hover:scale-105 focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <QRCodeSVG value={DEMO_QR_MESSAGE} size={60} level="L" className="size-full" />
@@ -404,12 +397,12 @@ export function StudioDeck() {
               </DialogTrigger>
               <DialogContent size="sm">
                 <DialogHeader>
-                  <DialogTitle>Scan me</DialogTitle>
-                  <DialogDescription>Point your phone camera at it.</DialogDescription>
+                  <DialogTitle>{t("scanMe")}</DialogTitle>
+                  <DialogDescription>{t("pointCamera")}</DialogDescription>
                 </DialogHeader>
                 <div className="flex justify-center">
                   <div className="rounded-card bg-white p-5">
-                    <QRCodeSVG value={DEMO_QR_MESSAGE} size={280} level="L" marginSize={2} title="Demo QR code" />
+                    <QRCodeSVG value={DEMO_QR_MESSAGE} size={280} level="L" marginSize={2} title={t("qrTitle")} />
                   </div>
                 </div>
               </DialogContent>
@@ -420,9 +413,9 @@ export function StudioDeck() {
                 variant="subtle"
                 size="md"
                 className="self-start"
-                onClick={() => toast("That one is a demo. Your station gets its own link the moment you name it.")}
+                onClick={() => toast(t("demoLinkToast"))}
               >
-                Copy link
+                {t("copyLink")}
               </Button>
             </div>
           </div>
@@ -444,7 +437,7 @@ export function StudioDeck() {
                   run()
                   flashKey(k.key)
                 } else {
-                  toast("Hold the pad, or hold Space, to talk.")
+                  toast(t("spaceToast"))
                 }
               }}
               className="flex min-h-11 items-center gap-2 text-body-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
@@ -455,13 +448,13 @@ export function StudioDeck() {
                   lit ? "bg-foreground text-background" : "bg-surface-control text-foreground",
                 )}
               >
-                {k.key}
+                {t(`keys.${k.key}.cap`)}
               </kbd>
-              {k.label}
+              {t(`keys.${k.key}.label`)}
             </button>
           )
         })}
-        <span className="ml-auto font-mono text-caption text-text-faint">Shortcuts work while the deck is on screen.</span>
+        <span className="ml-auto font-mono text-caption text-text-faint">{t("shortcutsNote")}</span>
       </div>
     </div>
   )

@@ -2,7 +2,7 @@
 feature: Marketing site, help centre and blog
 verified: 2026-10-18 against 73158c8 plus uncommitted work (feat/dashboard-design); help and blog bodies re-read after the 2026-10-18 edits (embed-the-player, share-your-station, playlists-and-the-rotation, create-your-station, schedule-playlists-by-time, the scheduling post)
 sources:
-  - client/app/layout.tsx
+  - client/components/common/RootDocument.tsx
   - client/app/sitemap.ts
   - client/app/robots.ts
   - client/app/manifest.ts
@@ -16,46 +16,46 @@ sources:
   - client/components/dashboard/HelpLink.tsx
   - client/tests/e2e/help-screenshots.spec.ts
   - client/playwright.config.ts
-  - client/app/(marketing)/layout.tsx
-  - client/app/(marketing)/blog/page.tsx
-  - client/app/(marketing)/blog/[slug]/page.tsx
-  - client/app/(marketing)/help/page.tsx
-  - client/app/(marketing)/help/[slug]/page.tsx
-  - client/app/(marketing)/privacy/page.tsx
-  - client/app/(marketing)/terms/page.tsx
-  - client/app/(marketing)/discover/page.tsx
-  - client/app/(marketing)/discover/DiscoverFilters.tsx
-  - client/app/(marketing)/discover/loading.tsx
-  - client/app/(marketing)/help/_content/articles.ts
-  - client/app/(marketing)/blog/_content/articles.ts
-  - client/app/(marketing)/blog/_content/broadcasting-from-your-phone.tsx
-  - client/app/(marketing)/blog/_content/how-does-an-internet-radio-station-work.tsx
-  - client/app/(marketing)/blog/_content/how-much-does-it-cost-to-run-an-internet-radio-station.tsx
-  - client/app/(marketing)/blog/_content/how-to-schedule-playlists-on-your-radio-station.tsx
-  - client/app/(marketing)/blog/_content/how-to-start-an-internet-radio-station-2026.tsx
-  - client/app/(marketing)/blog/_content/keep-your-radio-station-on-air-24-7.tsx
-  - client/app/(marketing)/help/_content/broadcast-from-butt-or-mixxx.tsx
-  - client/app/(marketing)/help/_content/create-your-account.tsx
-  - client/app/(marketing)/help/_content/create-your-station.tsx
-  - client/app/(marketing)/help/_content/embed-the-player.tsx
-  - client/app/(marketing)/help/_content/free-and-pro.tsx
-  - client/app/(marketing)/help/_content/go-live-from-your-browser.tsx
-  - client/app/(marketing)/help/_content/my-encoder-wont-connect.tsx
-  - client/app/(marketing)/help/_content/my-station-went-off-air.tsx
-  - client/app/(marketing)/help/_content/nobody-can-hear-my-station.tsx
-  - client/app/(marketing)/help/_content/playlists-and-the-rotation.tsx
-  - client/app/(marketing)/help/_content/read-your-audience-page.tsx
-  - client/app/(marketing)/help/_content/schedule-playlists-by-time.tsx
-  - client/app/(marketing)/help/_content/share-your-station.tsx
-  - client/app/(marketing)/help/_content/turning-your-station-on-and-off.tsx
-  - client/app/(marketing)/help/_content/upload-your-music.tsx
-  - client/app/(marketing)/help/_content/using-the-studio.tsx
-  - client/app/(marketing)/help/_content/your-player-page.tsx
+  - client/app/[locale]/(marketing)/layout.tsx
+  - client/app/[locale]/(marketing)/blog/page.tsx
+  - client/app/[locale]/(marketing)/blog/[slug]/page.tsx
+  - client/app/[locale]/(marketing)/help/page.tsx
+  - client/app/[locale]/(marketing)/help/[slug]/page.tsx
+  - client/app/[locale]/(marketing)/privacy/page.tsx
+  - client/app/[locale]/(marketing)/terms/page.tsx
+  - client/app/[locale]/(marketing)/discover/page.tsx
+  - client/app/[locale]/(marketing)/discover/DiscoverFilters.tsx
+  - client/app/[locale]/(marketing)/discover/loading.tsx
+  - client/app/[locale]/(marketing)/help/_content/articles.ts
+  - client/app/[locale]/(marketing)/blog/_content/articles.ts
+  - client/app/[locale]/(marketing)/blog/_content/broadcasting-from-your-phone.tsx
+  - client/app/[locale]/(marketing)/blog/_content/how-does-an-internet-radio-station-work.tsx
+  - client/app/[locale]/(marketing)/blog/_content/how-much-does-it-cost-to-run-an-internet-radio-station.tsx
+  - client/app/[locale]/(marketing)/blog/_content/how-to-schedule-playlists-on-your-radio-station.tsx
+  - client/app/[locale]/(marketing)/blog/_content/how-to-start-an-internet-radio-station-2026.tsx
+  - client/app/[locale]/(marketing)/blog/_content/keep-your-radio-station-on-air-24-7.tsx
+  - client/app/[locale]/(marketing)/help/_content/broadcast-from-butt-or-mixxx.tsx
+  - client/app/[locale]/(marketing)/help/_content/create-your-account.tsx
+  - client/app/[locale]/(marketing)/help/_content/create-your-station.tsx
+  - client/app/[locale]/(marketing)/help/_content/embed-the-player.tsx
+  - client/app/[locale]/(marketing)/help/_content/free-and-pro.tsx
+  - client/app/[locale]/(marketing)/help/_content/go-live-from-your-browser.tsx
+  - client/app/[locale]/(marketing)/help/_content/my-encoder-wont-connect.tsx
+  - client/app/[locale]/(marketing)/help/_content/my-station-went-off-air.tsx
+  - client/app/[locale]/(marketing)/help/_content/nobody-can-hear-my-station.tsx
+  - client/app/[locale]/(marketing)/help/_content/playlists-and-the-rotation.tsx
+  - client/app/[locale]/(marketing)/help/_content/read-your-audience-page.tsx
+  - client/app/[locale]/(marketing)/help/_content/schedule-playlists-by-time.tsx
+  - client/app/[locale]/(marketing)/help/_content/share-your-station.tsx
+  - client/app/[locale]/(marketing)/help/_content/turning-your-station-on-and-off.tsx
+  - client/app/[locale]/(marketing)/help/_content/upload-your-music.tsx
+  - client/app/[locale]/(marketing)/help/_content/using-the-studio.tsx
+  - client/app/[locale]/(marketing)/help/_content/your-player-page.tsx
   - client/components/common/TrustCues.tsx
   - client/components/content/Prose.tsx
   - client/components/content/ZoomableImage.tsx
-  - client/app/(home)/layout.tsx
-  - client/app/(home)/page.tsx
+  - client/app/[locale]/(home)/layout.tsx
+  - client/app/[locale]/(home)/page.tsx
   - client/app/dashboard.css
   - client/components/homepage/CtaSection.tsx
   - client/components/homepage/Footer.tsx
@@ -145,7 +145,7 @@ The public, signed-out face of GoCast: the homepage, `/help` (17 task articles),
 
 | URL | File | Notes |
 |---|---|---|
-| `/` | `client/app/(home)/page.tsx` | There is **no** `client/app/page.tsx`; the homepage has its own `(home)` group with its own layout (below). Calls `isAuthenticated()` and passes `isAuthed` to the hero and CTA. Canonical pinned to `/`. |
+| `/` | `client/app/[locale]/(home)/page.tsx` | There is **no** `client/app/page.tsx`; the homepage has its own `(home)` group with its own layout (below). Calls `isAuthenticated()` and passes `isAuthed` to the hero and CTA. Canonical pinned to `/`. |
 | `/blog`, `/blog/[slug]` | `(marketing)/blog/` | Index sorted by `date` descending. |
 | `/help`, `/help/[slug]` | `(marketing)/help/` | Index grouped by category. |
 | `/privacy`, `/terms` | `(marketing)/privacy`, `terms` | Static prose, "Last updated" typed in the page. |
@@ -248,7 +248,7 @@ Images: `client/public/blog/schedule/{hero,library,on-now,slots,week}.webp` (ret
 
 ## Metadata, SEO and analytics
 
-- **Root layout** (`client/app/layout.tsx`): `metadataBase` from `NEXT_PUBLIC_APP_URL`; default title "GoCast — Start an Internet Radio Station in Your Browser", template "%s — GoCast"; OG and Twitter defaults (`@gocastfm`); keywords; viewport dark, theme `#8b5cf6`. Deliberately **no** default `alternates` (the homepage pins its own canonical; other pages set theirs).
+- **Root layout** (`client/components/common/RootDocument.tsx`): `metadataBase` from `NEXT_PUBLIC_APP_URL`; default title "GoCast — Start an Internet Radio Station in Your Browser", template "%s — GoCast"; OG and Twitter defaults (`@gocastfm`); keywords; viewport dark, theme `#8b5cf6`. Deliberately **no** default `alternates` (the homepage pins its own canonical; other pages set theirs).
 - `DEFAULT_OG_IMAGE`: `/og-image.jpg`, 1731x909 (`client/lib/seo.ts`). `pageMetadata({title, description, path})` builds canonical + OG + Twitter for plain pages (used by blog index, privacy, terms). `metaDescription(text, max=160)` trims free text at a word boundary.
 - **Organization JSON-LD** (Organization, WebSite, SoftwareApplication with a $0 offer) is emitted from the root layout **only when `NODE_ENV === "production"`**, in the `<body>`, with `<` escaped to `<`.
 - **Scripts, production only:** Umami (`cloud.umami.is`), Google Analytics `gtag`, Microsoft Clarity. No consent banner. IDs are hard-coded in the layout.

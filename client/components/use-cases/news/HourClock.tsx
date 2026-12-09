@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl"
 import { cn } from "@/lib/utils"
 
 /**
@@ -34,13 +35,11 @@ function arcPath(from: number, to: number) {
 }
 
 export function HourClock() {
+  const t = useTranslations("For.news.clock")
   return (
     <figure className="grid items-center gap-10 rounded-card bg-card p-6 sm:p-8 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-16">
       <svg viewBox="0 0 300 300" role="img" aria-labelledby="hour-clock-title" className="mx-auto w-full max-w-[26rem]">
-        <title id="hour-clock-title">
-          An hour on a news station: news at the top of the hour and headlines at half past, both on time, music and
-          talk in between, and breaking news live at any minute.
-        </title>
+        <title id="hour-clock-title">{t("svgTitle")}</title>
         {/* Minute ticks */}
         {Array.from({ length: 60 }, (_, m) => {
           const [x1, y1] = point(m, m % 5 === 0 ? 96 : 100)
@@ -87,7 +86,7 @@ export function HourClock() {
           )
         })()}
         <text x={C} y={C - 4} textAnchor="middle" className="fill-foreground font-display text-[26px] font-extrabold">
-          One hour
+          {t("oneHour")}
         </text>
         <text x={C} y={C + 20} textAnchor="middle" className="fill-text-faint font-mono text-[9px] tracking-widest uppercase">
           Riverside News
@@ -95,16 +94,14 @@ export function HourClock() {
       </svg>
 
       <figcaption className="flex flex-col gap-6">
-        <Legend swatch="bg-on-air" title=":00 News and :30 Headlines" tag="On time · Pro">
-          Recorded bulletins in slots set to start exactly on time. AutoDJ picks songs that end before the hour, or
-          fades the last one out, so the news starts on the dot.
+        <Legend swatch="bg-on-air" title={t("bulletins.title")} tag={t("bulletins.tag")}>
+          {t("bulletins.body")}
         </Legend>
-        <Legend swatch="bg-surface-strong" title="Everything in between" tag="AutoDJ · Pro">
-          Music, features and repeats from your library, on a weekly schedule.
+        <Legend swatch="bg-surface-strong" title={t("between.title")} tag="AutoDJ · Pro">
+          {t("between.body")}
         </Legend>
-        <Legend swatch="bg-live" title="Breaking news, any minute" tag="Live · Free">
-          Go live from a browser, on a laptop or a phone, and you take over the station within seconds. On Pro, the
-          hour carries on when you finish.
+        <Legend swatch="bg-live" title={t("breaking.title")} tag={t("breaking.tag")}>
+          {t("breaking.body")}
         </Legend>
       </figcaption>
     </figure>

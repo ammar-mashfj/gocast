@@ -1,6 +1,7 @@
 "use client"
 
 import { IconAntenna, IconHeadphones, IconWorld } from "@tabler/icons-react"
+import { useTranslations } from "next-intl"
 import { StatusLamp } from "@/components/ds/StatusLamp"
 import { cn } from "@/lib/utils"
 import { airClock, demoListeners, useDemoClock } from "../useDemoClock"
@@ -21,23 +22,26 @@ const BACK_AT = 25
 
 export function SimulcastMonitorDemo() {
   const { ref, secs } = useDemoClock<HTMLDivElement>()
+  const t = useTranslations("For.fm-simulcast.demo")
   const q = secs % LOOP_S
   const dropped = q >= DROP_AT && q < BACK_AT
   const uptime = dropped ? 0 : q >= BACK_AT ? q - BACK_AT : 4 * 86400 + 7 * 3600 + 12 * 60 + q
 
   return (
     <div className="flex w-full max-w-md flex-col gap-2.5">
-      <span className="eyebrow-sm px-1 text-text-faint">Preview · your simulcast, with a backup</span>
+      <span className="eyebrow-sm px-1 text-text-faint">{t("preview")}</span>
       <div ref={ref} className="flex flex-col gap-3 rounded-card bg-card p-5">
         <div className="flex items-center justify-between gap-3 pb-1">
           <span className="truncate font-display text-heading">98.4 Coastline FM</span>
           <span className="inline-flex items-center gap-2 font-mono text-body-sm tabular-nums text-muted-foreground">
             <IconHeadphones size={16} />
-            <span className="text-foreground">{demoListeners(486, secs, 4)}</span> online
+            {t.rich("online", {
+              count: () => <span className="text-foreground">{demoListeners(486, secs, 4)}</span>,
+            })}
           </span>
         </div>
 
-        <Row icon={<IconAntenna size={18} />} label="FM transmitter" value="Morning Show with Dee" lamp={<StatusLamp tone="live" size="sm">On air</StatusLamp>} />
+        <Row icon={<IconAntenna size={18} />} label={t("transmitter")} value={t("show")} lamp={<StatusLamp tone="live" size="sm">{t("onAir")}</StatusLamp>} />
 
         <div
           className={cn(
@@ -46,32 +50,34 @@ export function SimulcastMonitorDemo() {
           )}
         >
           <div className="flex items-center justify-between gap-3">
-            <span className="eyebrow-sm text-text-faint">Encoder → GoCast</span>
+            <span className="eyebrow-sm text-text-faint">{t("encoder")}</span>
             {dropped ? (
               <span className="eyebrow-sm inline-flex items-center gap-2 text-fault-text">
-                <span className="size-2 rounded-full bg-fault" /> Disconnected
+                <span className="size-2 rounded-full bg-fault" /> {t("disconnected")}
               </span>
             ) : (
               <span className="eyebrow-sm inline-flex items-center gap-2 text-ok">
-                <span className="size-2 rounded-full bg-ok" /> Connected
+                <span className="size-2 rounded-full bg-ok" /> {t("connected")}
               </span>
             )}
           </div>
           <span className="font-mono text-caption tabular-nums text-muted-foreground">
-            {dropped ? "Reconnecting…" : `Up ${uptime >= 86400 ? `${Math.floor(uptime / 86400)}d ` : ""}${airClock(0, uptime % 86400)}`}
+            {dropped
+              ? t("reconnecting")
+              : t("up", { time: `${uptime >= 86400 ? `${Math.floor(uptime / 86400)}d ` : ""}${airClock(0, uptime % 86400)}` })}
           </span>
         </div>
 
         <div key={dropped ? "b" : "fm"} className="min-w-0 animate-in fade-in duration-500">
           <Row
             icon={<IconWorld size={18} />}
-            label="Online listeners hear"
-            value={dropped ? "Backup: Coastline Classics" : "Morning Show with Dee"}
+            label={t("hear")}
+            value={dropped ? t("backup") : t("show")}
             lamp={
               dropped ? (
                 <StatusLamp tone="onair" size="sm">AutoDJ</StatusLamp>
               ) : (
-                <StatusLamp tone="live" size="sm" pulse>From FM</StatusLamp>
+                <StatusLamp tone="live" size="sm" pulse>{t("fromFm")}</StatusLamp>
               )
             }
           />

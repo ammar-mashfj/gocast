@@ -1,6 +1,7 @@
 "use client"
 
 import { IconHeadphones } from "@tabler/icons-react"
+import { useTranslations } from "next-intl"
 import { StatusLamp } from "@/components/ds/StatusLamp"
 import { ProTag } from "@/components/ds/Tag"
 import { cn } from "@/lib/utils"
@@ -28,6 +29,7 @@ function stamp(t: number) {
 
 export function NewsConsoleDemo() {
   const { ref, secs } = useDemoClock<HTMLDivElement>()
+  const tr = useTranslations("For.news.demo")
   const q = secs % LOOP_S
   const t = 3600 - LEAD_S + q // seconds from 13:00:00
   const news = t >= 3600
@@ -35,7 +37,7 @@ export function NewsConsoleDemo() {
 
   return (
     <div className="flex w-full max-w-md flex-col gap-2.5">
-      <span className="eyebrow-sm px-1 text-text-faint">Preview · the top of the hour</span>
+      <span className="eyebrow-sm px-1 text-text-faint">{tr("preview")}</span>
       <div ref={ref} className="flex flex-col gap-5 rounded-card bg-card p-5">
         <div className="flex items-center justify-between gap-3">
           <span className="truncate font-display text-heading">Riverside News Radio</span>
@@ -50,7 +52,7 @@ export function NewsConsoleDemo() {
           <span className="font-mono text-[2.75rem] leading-none font-semibold tracking-tight tabular-nums sm:text-[3.25rem]">
             {stamp(t)}
           </span>
-          <span className="pb-1 eyebrow-sm text-text-faint">Station time</span>
+          <span className="pb-1 eyebrow-sm text-text-faint">{tr("stationTime")}</span>
         </div>
 
         <div
@@ -62,7 +64,7 @@ export function NewsConsoleDemo() {
           <div className="flex items-center justify-between gap-3">
             {news ? (
               <StatusLamp tone="onair" size="sm" pulse>
-                On time
+                {tr("onTime")}
               </StatusLamp>
             ) : (
               <StatusLamp tone="onair" size="sm">
@@ -70,19 +72,19 @@ export function NewsConsoleDemo() {
               </StatusLamp>
             )}
             <span className="font-mono text-caption tabular-nums text-text-faint">
-              {news ? `+${t - 3600}s` : `News in ${toGo}s`}
+              {news ? `+${t - 3600}s` : tr("newsIn", { seconds: toGo })}
             </span>
           </div>
           <span key={news ? "n" : "m"} className="animate-in fade-in duration-500 text-body font-semibold">
-            {news ? "News at 14:00" : "Afternoon music"}
+            {news ? tr("newsAt") : tr("music")}
           </span>
           <span className="text-body-sm text-muted-foreground">
-            {news ? "Recorded bulletin, read by Sam" : "Ends in time for the bulletin"}
+            {news ? tr("bulletinBy") : tr("endsInTime")}
           </span>
         </div>
 
         <div className="flex items-center gap-2 text-body-sm text-text-faint">
-          <ProTag /> A slot set to start exactly on time
+          <ProTag /> {tr("slotNote")}
         </div>
       </div>
     </div>

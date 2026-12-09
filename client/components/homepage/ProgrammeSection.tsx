@@ -1,23 +1,11 @@
 import { IconPlayerPlayFilled } from "@tabler/icons-react"
+import { useTranslations } from "next-intl"
 import { StatusLamp } from "@/components/ds/StatusLamp"
 import { ProTag } from "@/components/ds/Tag"
 import { Points, Section, SectionIntro } from "./Section"
 import { WeekGrid } from "./WeekGrid"
 
-const POINTS = [
-  {
-    title: "Playlists, not one big folder",
-    body: "Group your library the way a radio station thinks — by show, by mood, by hour of the day.",
-  },
-  {
-    title: "Sequential or shuffled",
-    body: "Play a set in the order you built it, or shuffle a deck that never repeats a track until it has played them all.",
-  },
-  {
-    title: "Nothing to babysit",
-    body: "Slots start at the next track change, or on the dot if you switch that on, in your station’s timezone. Gaps fall back to your default rotation.",
-  },
-] as const
+const POINTS = ["playlists", "order", "unattended"] as const
 
 /**
  * The rest of Pro, each with a still picture of it, under the one Pro screen
@@ -29,23 +17,19 @@ const POINTS = [
  */
 const PRO_EXTRAS = [
   {
-    title: "A stream URL of your own",
-    body: "A public Icecast URL that works in TuneIn, Sonos, VLC and every directory that takes one.",
+    id: "stream",
     picture: <StreamPicture />,
   },
   {
-    title: "A player on your own site",
-    body: "Embed the live player on any page you run. One iframe, copied from your dashboard.",
+    id: "embed",
     picture: <EmbedPicture />,
   },
   {
-    title: "Broadcast from your own gear",
-    body: "BUTT, Mixxx, or any Icecast source client connects straight to your station.",
+    id: "encoder",
     picture: <EncoderPicture />,
   },
   {
-    title: "Know who is listening",
-    body: "Ninety days of listener history, by day and by country. Live count and all-time peak stay free on every plan.",
+    id: "audience",
     picture: <AudiencePicture />,
   },
 ]
@@ -56,30 +40,31 @@ const PRO_EXTRAS = [
  * the grid.
  */
 export default function ProgrammeSection() {
+  const t = useTranslations("Programme")
   return (
     <Section id="autodj">
       <SectionIntro
         split
-        eyebrow="AutoDJ scheduling"
+        eyebrow={t("eyebrow")}
         tag={<ProTag />}
-        title="Your week, on air."
-        lead="Set it once and the station follows it — at the mic, asleep, or on holiday. Go live at any point and your voice takes over; end the show and the schedule picks straight back up."
+        title={t("title")}
+        lead={t("lead")}
       />
       <WeekGrid />
-      <Points points={POINTS} />
+      <Points points={POINTS.map((id) => ({ title: t(`points.${id}.title`), body: t(`points.${id}.body`) }))} />
       <div className="flex flex-col gap-4 pt-2 sm:pt-6">
-        <h3 className="font-display text-title text-pro">Also included in Pro</h3>
+        <h3 className="font-display text-title text-pro">{t("proExtrasTitle")}</h3>
         <ul role="list" className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {PRO_EXTRAS.map((x) => (
-            <li key={x.title} className="flex min-w-0 flex-col gap-4 rounded-card bg-card p-4 sm:p-5">
+            <li key={x.id} className="flex min-w-0 flex-col gap-4 rounded-card bg-card p-4 sm:p-5">
               {/* p-3.5 rather than 4: Safari sets the mono links ~3% wider than
                   Chrome, and the 4-up cards leave them no slack. */}
               <div aria-hidden className="flex h-36 flex-col justify-center gap-3 overflow-hidden rounded-well bg-background p-3.5">
                 {x.picture}
               </div>
               <div className="flex flex-col gap-2.5 px-1 pb-1">
-                <span className="font-display text-heading">{x.title}</span>
-                <span className="text-body-sm text-muted-foreground">{x.body}</span>
+                <span className="font-display text-heading">{t(`proExtras.${x.id}.title`)}</span>
+                <span className="text-body-sm text-muted-foreground">{t(`proExtras.${x.id}.body`)}</span>
               </div>
             </li>
           ))}
@@ -111,6 +96,7 @@ function StreamPicture() {
 
 /** Someone else's page with the player in it. */
 function EmbedPicture() {
+  const t = useTranslations("Programme")
   return (
     <div className="flex flex-col overflow-hidden rounded-item bg-surface-raised">
       <div className="flex items-center gap-1.5 px-3 py-2">
@@ -124,7 +110,7 @@ function EmbedPicture() {
         </span>
         <div className="flex min-w-0 flex-col gap-1">
           <span className="truncate text-body-sm font-semibold">Night Bus</span>
-          <StatusLamp tone="onair" size="sm">On air</StatusLamp>
+          <StatusLamp tone="onair" size="sm">{t("onAir")}</StatusLamp>
         </div>
       </div>
     </div>
@@ -133,6 +119,7 @@ function EmbedPicture() {
 
 /** An encoder on the ingest, as the encoder fields describe it. */
 function EncoderPicture() {
+  const t = useTranslations("Programme")
   return (
     <>
       <div className="flex flex-col gap-1 rounded-item bg-surface-raised px-2.5 py-2.5">
@@ -142,7 +129,7 @@ function EncoderPicture() {
       <div className="flex items-center justify-between px-1">
         <span className="eyebrow-sm inline-flex items-center gap-2 text-ok">
           <span className="size-2 rounded-full bg-ok" />
-          Connected
+          {t("connected")}
         </span>
         <span className="font-mono text-caption text-muted-foreground tabular-nums">128 kbps</span>
       </div>

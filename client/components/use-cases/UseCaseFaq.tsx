@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { IconPlus } from "@tabler/icons-react"
 
 export type Faq = {
@@ -34,6 +35,32 @@ export function UseCaseFaq({ faqs, name = "faq" }: { faqs: Faq[]; name?: string 
       ))}
     </div>
   )
+}
+
+/**
+ * An audience page's questions from its messages: `<key>.q`, `<key>.a` and,
+ * where the answer ends on a help link, `<key>.link` as the link's words.
+ * The href stays in code (it is the same page in every language, prefixed by
+ * `localeHref`). The structured data gets the answer without the link.
+ */
+export function faqsFromMessages(
+  t: (key: string) => string,
+  items: readonly { key: string; href?: string }[],
+): Faq[] {
+  return items.map(({ key, href }) => {
+    const text = t(`${key}.a`)
+    return {
+      q: t(`${key}.q`),
+      text,
+      a: href ? (
+        <>
+          {text} <Link href={href}>{t(`${key}.link`)}</Link>.
+        </>
+      ) : (
+        text
+      ),
+    }
+  })
 }
 
 /** FAQPage JSON-LD for the same questions. */
