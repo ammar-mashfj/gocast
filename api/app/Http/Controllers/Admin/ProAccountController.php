@@ -8,9 +8,13 @@ use App\Models\Payment;
 use App\Models\Plan;
 use App\Models\User;
 use App\Models\WaitlistEntry;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Spatie\Activitylog\Models\Activity;
 
@@ -28,6 +32,11 @@ use Spatie\Activitylog\Models\Activity;
  * plans:expire puts the account back on Free and clears the date. "Ended
  * recently" lists those, so a buyer whose paid month is over is still on
  * this page.
+ *
+ * Two corrections can be made from a row: the end date, and a lava.top
+ * payment that arrived before the webhook existed (or under another email)
+ * and was granted by hand. A recorded payment is only a record: it grants
+ * nothing, and the page says who added it.
  */
 class ProAccountController extends Controller
 {
@@ -92,6 +101,79 @@ class ProAccountController extends Controller
         ]);
     }
 
+    /** lava_sales.event_type of a payment an admin recorded by hand. */
+    public const RECORDED = 'recorded';
+
+    /**
+     * Move a paid account's end date. Saved as the signed-in admin, so the
+     * activity log (and "Last plan change") says who did it. Future only: a
+     * past date is a downgrade, and that has its own paths.
+     */
+    public function updateUntil(Request $request, User $user): RedirectResponse
+    {
+        $data = $request->validate([
+            'until' => ['required', 'date', 'after:today'],
+        ]);
+
+        if ($user->plan?->isFree() ?? true) {
+            return back()->with('error', "{$user->email} is on Free; give them a plan from Stations first.");
+        }
+
+        // End of the chosen day, so "until 9 Jan" keeps 9 January.
+        $until = Carbon::parse($data['until'])->endOfDay();
+        $user->forceFill(['plan_expires_at' => $until])->save();
+
+        return back()->with('status', "{$user->email} now has {$user->plan->name} until {$until->toFormattedDateString()}.");
+    }
+
+    /**
+     * Record a lava.top payment that the webhook never saw. Changes nothing
+     * about the account. The order id, when given, is lava.top's contract id,
+     * which also stops a late webhook for the same order from granting twice.
+     */
+    public function recordLavaSale(Request $request, User $user): RedirectResponse
+    {
+        $data = $request->validate([
+            'paid_on' => ['required', 'date', 'before_or_equal:today'],
+            'amount' => ['required', 'numeric', 'min:0.01', 'max:100000'],
+            'currency' => ['required', Rule::in(['USD', 'EUR', 'RUB'])],
+            'kind' => ['required', Rule::in(['monthly', 'once'])],
+            'months' => ['required_if:kind,once', 'nullable', 'integer', 'min:1', 'max:36'],
+            'buyer_email' => ['nullable', 'email', 'max:255'],
+            'order_id' => ['nullable', 'uuid', Rule::unique('lava_sales', 'contract_id')],
+        ], [
+            'order_id.unique' => 'That lava.top order is already on record.',
+            'order_id.uuid' => 'The lava.top order id looks like 3cf32536-429c-473e-8fde-ae3403b35dd7.',
+        ]);
+
+        $admin = $request->user('admin');
+        $monthly = $data['kind'] === 'monthly';
+        $paidOn = Carbon::parse($data['paid_on'])->setTimeFrom(now());
+
+        DB::transaction(function () use ($data, $user, $admin, $monthly, $paidOn) {
+            $sale = new LavaSale([
+                'contract_id' => $data['order_id'] ?? (string) Str::uuid(),
+                'event_type' => self::RECORDED,
+                'product_id' => config($monthly ? 'services.lava.subscription_product_id' : 'services.lava.pay_once_product_id'),
+                'email' => ($data['buyer_email'] ?? null) ?: $user->email,
+                'user_id' => $user->id,
+                'amount' => $data['amount'],
+                'currency' => $data['currency'],
+                'months' => $monthly ? 1 : (int) $data['months'],
+                'payload' => [
+                    'recorded_by' => $admin?->email,
+                    'recorded_at' => now()->toIso8601String(),
+                    'order_id_given' => isset($data['order_id']),
+                ],
+            ]);
+            // The day it was paid, not today: this row is the payment.
+            $sale->created_at = $paidOn;
+            $sale->save();
+        });
+
+        return back()->with('status', "Recorded a lava.top payment for {$user->email}. Their plan wasn't changed.");
+    }
+
     /**
      * Accounts moved from a paid plan to Free in the last ENDED_DAYS and
      * still on Free, keyed by id: when, and which plan they had.
@@ -151,7 +233,7 @@ class ProAccountController extends Controller
         $lava = LavaSale::query()
             ->whereIn('user_id', $ids)
             ->orWhere(fn ($query) => $query->whereNull('user_id')->whereIn('email', $byEmail->keys()))
-            ->get(['id', 'user_id', 'email', 'event_type', 'product_id', 'amount', 'currency', 'months', 'created_at'])
+            ->get(['id', 'user_id', 'email', 'event_type', 'product_id', 'amount', 'currency', 'months', 'payload', 'created_at'])
             ->groupBy(fn (LavaSale $sale) => $sale->user_id ?? $byEmail->get(mb_strtolower((string) $sale->email))?->id);
 
         $payments = Payment::query()
@@ -194,6 +276,7 @@ class ProAccountController extends Controller
                     'amount' => $this->money($lastSale->amount, $lastSale->currency),
                     'at' => $lastSale->created_at,
                     'count' => $sales->count() + $paid->count(),
+                    'recorded_by' => $lastSale->event_type === self::RECORDED ? ($lastSale->payload['recorded_by'] ?? 'an admin') : null,
                 ],
                 $lastPaid !== null => [
                     'via' => 'Digital currency',
@@ -201,6 +284,7 @@ class ProAccountController extends Controller
                     'amount' => '$'.$lastPaid->amount_usd,
                     'at' => $lastPaid->granted_at,
                     'count' => $sales->count() + $paid->count(),
+                    'recorded_by' => null,
                 ],
                 default => null,
             };
@@ -225,7 +309,9 @@ class ProAccountController extends Controller
                 // the monthly subscription and it is gone, whoever ended it.
                 'renewal' => match (true) {
                     $user->lava_subscription_contract_id !== null => 'renewing',
-                    $sales->contains(fn (LavaSale $sale) => $sale->product_id === $subscription) => 'cancelled',
+                    // Only a sale lava.top told us about: a recorded one says nothing
+                    // about whether the subscription is still charging.
+                    $sales->contains(fn (LavaSale $sale) => $sale->product_id === $subscription && $sale->event_type !== self::RECORDED) => 'cancelled',
                     default => null,
                 },
             ]];
