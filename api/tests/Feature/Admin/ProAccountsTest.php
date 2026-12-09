@@ -118,3 +118,82 @@ it('searches by email and station name', function () {
         ->assertSee('needle@example.test')
         ->assertDontSee('hay@example.test');
 });
+
+it('moves the end date and logs it as the admin', function () {
+    $user = User::factory()->onPlan('pro')->create(['email' => 'move@example.test', 'plan_expires_at' => now()->addDays(3)]);
+    $target = now()->addDays(40)->toDateString();
+
+    $this->post(route('admin.pro.until', $user), ['until' => $target])
+        ->assertRedirect()
+        ->assertSessionHas('status');
+
+    expect($user->fresh()->plan_expires_at->toDateString())->toBe($target);
+
+    $this->get(route('admin.pro.index'))
+        ->assertSeeInOrder(['move@example.test', now()->addDays(40)->toFormattedDateString(), 'boss@example.test']);
+});
+
+it('refuses a past end date, and an account on Free', function () {
+    $user = User::factory()->onPlan('pro')->create(['plan_expires_at' => now()->addDays(3)]);
+
+    $this->post(route('admin.pro.until', $user), ['until' => now()->subDay()->toDateString()])
+        ->assertSessionHasErrors('until');
+
+    $free = User::factory()->create();
+
+    $this->post(route('admin.pro.until', $free), ['until' => now()->addMonth()->toDateString()])
+        ->assertSessionHas('error');
+
+    expect($free->fresh()->plan_expires_at)->toBeNull();
+});
+
+it('records a lava.top payment on its real date without touching the plan', function () {
+    $until = now()->addMonths(11)->startOfSecond();
+    $user = User::factory()->onPlan('pro')->create(['email' => 'early@example.test', 'plan_expires_at' => $until]);
+    $order = (string) Str::uuid();
+
+    $this->post(route('admin.pro.lava-sale', $user), [
+        'paid_on' => '2026-11-06',
+        'amount' => '99',
+        'currency' => 'USD',
+        'kind' => 'once',
+        'months' => 12,
+        'order_id' => $order,
+    ])->assertRedirect()->assertSessionHas('status');
+
+    $sale = LavaSale::where('contract_id', $order)->sole();
+    expect($sale->user_id)->toBe($user->id)
+        ->and($sale->created_at->toDateString())->toBe('2026-11-06')
+        ->and($sale->payload['recorded_by'])->toBe('boss@example.test')
+        ->and($user->fresh()->plan_expires_at->equalTo($until))->toBeTrue();
+
+    $this->get(route('admin.pro.index'))
+        ->assertSeeInOrder(['early@example.test', 'lava.top', '$99.00 · 12 months', 'Nov 6, 2026', 'recorded by boss@example.test']);
+
+    // The same order twice is refused.
+    $this->post(route('admin.pro.lava-sale', $user), [
+        'paid_on' => '2026-11-06', 'amount' => '99', 'currency' => 'USD', 'kind' => 'once', 'months' => 12, 'order_id' => $order,
+    ])->assertSessionHasErrors('order_id');
+});
+
+it('does not call a recorded monthly payment cancelled', function () {
+    $user = User::factory()->onPlan('pro')->create(['email' => 'monthly@example.test', 'plan_expires_at' => now()->addDays(5)]);
+
+    $this->post(route('admin.pro.lava-sale', $user), [
+        'paid_on' => now()->subDays(25)->toDateString(), 'amount' => '20', 'currency' => 'USD', 'kind' => 'monthly',
+    ])->assertSessionHasNoErrors();
+
+    $this->get(route('admin.pro.index'))
+        ->assertSee('$20.00 · Monthly')
+        ->assertDontSee('Cancelled');
+});
+
+it('refuses a payment dated in the future', function () {
+    $user = User::factory()->onPlan('pro')->create();
+
+    $this->post(route('admin.pro.lava-sale', $user), [
+        'paid_on' => now()->addDay()->toDateString(), 'amount' => '20', 'currency' => 'USD', 'kind' => 'monthly',
+    ])->assertSessionHasErrors('paid_on');
+
+    expect(LavaSale::count())->toBe(0);
+});

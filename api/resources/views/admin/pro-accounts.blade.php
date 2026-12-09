@@ -25,6 +25,16 @@
         </div>
     </div>
 
+    @if ($errors->any())
+        <div role="alert" class="alert alert-error alert-soft mb-6">
+            <ul class="list-disc pl-4">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <form method="GET" action="{{ route('admin.pro.index') }}" class="mb-4 flex flex-wrap items-end gap-2">
         <label class="floating-label">
             <span>Search</span>

@@ -82,6 +82,10 @@ Route::middleware(['auth:admin', EnsureAdminTwoFactor::class])->group(function (
     // Every account on a paid plan, how it got there and when it ends, plus
     // the ones that went back to Free recently. Read-only.
     Route::get('pro', [ProAccountController::class, 'index'])->name('pro.index');
+    // Corrections from a row: a new end date, and a lava.top payment the
+    // webhook never saw (recorded only; it grants nothing).
+    Route::post('pro/{user}/until', [ProAccountController::class, 'updateUntil'])->name('pro.until');
+    Route::post('pro/{user}/lava-sale', [ProAccountController::class, 'recordLavaSale'])->name('pro.lava-sale');
 
     // Hand-provisioning. Creates an account and its first station outright,
     // for deals agreed off-platform — the one path onto a paid plan that does
