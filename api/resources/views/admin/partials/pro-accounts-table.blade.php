@@ -15,6 +15,7 @@
                         <th>Last payment</th>
                         <th>Renewal</th>
                         <th>Last plan change</th>
+                        <th class="text-right"></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -60,6 +61,9 @@
                                             · {{ $row['payment']['count'] }} payments
                                         @endif
                                     </div>
+                                    @if ($row['payment']['recorded_by'])
+                                        <div class="text-xs opacity-60">recorded by {{ $row['payment']['recorded_by'] }}</div>
+                                    @endif
                                 @else
                                     <span class="opacity-40">—</span>
                                 @endif
@@ -81,10 +85,88 @@
                                     <span class="opacity-40">—</span>
                                 @endif
                             </td>
+                            <td class="text-right">
+                                <button type="button" class="btn btn-outline btn-xs"
+                                        onclick="document.getElementById('pro-edit-{{ $user->id }}').showModal()">
+                                    Edit
+                                </button>
+
+                                {{-- One dialog per row, as on Stations: no script, and
+                                     showModal() keeps the table's overflow from clipping it. --}}
+                                <dialog id="pro-edit-{{ $user->id }}" class="modal">
+                                    <div class="modal-box text-left">
+                                        <h3 class="text-lg font-semibold">{{ $user->email }}</h3>
+
+                                        @unless ($endedTable)
+                                            <form method="POST" action="{{ route('admin.pro.until', $user) }}" class="mt-4 space-y-2">
+                                                @csrf
+                                                <h4 class="font-medium">Pro until</h4>
+                                                <div class="flex items-end gap-2">
+                                                    <input type="date" name="until" required
+                                                           min="{{ now()->addDay()->toDateString() }}"
+                                                           value="{{ $row['until']?->toDateString() }}"
+                                                           class="input input-sm">
+                                                    <button type="submit" class="btn btn-primary btn-sm">Save date</button>
+                                                </div>
+                                                <p class="text-xs opacity-60">Changes the end date only. No email is sent.</p>
+                                            </form>
+                                            <div class="divider my-4"></div>
+                                        @endunless
+
+                                        <form method="POST" action="{{ route('admin.pro.lava-sale', $user) }}" class="space-y-3 {{ $endedTable ? 'mt-4' : '' }}">
+                                            @csrf
+                                            <h4 class="font-medium">Record a lava.top payment</h4>
+                                            <p class="text-xs opacity-60">
+                                                For a payment the webhook never saw: paid before it existed, or with another email.
+                                                Use the date and amount from lava.top's order list. This only records it; the plan isn't changed.
+                                            </p>
+                                            <div class="grid grid-cols-2 gap-2">
+                                                <label class="floating-label">
+                                                    <span>Paid on</span>
+                                                    <input type="date" name="paid_on" required max="{{ now()->toDateString() }}" class="input input-sm w-full">
+                                                </label>
+                                                <div class="flex gap-1">
+                                                    <label class="floating-label grow">
+                                                        <span>Amount</span>
+                                                        <input type="number" name="amount" step="0.01" min="0.01" required placeholder="Amount" class="input input-sm w-full">
+                                                    </label>
+                                                    <select name="currency" class="select select-sm w-20">
+                                                        <option>USD</option>
+                                                        <option>EUR</option>
+                                                        <option>RUB</option>
+                                                    </select>
+                                                </div>
+                                                <select name="kind" class="select select-sm w-full">
+                                                    <option value="monthly">Monthly subscription</option>
+                                                    <option value="once">Pay once</option>
+                                                </select>
+                                                <label class="floating-label">
+                                                    <span>Months (pay once)</span>
+                                                    <input type="number" name="months" min="1" max="36" placeholder="Months (pay once)" class="input input-sm w-full">
+                                                </label>
+                                                <label class="floating-label col-span-2">
+                                                    <span>Email on the lava.top order, if different</span>
+                                                    <input type="email" name="buyer_email" placeholder="Email on the lava.top order, if different" class="input input-sm w-full">
+                                                </label>
+                                                <label class="floating-label col-span-2">
+                                                    <span>lava.top order id (optional)</span>
+                                                    <input type="text" name="order_id" placeholder="lava.top order id (optional)" class="input input-sm w-full font-mono">
+                                                </label>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary btn-sm">Record payment</button>
+                                        </form>
+
+                                        <div class="modal-action">
+                                            <form method="dialog"><button class="btn btn-ghost btn-sm">Close</button></form>
+                                        </div>
+                                    </div>
+                                    <form method="dialog" class="modal-backdrop"><button>close</button></form>
+                                </dialog>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="py-10 text-center opacity-60">{{ $empty }}</td>
+                            <td colspan="9" class="py-10 text-center opacity-60">{{ $empty }}</td>
                         </tr>
                     @endforelse
                 </tbody>
