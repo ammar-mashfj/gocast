@@ -55,6 +55,12 @@
                         </a>
                     </li>
                     <li>
+                        <a href="{{ route('admin.pro.index') }}"
+                           @class(['menu-active' => request()->routeIs('admin.pro.*')])>
+                            Pro accounts
+                        </a>
+                    </li>
+                    <li>
                         <a href="{{ route('admin.requests.index') }}"
                            @class(['menu-active' => request()->routeIs('admin.requests.*')])>
                             Access requests

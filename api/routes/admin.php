@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\AuthenticatedSessionController;
 use App\Http\Controllers\Admin\DiscountController;
 use App\Http\Controllers\Admin\InviteController;
 use App\Http\Controllers\Admin\PaymentController;
+use App\Http\Controllers\Admin\ProAccountController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\RawEmailController;
 use App\Http\Controllers\Admin\SpotlightController;
@@ -77,6 +78,10 @@ Route::middleware(['auth:admin', EnsureAdminTwoFactor::class])->group(function (
     Route::post('stations/{station}/upgrade', [StationController::class, 'upgrade'])->name('stations.upgrade');
 
     Route::get('requests', [AccessRequestController::class, 'index'])->name('requests.index');
+
+    // Every account on a paid plan, how it got there and when it ends, plus
+    // the ones that went back to Free recently. Read-only.
+    Route::get('pro', [ProAccountController::class, 'index'])->name('pro.index');
 
     // Hand-provisioning. Creates an account and its first station outright,
     // for deals agreed off-platform — the one path onto a paid plan that does
